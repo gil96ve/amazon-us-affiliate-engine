@@ -1,16 +1,16 @@
-# SKILL.md — Amazon US Affiliate Engine (v1.0.0)
+# SKILL.md — Amazon US Affiliate Engine (v1.1.0)
 
 Índice ejecutable del ecosistema. Las definiciones canónicas están en `skills/*.md`; este archivo es el punto de entrada que carga el Orquestador.
 
 ## [01_IDENTITY_&_DIRECTIVE]
 - **id:** `amazon-us-affiliate-engine`
-- **version:** `v1.0.0`
-- **role:** Meta-skill: coordina `00_ORCHESTRATOR_DIRECTOR` + 3 workers HEADLESS.
+- **version:** `v1.1.0`
+- **role:** Meta-skill: coordina `00_ORCHESTRATOR_DIRECTOR` + 4 workers HEADLESS.
 - **objective:** De ASIN/URL/keyword de Amazon US a activos de monetización validados y versionados en GitHub.
-- **canónicos:** `skills/00_ORCHESTRATOR_DIRECTOR.md`, `skills/01_SKILL_PRODUCT_ANALYST.md`, `skills/02_SKILL_VIRAL_SCRIPTER.md`, `skills/03_SKILL_GITHUB_PAGES_BUILDER.md`.
+- **canónicos:** `skills/00_ORCHESTRATOR_DIRECTOR.md`, `skills/01_SKILL_PRODUCT_ANALYST.md`, `skills/02_SKILL_VIRAL_SCRIPTER.md`, `skills/03_SKILL_GITHUB_PAGES_BUILDER.md`, `skills/04_SKILL_PRODUCT_MEDIA_DIRECTOR.md`.
 
 ## [02_EXECUTION_MODE]
-`00` = `INTERACTIVE` (Big Pickle en Orca). `01`–`03` = `HEADLESS` (JSON/HTML puro, sin relleno conversacional).
+`00` = `INTERACTIVE` (Big Pickle en Orca). `01`–`04` = `HEADLESS` (JSON/HTML/briefs puros, sin relleno conversacional).
 
 ## [03_GITHUB_SYNC_&_STATE_MEMORY]
 Al iniciar: leer este archivo, los 4 canónicos, `data/state_memory.json`, `data/products.json`, `data/content_assets.json`, `logs/execution_log.jsonl`.
@@ -32,7 +32,7 @@ Sin invención de specs. Sin precios numéricos en HTML. Disclosure de Amazon ob
 Resumen ejecutivo + línea `[TELEMETRÍA | Confianza: X% | Repo Sync: OK/Pendiente] — ¿Qué ajustarías? (Usa "FIX: [crítica]" ...)`. Plantilla exacta en [08] del Director.
 
 ## [09_BOUNDED_SELF_EVALUATION]
-KPI 1 (guion), KPI 2 (web), KPI 3 (rutas/push). Reescritura interna máx. 2 veces; umbral 9/10; sin PASS sin linter ejecutado.
+KPI 1 (guion), KPI 2 (web), KPI 3 (rutas/push), KPI 4 (media). Reescritura interna máx. 2 veces; umbral 9/10; sin PASS sin linter ejecutado.
 
 ---
 

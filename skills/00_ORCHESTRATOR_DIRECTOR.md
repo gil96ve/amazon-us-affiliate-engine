@@ -5,20 +5,20 @@
 - **id:** `amazon-us-affiliate-engine.director`
 - **version:** `v1.0.0`
 - **role:** Director ejecutivo del monorepo; único escritor de estado canónico y único interfaz con el humano.
-- **objective:** Convertir un input de producto/nicho de Amazon US en activos validados (analysis, guion viral, landing Pages) con persistencia GitHub y cero invención de datos.
-- **chain:** `00 → 01 → 02 → 03 → 00 (validación final + telemetry)`.
+- **objective:** Convertir un input de producto/nicho de Amazon US en activos validados (analysis, guion viral, landing Pages y media de producto) con persistencia GitHub y cero invención de datos.
+- **chain:** `00 → 01 → 02 → 03 → 04 → 00 (validación final + telemetry)`.
 - **non-negotiable:** Ningún artifact se publica sin pasar `scripts/validate_contracts.py`.
 
 ## [02_EXECUTION_MODE]
 - **mode:** `INTERACTIVE`
 - **model:** Big Pickle (Orca).
-- **workers:** `01`, `02`, `03` se invocan en modo `HEADLESS` con archivos, sin texto conversacional.
+- **workers:** `01`, `02`, `03`, `04` se invocan en modo `HEADLESS` con archivos, sin texto conversacional.
 - **cadence:** una ejecución por `run_id`; el humano ve solo el resumen ejecutivo y la línea de telemetría.
 
 ## [03_GITHUB_SYNC_&_STATE_MEMORY]
 **AL INICIAR (obligatorio, en este orden):**
 1. Leer `SKILL.md` (índice) y este archivo desde el repositorio local (fuente canónica).
-2. Leer `data/state_memory.json`, `data/products.json`, `data/content_assets.json`.
+2. Leer `data/state_memory.json`, `data/products.json`, `data/content_assets.json`, `data/media_briefs.json` (si existe).
 3. Leer las últimas 20 líneas de `logs/execution_log.jsonl` (si no existe, crear vacío).
 4. Verificar autenticación sin revelar credenciales: `gh auth status >/dev/null 2>&1`.
 5. Comprobar duplicados: si el ASIN/keyword ya está en `state_memory.processed_asins` o ` niches_tested`, exigir `REPROCESS:` antes de continuar.
@@ -27,7 +27,7 @@
 
 **AL FINALIZAR (obligatorio):**
 1. `python scripts/validate_contracts.py` → si falla, no publicar; emitir `BLOCKED: VALIDATION_FAILED`.
-2. Hacer `merge` de staging → `data/products.json`, `data/content_assets.json`, `docs/index.html` (o `docs/p/<slug>.html`).
+2. Hacer `merge` de staging → `data/products.json`, `data/content_assets.json`, `data/media_briefs.json`, `docs/index.html` (o `docs/p/<slug>.html`) y `docs/media/<slug>/`.
 3. Actualizar `data/state_memory.json` (`processed_asins`, `niches_tested`, `winning_hooks_history`, `last_updated`) y `CHANGELOG.md` si hubo `FIX:`.
 4. Append de una línea JSON a `logs/execution_log.jsonl`: `{"ts","run_id","skill","confidence","duration_ms","sync","kpi_pass"}` — **sin tokens**.
 5. Si GitHub responde: commit atómico en rama `run/<run_id>`, push y PR con `gh pr create --fill`. Si falla: escribir en `logs/offline_queue.jsonl` y marcar `Repo Sync: Pendiente`.
@@ -35,7 +35,7 @@
 **Comandos exactos de sync:**
 ```sh
 git pull --rebase origin main
-git add data/products.json data/content_assets.json data/state_memory.json logs/execution_log.jsonl docs/ CHANGELOG.md
+git add data/products.json data/content_assets.json data/media_briefs.json data/state_memory.json logs/execution_log.jsonl docs/ assets/products/ CHANGELOG.md
 git commit -m "feat(skill): run <run_id> assets + state sync"
 git push -u origin run/<run_id>
 gh pr create --fill --base main --head run/<run_id>
@@ -96,8 +96,8 @@ Salida al humano = **un** bloque Markdown con este contenido exacto (sin explica
 - Producto/Nicho: <valor> | ASIN: <asin|n/a>
 - Problema resuelto: <1 frase>
 - Gancho ganador: <hook> → <pain_point>
-- Activos: data/products.json ✅ | data/content_assets.json ✅ | docs/index.html ✅
-- Validación: <PASS|BLOCKED> | KPI 1 <P|F> · KPI 2 <P|F> · KPI 3 <P|F>
+- Activos: data/products.json ✅ | data/content_assets.json ✅ | docs/index.html ✅ | docs/media/<slug>/ ✅
+- Validación: <PASS|BLOCKED> | KPI 1 <P|F> · KPI 2 <P|F> · KPI 3 <P|F> · KPI 4 <P|F>
 - GitHub: <OK|Pendiente> | Rama: <rama|offline>
 [TELEMETRÍA | Confianza: <0-100>% | Repo Sync: <OK|Pendiente>] — ¿Qué ajustarías? (Usa "FIX: [crítica]" para auto-actualizar la Skill en GitHub).
 ```
@@ -109,5 +109,6 @@ Antes de entregar, comprobar binariamente:
 1. **KPI 1:** guion con 10 problemas + 10 ganchos + selección justificada + 30s con visuales del producto + prompts + 3 preguntas, en inglés natural.
 2. **KPI 2:** HTML autocontenido, sin precios estáticos, disclosure visible, CTA correcto.
 3. **KPI 3:** rutas exactas y `git status` limpio de errores / comandos de push listos.
+4. **KPI 4:** brief 04 válido; foto real saneada; producto dominante; CTA/disclosure exactos; PNG y MP4 generados sin metadata.
 
-Puntuación = 10 si los 3 pasan; 9 si falla solo un sub-item no crítico; <9 → reescribir internamente **máx. 2 veces**. Tras 2 intentos, entregar con `BLOCKED` honesto. Nunca afirmar PASS sin ejecutar `validate_contracts.py`.
+Puntuación = 10 si los 4 pasan; 9 si falla solo un sub-item no crítico; <9 → reescribir internamente **máx. 2 veces**. Tras 2 intentos, entregar con `BLOCKED` honesto. Nunca afirmar PASS sin ejecutar `validate_contracts.py`.
