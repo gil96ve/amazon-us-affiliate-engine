@@ -14,6 +14,7 @@ from __future__ import annotations
 import json
 import shutil
 import subprocess
+from datetime import datetime, timezone
 from pathlib import Path
 
 from PIL import Image, ImageDraw, ImageFont
@@ -150,10 +151,29 @@ def main() -> None:
     for product in products:
         run_id = product["run_id"]
         record = asset_by_run.get(run_id)
-        generated = (record or {}).get("generated_media")
-        if not generated:
+        if record is None:
             continue
-        asin = product["product"]["asin"]
+        generated = record.get("generated_media")
+        asin = product["product"].get("asin")
+        if not asin:
+            continue
+        if not generated:
+            slug = next(
+                (path.stem for path in (ROOT / "docs" / "p").glob("*.html")
+                 if asin in path.read_text(encoding="utf-8")),
+                None,
+            )
+            if not slug:
+                continue
+            now = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+            generated = {
+                "type": "local_concept_visual",
+                "note": "Generated before the photo pipeline existed.",
+                "generated_at": now,
+                "images": [f"media/{slug}/image-1.png", f"media/{slug}/image-2.png"],
+                "video_clips": [f"media/{slug}/clip-1.mp4", f"media/{slug}/clip-2.mp4"],
+            }
+            record["generated_media"] = generated
         slug = generated["images"][0].split("/")[1]
         primary = find_photo(asin, slug)
         # La segunda foto se busca con sufijo -2 de forma explícita.
