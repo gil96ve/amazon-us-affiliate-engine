@@ -9,6 +9,7 @@ Todas las mejoras se registran aquí. Formato semántico: `feat(skill): ...` / `
 - `feat(skill)`: contrato `data/media_briefs.json` validado por `scripts/validate_contracts.py`.
 - `docs(research)`: 30 composiciones publicitarias analizadas y comparadas en `docs/research/product-photo-composition-30.md` + `data/media_reference_library.json`.
 - `fix(skill)`: la skill 04 incorpora los tres patrones canónicos resultantes de la investigacion.
+- `docs(research)`: auditoria de seguridad y viabilidad de las 18 herramientas del Drive en `docs/research/drive18-tool-audit.md` + `data/drive18_tool_audit.json`.
 
 - `feat(skill)`: lote 01 generado para 3 ASIN con guion, prompts y páginas de producto.
 - `feat(skill)`: assets multimedia locales (PNG + MP4) derivados de los prompts verificados, sin fotografías ni precios inventados.
