@@ -64,6 +64,7 @@ def wrap_pixels(draw: ImageDraw.ImageDraw, text: str, used: ImageFont.FreeTypeFo
 
 def compose(photo: Path, output: Path, variant: int, headline: str,
             subtitle: str, asin: str) -> None:
+    """Art direction 04: producto dominante, texto solo en zona segura inferior."""
     accent = "#2ec4a6" if variant == 1 else "#f2b544"
     # Reconstrucción limpia: no se propaga EXIF/XMP/ICC de la foto original.
     with Image.open(photo) as source:
@@ -71,53 +72,52 @@ def compose(photo: Path, output: Path, variant: int, headline: str,
     image = Image.new("RGB", pixels.size)
     image.paste(pixels)
 
-    # Ajuste de portada. La variante 2 desplaza el recorte para dar otro encuadre.
-    scale = max(W / image.width, H / image.height) * (1.06 if variant == 2 else 1.0)
+    # Cover centrado; variante 2 es un acercamiento controlado del producto.
+    zoom = 1.0 if variant == 1 else 1.22
+    scale = max(W / image.width, H / image.height) * zoom
     new_size = (max(W, int(image.width * scale)), max(H, int(image.height * scale)))
     image = image.resize(new_size, Image.Resampling.LANCZOS)
-    left = max(0, min(image.width - W, int((image.width - W) * (0.25 if variant == 2 else 0.5))))
-    top = max(0, min(image.height - H, int((image.height - H) * (0.7 if variant == 2 else 0.4))))
+    left = max(0, min(image.width - W, int((image.width - W) * 0.5)))
+    top = max(0, min(image.height - H, int((image.height - H) * 0.5)))
     image = image.crop((left, top, left + W, top + H))
 
+    # Scrim localizado solo en la franja inferior (~24% de la altura).
+    scrim_top = H - 170
     overlay = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     overlay_draw = ImageDraw.Draw(overlay)
-    if variant == 1:
-        for x in range(W):
-            alpha = int(205 * max(0.0, 1.0 - x / 760))
-            overlay_draw.line((x, 0, x, H), fill=(7, 20, 26, alpha))
-    else:
-        for y in range(H):
-            alpha = int(195 * max(0.0, (y - 250) / 470))
-            overlay_draw.line((0, y, W, y), fill=(7, 20, 26, alpha))
+    for y in range(scrim_top, H):
+        alpha = int(215 * ((y - scrim_top) / 170))
+        overlay_draw.line((0, y, W, y), fill=(7, 20, 26, alpha))
     image = Image.alpha_composite(image.convert("RGBA"), overlay).convert("RGB")
     draw = ImageDraw.Draw(image)
 
-    f_eyebrow, f_head = font(REGULAR, 24), font(BOLD, 58)
-    f_sub, f_meta = font(REGULAR, 27), font(REGULAR, 21)
-    f_cta, f_small = font(BOLD, 26), font(REGULAR, 16)
+    f_badge = font(REGULAR, 14)
+    hook_size = 34
+    f_hook = font(BOLD, hook_size)
+    while draw.textlength(" ".join(headline.split()[:7]), font=f_hook) > 1120 and hook_size > 24:
+        hook_size -= 2
+        f_hook = font(BOLD, hook_size)
+    f_sub = font(REGULAR, 20)
+    f_cta = font(BOLD, 22)
+    f_small = font(REGULAR, 11)
 
-    text_y = 150 if variant == 1 else 360
-    text_x = 80
+    hook = " ".join(headline.split()[:7])
+    sub = " ".join(subtitle.split()[:9])
     note = "Photo supplied by operator"
-    draw.text((80, 60), f"{'01' if variant == 1 else '02'} / PRODUCT MEDIA",
-              font=f_eyebrow, fill=accent)
-    draw.text((W - 80 - draw.textlength(note, font=f_small), 64), note,
+    draw.text((80, 52), f"{'01' if variant == 1 else '02'} / {'HERO' if variant == 1 else 'DETAIL'}",
+              font=f_badge, fill=accent)
+    draw.text((W - 80 - draw.textlength(note, font=f_small), 54), note,
               font=f_small, fill="#d7e2df")
 
-    for line in wrap_pixels(draw, headline, f_head, 620)[:3]:
-        draw.text((text_x, text_y), line, font=f_head, fill="#f7faf9")
-        text_y += 68
-    text_y += 14
-    for line in wrap_pixels(draw, subtitle, f_sub, 620)[:2]:
-        draw.text((text_x, text_y), line, font=f_sub, fill="#d7e2df")
-        text_y += 36
+    draw.text((80, H - 158), asin, font=f_badge, fill=accent)
+    draw.text((80, H - 138), hook, font=f_hook, fill="#f7faf9")
+    draw.text((80, H - 96), sub, font=f_sub, fill="#d7e2df")
 
-    draw.text((80, 555), asin, font=f_meta, fill="#d7e2df")
-    draw.rounded_rectangle((80, 590, 520, 648), radius=14, fill=accent)
+    draw.rounded_rectangle((80, H - 70, 480, H - 30), radius=10, fill=accent)
     cta_w = draw.textlength(CTA, font=f_cta)
-    draw.text((80 + (440 - cta_w) / 2, 603), CTA, font=f_cta, fill="#0d1b24")
-    draw.text((80, 675), DISCLOSURE, font=f_small, fill="#d7e2df")
-    draw.text((W - 80 - draw.textlength(TAG, font=f_small), 675), TAG,
+    draw.text((80 + (400 - cta_w) / 2, H - 63), CTA, font=f_cta, fill="#0d1b24")
+    draw.text((80, H - 22), DISCLOSURE, font=f_small, fill="#d7e2df")
+    draw.text((W - 80 - draw.textlength(TAG, font=f_small), H - 22), TAG,
               font=f_small, fill="#d7e2df")
     image.save(output, "PNG", optimize=True)
 

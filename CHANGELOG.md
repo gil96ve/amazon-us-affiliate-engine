@@ -4,6 +4,10 @@ Todas las mejoras se registran aquí. Formato semántico: `feat(skill): ...` / `
 
 ## [Unreleased]
 
+- `fix(skill)`: v1.1.0 — nueva skill `04_SKILL_PRODUCT_MEDIA_DIRECTOR` con dirección de arte, fail-closed por derechos de imagen y KPI 4.
+- `fix(skill)`: renderer de fotos reales reescrito: producto dominante, scrim inferior localizado, zoom controlado y metadata saneada.
+- `feat(skill)`: contrato `data/media_briefs.json` validado por `scripts/validate_contracts.py`.
+
 - `feat(skill)`: lote 01 generado para 3 ASIN con guion, prompts y páginas de producto.
 - `feat(skill)`: assets multimedia locales (PNG + MP4) derivados de los prompts verificados, sin fotografías ni precios inventados.
 - `fix(skill)`: las páginas por producto pasan a `docs/p/<slug>.html` para que GitHub Pages (/docs) realmente las sirva.

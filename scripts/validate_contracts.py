@@ -287,6 +287,57 @@ def validate_assets(records: list[Any], errors: list[str]) -> None:
                 _check_text(f"{field}.comment_questions[{i}]", question, errors)
 
 
+def validate_media_briefs(path: Path, errors: list[str], warnings: list[str]) -> None:
+    """Valida el contrato opcional de la skill 04 si el archivo existe."""
+    if not path.exists():
+        return
+    field = "data/media_briefs.json"
+    document = _load_json(path, field, errors)
+    records = _records(document, ("records", "briefs"), field, errors, warnings)
+    for index, record in enumerate(records):
+        rfield = f"{field}[{index}]"
+        _common(record, "04_SKILL_PRODUCT_MEDIA_DIRECTOR", rfield, errors)
+        if not isinstance(record, dict):
+            continue
+        if record.get("status") not in ("OK", "BLOCKED"):
+            errors.append(f"{rfield}: INVALID_STATUS")
+        if record.get("source_rights") not in ("operator_owned", "licensed", "pa_api"):
+            errors.append(f"{rfield}: SOURCE_RIGHTS_INVALID")
+        for key in ("asin", "slug", "source_photo", "art_direction", "shots",
+                    "video_plan", "negative_prompts", "metadata_policy", "qc", "warnings"):
+            if key not in record:
+                errors.append(f"{rfield}: MISSING_FIELD {key}")
+        shots = record.get("shots")
+        if not isinstance(shots, list) or len(shots) < 2:
+            errors.append(f"{rfield}.shots: EXPECT_2")
+        else:
+            for i, shot in enumerate(shots):
+                sfield = f"{rfield}.shots[{i}]"
+                if not isinstance(shot, dict):
+                    errors.append(f"{sfield}: INVALID_RECORD")
+                    continue
+                for key in ("id", "type", "zoom", "crop", "caption"):
+                    if key not in shot:
+                        errors.append(f"{sfield}: MISSING_FIELD {key}")
+                _check_text(f"{sfield}.caption", shot.get("caption"), errors)
+        negatives = record.get("negative_prompts")
+        if not isinstance(negatives, list) or len(negatives) < 4:
+            errors.append(f"{rfield}.negative_prompts: EXPECT_4")
+        else:
+            for i, prompt in enumerate(negatives):
+                _check_text(f"{rfield}.negative_prompts[{i}]", prompt, errors)
+        qc = record.get("qc")
+        if not isinstance(qc, dict):
+            errors.append(f"{rfield}.qc: MISSING_FIELD")
+        else:
+            for key in ("product_dominant", "text_in_safe_zone", "cta_exact",
+                        "disclosure_exact", "no_static_price", "metadata_clean"):
+                if qc.get(key) is not True:
+                    errors.append(f"{rfield}.qc: NOT_PASSED {key}")
+        for value in _walk_strings(record):
+            _check_text(f"{rfield}", value, errors)
+
+
 def validate_html(path: Path, errors: list[str]) -> None:
     field = "docs/index.html"
     try:
@@ -356,6 +407,7 @@ def validate_all(root: Path) -> dict[str, Any]:
     asset_records = _records(assets, ("records", "assets"), "data/content_assets.json",
                              errors, warnings)
     validate_assets(asset_records, errors)
+    validate_media_briefs(root / "data" / "media_briefs.json", errors, warnings)
     html_path = root / "docs" / "index.html"
     if not html_path.exists():
         errors.append("docs/index.html: MISSING_FILE")
