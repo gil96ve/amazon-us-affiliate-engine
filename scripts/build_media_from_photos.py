@@ -64,8 +64,11 @@ def wrap_pixels(draw: ImageDraw.ImageDraw, text: str, used: ImageFont.FreeTypeFo
 def compose(photo: Path, output: Path, variant: int, headline: str,
             subtitle: str, asin: str) -> None:
     accent = "#2ec4a6" if variant == 1 else "#f2b544"
+    # Reconstrucción limpia: no se propaga EXIF/XMP/ICC de la foto original.
     with Image.open(photo) as source:
-        image = source.convert("RGB")
+        pixels = source.convert("RGB")
+    image = Image.new("RGB", pixels.size)
+    image.paste(pixels)
 
     # Ajuste de portada. La variante 2 desplaza el recorte para dar otro encuadre.
     scale = max(W / image.width, H / image.height) * (1.06 if variant == 2 else 1.0)
