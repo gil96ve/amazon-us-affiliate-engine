@@ -50,6 +50,7 @@ Extraer de forma estricta:
 - Vídeo: 1280×720, 24–30 fps, 6 s por clip, zoom progresivo ≤ 4%, sin audio a menos que esté licenciado.
 - Tipografía: una familia del sistema, contraste alto, CTA exacto `Check Latest Price on Amazon`, disclosure exacto `As an Amazon Associate I earn from qualifying purchases.`, tag `vettedgearlab-20`.
 - Saneado obligatorio: reconstruir la imagen antes de guardar; verificar `metadata_after` sin `exif`, `xmp`, `icc_profile`.
+- Patrones canónicos segun `docs/research/product-photo-composition-30.md`: priorizar REF-23 (accion + escala con mano real), REF-28 (color del producto sobre fondo claro) y REF-24 (bodegon de material con espacio negativo). Descartar flotacion, reflejos sinteticos y fondos de viaje salvo evidencia real en la foto del operador.
 
 **Negativas:**
 - Prohibido inventar producto, manos, reflejos, sombras falsas, etiquetas legibles falsas o fondos de stock.
