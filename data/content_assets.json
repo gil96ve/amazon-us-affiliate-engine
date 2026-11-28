@@ -101,7 +101,20 @@
       ],
       "warnings": [
         "Input contained an invalid link host; the canonical ASIN was used instead."
-      ]
+      ],
+      "generated_media": {
+        "type": "operator_photo_composite",
+        "note": "Photo supplied by operator; composed locally with PIL/ffmpeg.",
+        "generated_at": "2026-11-28T22:30:12Z",
+        "images": [
+          "media/noco-boost-gb40/image-1.png",
+          "media/noco-boost-gb40/image-2.png"
+        ],
+        "video_clips": [
+          "media/noco-boost-gb40/clip-1.mp4",
+          "media/noco-boost-gb40/clip-2.mp4"
+        ]
+      }
     },
     {
       "schema_version": "1.0",
