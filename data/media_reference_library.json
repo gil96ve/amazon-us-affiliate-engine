@@ -1,0 +1,710 @@
+{
+  "schema_version": "1.0",
+  "generated_at": "2026-11-28T00:00:00Z",
+  "method": "textual_analysis_only",
+  "disclaimer": "No se inspeccionaron pixeles; los juicios se infieren de titulos, descripciones y recomendaciones editoriales de las fuentes.",
+  "sources": [
+    {
+      "id": "cherrydeck",
+      "title": "19 Creative Product Photography Ideas For Brands",
+      "url": "https://cherrydeck.com/blog/product-photography-ideas/",
+      "examples_used": 19
+    },
+    {
+      "id": "dash",
+      "title": "11 examples of creative product photography for DTC brands",
+      "url": "https://www.dash.app/blog/creative-product-photography",
+      "examples_used": 11
+    },
+    {
+      "id": "retouchinglabs",
+      "title": "Creative Advertising Photography Examples",
+      "url": "https://retouchinglabs.com/creative-advertising-photography-examples/",
+      "examples_used": 0,
+      "role": "cross_check_taxonomy_only"
+    }
+  ],
+  "criteria": {
+    "PD": "product_dominance",
+    "SS": "scroll_stop",
+    "ST": "storytelling_context",
+    "HT": "human_trust_proof",
+    "FP": "feasibility_with_operator_photo",
+    "CS": "affiliate_compliance_safety",
+    "scale": "1-5",
+    "max_total": 30
+  },
+  "records": [
+    {
+      "id": "REF-01",
+      "pattern": "still_life",
+      "name": "Still Life",
+      "source": "cherrydeck",
+      "source_url": "https://cherrydeck.com/blog/product-photography-ideas/#still-life",
+      "subject": "Cosmetics, Ritzenhoff, Plenaire",
+      "scores": {
+        "PD": 5,
+        "SS": 3,
+        "ST": 3,
+        "HT": 1,
+        "FP": 4,
+        "CS": 5
+      },
+      "total": 21,
+      "tags": [
+        "props",
+        "neutral_background",
+        "negative_space"
+      ],
+      "analysis": "Bodegon controlado; los props se subordinan al producto."
+    },
+    {
+      "id": "REF-02",
+      "pattern": "floating",
+      "name": "Floating products",
+      "source": "cherrydeck",
+      "source_url": "https://cherrydeck.com/blog/product-photography-ideas/#floating-products",
+      "subject": "Lena Zakharova, Fame Lights, Liliia Sharipova",
+      "scores": {
+        "PD": 5,
+        "SS": 5,
+        "ST": 3,
+        "HT": 1,
+        "FP": 2,
+        "CS": 4
+      },
+      "total": 20,
+      "tags": [
+        "suspension",
+        "editing",
+        "motion"
+      ],
+      "analysis": "Alto impacto pero existe por retoque; riesgo de sugerir propiedad falsa."
+    },
+    {
+      "id": "REF-03",
+      "pattern": "location",
+      "name": "Mesmerizing Locations",
+      "source": "cherrydeck",
+      "source_url": "https://cherrydeck.com/blog/product-photography-ideas/#mesmerizing-locations",
+      "subject": "Badesofa, Travelite, Blackroll",
+      "scores": {
+        "PD": 3,
+        "SS": 5,
+        "ST": 5,
+        "HT": 2,
+        "FP": 2,
+        "CS": 4
+      },
+      "total": 21,
+      "tags": [
+        "travel",
+        "aspiration",
+        "environment"
+      ],
+      "analysis": "Vende destino; el producto comparte foco con el entorno."
+    },
+    {
+      "id": "REF-04",
+      "pattern": "monochromatic",
+      "name": "Monochromatic",
+      "source": "cherrydeck",
+      "source_url": "https://cherrydeck.com/blog/product-photography-ideas/#monochromatic-tones",
+      "subject": "Dan Cristian Gocan, Ludovica Floris, Ritzenhoff",
+      "scores": {
+        "PD": 4,
+        "SS": 4,
+        "ST": 3,
+        "HT": 1,
+        "FP": 4,
+        "CS": 5
+      },
+      "total": 21,
+      "tags": [
+        "single_palette",
+        "tonal_variation"
+      ],
+      "analysis": "Paleta unica reduce ruido sin manipular el color del producto."
+    },
+    {
+      "id": "REF-05",
+      "pattern": "golden_hour",
+      "name": "Golden Hour",
+      "source": "cherrydeck",
+      "source_url": "https://cherrydeck.com/blog/product-photography-ideas/#golden-hour",
+      "subject": "5,0 Bier, Everdrop, Pfanner",
+      "scores": {
+        "PD": 3,
+        "SS": 4,
+        "ST": 4,
+        "HT": 2,
+        "FP": 3,
+        "CS": 5
+      },
+      "total": 21,
+      "tags": [
+        "warm_light",
+        "shadow_play"
+      ],
+      "analysis": "Luz calida; solo valido si la foto original ya tiene esa luz."
+    },
+    {
+      "id": "REF-06",
+      "pattern": "pop_of_colour",
+      "name": "Pop of color",
+      "source": "cherrydeck",
+      "source_url": "https://cherrydeck.com/blog/product-photography-ideas/#pop-of-color",
+      "subject": "Best Smile, XouXou, Perifit",
+      "scores": {
+        "PD": 4,
+        "SS": 5,
+        "ST": 3,
+        "HT": 1,
+        "FP": 4,
+        "CS": 5
+      },
+      "total": 22,
+      "tags": [
+        "contrast",
+        "neutral_backdrop"
+      ],
+      "analysis": "Fondo neutro mas acento cromatico del propio producto."
+    },
+    {
+      "id": "REF-07",
+      "pattern": "everyday_activities",
+      "name": "Everyday Activities",
+      "source": "cherrydeck",
+      "source_url": "https://cherrydeck.com/blog/product-photography-ideas/#everyday-activities",
+      "subject": "Brauzz, Frank Juice, Vorwerk Temial",
+      "scores": {
+        "PD": 3,
+        "SS": 4,
+        "ST": 5,
+        "HT": 4,
+        "FP": 2,
+        "CS": 4
+      },
+      "total": 22,
+      "tags": [
+        "relatable",
+        "use_case"
+      ],
+      "analysis": "Explica uso sin texto; exige set real."
+    },
+    {
+      "id": "REF-08",
+      "pattern": "luxury_lifestyle",
+      "name": "Luxurious Lifestyle",
+      "source": "cherrydeck",
+      "source_url": "https://cherrydeck.com/blog/product-photography-ideas/#luxurious-lifestyle",
+      "subject": "Pfanner, Badesofa, Reveel",
+      "scores": {
+        "PD": 2,
+        "SS": 5,
+        "ST": 5,
+        "HT": 3,
+        "FP": 1,
+        "CS": 4
+      },
+      "total": 20,
+      "tags": [
+        "aspiration",
+        "mood"
+      ],
+      "analysis": "Vende estatus; producto secundario y produccion dificil."
+    },
+    {
+      "id": "REF-09",
+      "pattern": "content_pour_out",
+      "name": "Content pour-out",
+      "source": "cherrydeck",
+      "source_url": "https://cherrydeck.com/blog/product-photography-ideas/#pour-out",
+      "subject": "Snack That, Schaebens",
+      "scores": {
+        "PD": 4,
+        "SS": 4,
+        "ST": 4,
+        "HT": 2,
+        "FP": 2,
+        "CS": 4
+      },
+      "total": 20,
+      "tags": [
+        "texture",
+        "inside_reveal"
+      ],
+      "analysis": "Prueba sensorial; no aplicable a solidos."
+    },
+    {
+      "id": "REF-10",
+      "pattern": "flat_lay",
+      "name": "Flat Lays",
+      "source": "cherrydeck",
+      "source_url": "https://cherrydeck.com/blog/product-photography-ideas/#flat-lays",
+      "subject": "Dr. Johanna Budwig, Kloster Kitchen",
+      "scores": {
+        "PD": 4,
+        "SS": 3,
+        "ST": 4,
+        "HT": 1,
+        "FP": 4,
+        "CS": 5
+      },
+      "total": 21,
+      "tags": [
+        "overhead",
+        "arrangement"
+      ],
+      "analysis": "Cenital ordenado; vigilar que accesorios no roben foco."
+    },
+    {
+      "id": "REF-11",
+      "pattern": "packaging",
+      "name": "Packaging show-off",
+      "source": "cherrydeck",
+      "source_url": "https://cherrydeck.com/blog/product-photography-ideas/#packaging",
+      "subject": "Carlsberg, Yours Truly, Odor",
+      "scores": {
+        "PD": 5,
+        "SS": 3,
+        "ST": 3,
+        "HT": 1,
+        "FP": 4,
+        "CS": 5
+      },
+      "total": 21,
+      "tags": [
+        "brand_asset",
+        "hero_pack"
+      ],
+      "analysis": "El envase real es el heroe; no anadir logos falsos."
+    },
+    {
+      "id": "REF-12",
+      "pattern": "hand_in_shot",
+      "name": "Hand-in-shot",
+      "source": "cherrydeck",
+      "source_url": "https://cherrydeck.com/blog/product-photography-ideas/#hand-in-shot",
+      "subject": "Kloster Kitchen, LAUX Deli, Verso Skincare",
+      "scores": {
+        "PD": 4,
+        "SS": 4,
+        "ST": 4,
+        "HT": 5,
+        "FP": 3,
+        "CS": 4
+      },
+      "total": 24,
+      "tags": [
+        "scale_cue",
+        "human_touch"
+      ],
+      "analysis": "Mano pequena aporta escala y prueba humana sin quitar protagonismo."
+    },
+    {
+      "id": "REF-13",
+      "pattern": "reflections",
+      "name": "Play with reflections",
+      "source": "cherrydeck",
+      "source_url": "https://cherrydeck.com/blog/product-photography-ideas/#mirrors",
+      "subject": "Perifit, Reveel, Vira Simon-Nikulina",
+      "scores": {
+        "PD": 4,
+        "SS": 5,
+        "ST": 3,
+        "HT": 1,
+        "FP": 2,
+        "CS": 4
+      },
+      "total": 19,
+      "tags": [
+        "mirror",
+        "gloss"
+      ],
+      "analysis": "Duplica el objeto; riesgo de reflejo manipulado."
+    },
+    {
+      "id": "REF-14",
+      "pattern": "swatches",
+      "name": "Swatches",
+      "source": "cherrydeck",
+      "source_url": "https://cherrydeck.com/blog/product-photography-ideas/#swatches",
+      "subject": "Plenaire",
+      "scores": {
+        "PD": 3,
+        "SS": 3,
+        "ST": 4,
+        "HT": 4,
+        "FP": 2,
+        "CS": 4
+      },
+      "total": 20,
+      "tags": [
+        "texture_on_skin",
+        "shade_range"
+      ],
+      "analysis": "Muestra tono y textura sobre piel; exige declaraciones verificables."
+    },
+    {
+      "id": "REF-15",
+      "pattern": "in_my_bag",
+      "name": "What's in my bag",
+      "source": "cherrydeck",
+      "source_url": "https://cherrydeck.com/blog/product-photography-ideas/#in-my-bag",
+      "subject": "Kloster Kitchen, Schaebens, Reveel",
+      "scores": {
+        "PD": 3,
+        "SS": 4,
+        "ST": 5,
+        "HT": 3,
+        "FP": 2,
+        "CS": 4
+      },
+      "total": 21,
+      "tags": [
+        "persona",
+        "portability"
+      ],
+      "analysis": "Ubica el producto en la rutina del comprador."
+    },
+    {
+      "id": "REF-16",
+      "pattern": "blurred_background",
+      "name": "Blurred Background",
+      "source": "cherrydeck",
+      "source_url": "https://cherrydeck.com/blog/product-photography-ideas/#blurred-background",
+      "subject": "Fassbrause, Lorenz Snacks, Everydays",
+      "scores": {
+        "PD": 4,
+        "SS": 4,
+        "ST": 4,
+        "HT": 2,
+        "FP": 3,
+        "CS": 5
+      },
+      "total": 22,
+      "tags": [
+        "shallow_dof",
+        "separation"
+      ],
+      "analysis": "Aisa el producto con profundidad de campo ya presente."
+    },
+    {
+      "id": "REF-17",
+      "pattern": "work_from_home",
+      "name": "Work from home",
+      "source": "cherrydeck",
+      "source_url": "https://cherrydeck.com/blog/product-photography-ideas/#wfh",
+      "subject": "Blackroll, Inexterior",
+      "scores": {
+        "PD": 3,
+        "SS": 3,
+        "ST": 5,
+        "HT": 3,
+        "FP": 2,
+        "CS": 4
+      },
+      "total": 20,
+      "tags": [
+        "desk_context",
+        "routine"
+      ],
+      "analysis": "Muy cercano a nuestros nichos; necesita set real."
+    },
+    {
+      "id": "REF-18",
+      "pattern": "geometric_shapes",
+      "name": "Geometric shapes",
+      "source": "cherrydeck",
+      "source_url": "https://cherrydeck.com/blog/product-photography-ideas/#geometric-shapes",
+      "subject": "Klarheit, Kloster Kitchen, The Illusionist Gin",
+      "scores": {
+        "PD": 4,
+        "SS": 4,
+        "ST": 3,
+        "HT": 1,
+        "FP": 3,
+        "CS": 5
+      },
+      "total": 20,
+      "tags": [
+        "lines",
+        "balance"
+      ],
+      "analysis": "Formas guian la mirada sin objetos nuevos."
+    },
+    {
+      "id": "REF-19",
+      "pattern": "isometric",
+      "name": "Isometric Patterns",
+      "source": "cherrydeck",
+      "source_url": "https://cherrydeck.com/blog/product-photography-ideas/#isometric-patterns",
+      "subject": "Eric Blackman, Tassiana Rovai",
+      "scores": {
+        "PD": 3,
+        "SS": 4,
+        "ST": 4,
+        "HT": 1,
+        "FP": 2,
+        "CS": 4
+      },
+      "total": 18,
+      "tags": [
+        "repetition",
+        "grid"
+      ],
+      "analysis": "Ritmo por repeticion; exige varias unidades."
+    },
+    {
+      "id": "REF-20",
+      "pattern": "model",
+      "name": "Batch London: Model Photography",
+      "source": "dash",
+      "source_url": "https://www.dash.app/blog/creative-product-photography",
+      "subject": "Batch London",
+      "scores": {
+        "PD": 4,
+        "SS": 4,
+        "ST": 4,
+        "HT": 5,
+        "FP": 2,
+        "CS": 4
+      },
+      "total": 23,
+      "tags": [
+        "fit_on_body",
+        "soft_light"
+      ],
+      "analysis": "Modelo alineado a la audiencia; alta prueba humana."
+    },
+    {
+      "id": "REF-21",
+      "pattern": "influencer",
+      "name": "Rhode Skin: Influencer photography",
+      "source": "dash",
+      "source_url": "https://www.dash.app/blog/creative-product-photography",
+      "subject": "Rhode Skin / Matilda Djerf",
+      "scores": {
+        "PD": 3,
+        "SS": 5,
+        "ST": 5,
+        "HT": 5,
+        "FP": 1,
+        "CS": 3
+      },
+      "total": 22,
+      "tags": [
+        "creator_partnership",
+        "rights"
+      ],
+      "analysis": "Credibilidad prestada; requiere permisos y control de derechos."
+    },
+    {
+      "id": "REF-22",
+      "pattern": "floating",
+      "name": "Lemme: Floating products",
+      "source": "dash",
+      "source_url": "https://www.dash.app/blog/creative-product-photography",
+      "subject": "Lemme",
+      "scores": {
+        "PD": 4,
+        "SS": 5,
+        "ST": 4,
+        "HT": 1,
+        "FP": 2,
+        "CS": 4
+      },
+      "total": 20,
+      "tags": [
+        "swirling_liquid",
+        "ingredients"
+      ],
+      "analysis": "Suspension con ingredientes; edicion intensiva."
+    },
+    {
+      "id": "REF-23",
+      "pattern": "hand_in_shot",
+      "name": "Neighbourhood Botanicals: Hand-in-shot",
+      "source": "dash",
+      "source_url": "https://www.dash.app/blog/creative-product-photography",
+      "subject": "Neighbourhood Botanicals",
+      "scores": {
+        "PD": 4,
+        "SS": 4,
+        "ST": 4,
+        "HT": 5,
+        "FP": 3,
+        "CS": 4
+      },
+      "total": 24,
+      "tags": [
+        "pouring_action",
+        "scale_shot",
+        "soft_light"
+      ],
+      "analysis": "Duo de accion y escala real; patron mas completo."
+    },
+    {
+      "id": "REF-24",
+      "pattern": "still_life",
+      "name": "Calla: Still life",
+      "source": "dash",
+      "source_url": "https://www.dash.app/blog/creative-product-photography",
+      "subject": "Calla",
+      "scores": {
+        "PD": 5,
+        "SS": 3,
+        "ST": 3,
+        "HT": 1,
+        "FP": 4,
+        "CS": 5
+      },
+      "total": 21,
+      "tags": [
+        "material_focus",
+        "negative_space"
+      ],
+      "analysis": "Detalle de material con luz rasante; maxima transferencia."
+    },
+    {
+      "id": "REF-25",
+      "pattern": "everyday_activities",
+      "name": "UN:IK Clothing: Everyday activities",
+      "source": "dash",
+      "source_url": "https://www.dash.app/blog/creative-product-photography",
+      "subject": "UN:IK Clothing",
+      "scores": {
+        "PD": 3,
+        "SS": 4,
+        "ST": 5,
+        "HT": 4,
+        "FP": 2,
+        "CS": 4
+      },
+      "total": 22,
+      "tags": [
+        "basketball",
+        "movement"
+      ],
+      "analysis": "Uso y movimiento; producto reparte foco con la escena."
+    },
+    {
+      "id": "REF-26",
+      "pattern": "monochromatic",
+      "name": "Parch: Monochromatic",
+      "source": "dash",
+      "source_url": "https://www.dash.app/blog/creative-product-photography",
+      "subject": "Parch",
+      "scores": {
+        "PD": 4,
+        "SS": 4,
+        "ST": 4,
+        "HT": 1,
+        "FP": 4,
+        "CS": 5
+      },
+      "total": 22,
+      "tags": [
+        "single_palette",
+        "tonal_depth"
+      ],
+      "analysis": "Paleta continua en bebida; elegante y seguro."
+    },
+    {
+      "id": "REF-27",
+      "pattern": "content_pour_out",
+      "name": "Hello Sunday: Content pour-out",
+      "source": "dash",
+      "source_url": "https://www.dash.app/blog/creative-product-photography",
+      "subject": "Hello Sunday",
+      "scores": {
+        "PD": 4,
+        "SS": 4,
+        "ST": 4,
+        "HT": 3,
+        "FP": 2,
+        "CS": 4
+      },
+      "total": 21,
+      "tags": [
+        "glossy_texture",
+        "application"
+      ],
+      "analysis": "Textura de SPF en primer plano sin afirmar resultados."
+    },
+    {
+      "id": "REF-28",
+      "pattern": "pop_of_colour",
+      "name": "United Sodas: Pop of colour",
+      "source": "dash",
+      "source_url": "https://www.dash.app/blog/creative-product-photography",
+      "subject": "United Sodas",
+      "scores": {
+        "PD": 5,
+        "SS": 5,
+        "ST": 3,
+        "HT": 1,
+        "FP": 4,
+        "CS": 5
+      },
+      "total": 23,
+      "tags": [
+        "vivid_cans",
+        "white_packaging",
+        "negative_space"
+      ],
+      "analysis": "Color del producto real sobre fondo claro; impacto sin inventiva."
+    },
+    {
+      "id": "REF-29",
+      "pattern": "location",
+      "name": "Whimsy + Row: Location photography",
+      "source": "dash",
+      "source_url": "https://www.dash.app/blog/creative-product-photography",
+      "subject": "Whimsy + Row",
+      "scores": {
+        "PD": 2,
+        "SS": 5,
+        "ST": 5,
+        "HT": 3,
+        "FP": 1,
+        "CS": 4
+      },
+      "total": 20,
+      "tags": [
+        "earthy_tones",
+        "golden_hour"
+      ],
+      "analysis": "Vende estilo de vida; producto subordinado al lugar."
+    },
+    {
+      "id": "REF-30",
+      "pattern": "ugc",
+      "name": "My Way Up: User-generated content",
+      "source": "dash",
+      "source_url": "https://www.dash.app/blog/creative-product-photography",
+      "subject": "My Way Up",
+      "scores": {
+        "PD": 3,
+        "SS": 4,
+        "ST": 5,
+        "HT": 5,
+        "FP": 2,
+        "CS": 3
+      },
+      "total": 22,
+      "tags": [
+        "before_after",
+        "social_proof"
+      ],
+      "analysis": "Prueba social maxima; exige consentimiento y resultados no atipicos."
+    }
+  ],
+  "top_3": [
+    "REF-23",
+    "REF-28",
+    "REF-24"
+  ],
+  "tie_note": "REF-12 tambien suma 24; se sustituye por REF-24 para diversificar patrones y priorizar transferencia con una sola foto."
+}

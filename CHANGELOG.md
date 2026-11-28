@@ -7,6 +7,8 @@ Todas las mejoras se registran aquí. Formato semántico: `feat(skill): ...` / `
 - `fix(skill)`: v1.1.0 — nueva skill `04_SKILL_PRODUCT_MEDIA_DIRECTOR` con dirección de arte, fail-closed por derechos de imagen y KPI 4.
 - `fix(skill)`: renderer de fotos reales reescrito: producto dominante, scrim inferior localizado, zoom controlado y metadata saneada.
 - `feat(skill)`: contrato `data/media_briefs.json` validado por `scripts/validate_contracts.py`.
+- `docs(research)`: 30 composiciones publicitarias analizadas y comparadas en `docs/research/product-photo-composition-30.md` + `data/media_reference_library.json`.
+- `fix(skill)`: la skill 04 incorpora los tres patrones canónicos resultantes de la investigacion.
 
 - `feat(skill)`: lote 01 generado para 3 ASIN con guion, prompts y páginas de producto.
 - `feat(skill)`: assets multimedia locales (PNG + MP4) derivados de los prompts verificados, sin fotografías ni precios inventados.
