@@ -21,15 +21,30 @@ Final photos must come from the operator or a documented license. Concept sets r
 
 ## Official references
 
+Verified from the live Amazon docs on 2026-11-29. The old documentation root URL returned 404; the live entry point is `/introduction`.
+
 - Amazon Associates US: <https://affiliate-program.amazon.com>
-- Creators API documentation: <https://affiliate-program.amazon.com/creatorsapi/docs/en-us/>
+- Creators API introduction: <https://affiliate-program.amazon.com/creatorsapi/docs/en-us/introduction>
 - Sign up as an Associate: <https://affiliate-program.amazon.com/creatorsapi/docs/en-us/onboarding/sign-up-as-an-amazon-associate>
 - Register for Creators API: <https://affiliate-program.amazon.com/creatorsapi/docs/en-us/onboarding/register-for-creators-api>
 - Request format: <https://affiliate-program.amazon.com/creatorsapi/docs/en-us/get-started/using-curl>
 - Migration from PA-API: <https://affiliate-program.amazon.com/creatorsapi/docs/en-us/migrating-to-creatorsapi-from-paapi>
 - Associates Program Policies: <https://affiliate-program.amazon.com/help/operating/policies>
 
-Amazon documents up to two applications per store and two credentials per application. Only the primary account owner can sign up.
+## Prerequisites — the API is not publicly available
+
+From the official Introduction and Registration pages:
+
+1. You must be enrolled in the **Amazon Associates Program for the target marketplace** (US here). Registration requires a public site URL; the GitHub Pages portal already satisfies that.
+2. Your Associates account must have **final acceptance**. If it is pending, submit the [Contact Us form](https://affiliate-program.amazon.com/contact), choose subject **Creators API**, and explain the use case. Amazon states a specialist responds in **3–4 days**.
+3. The Introduction page states you need **at least 10 qualifying sales within the past 30 days** to access the PA API through Creators API. The registration page says access is only for associates who have referred qualified sales and been accepted.
+4. **Only the primary account owner** of the Associates store can sign up. You can confirm primary ownership in Associate Central: if you can open the payment-method update and tax interview pages, you are the primary owner.
+5. Amazon allows **up to two applications per store and two credentials per application**.
+6. The `partner_tag` must be the **Associate tag actually assigned to your US account**, not an arbitrary value. This repo currently hardcodes `vettedgearlab-20`; confirm yours matches before any live request. The tag also works only in the marketplace where you registered.
+
+Credentials are generated inside Associates Central: sign in → **Tools** → **Creators API** → **Create Application** → name it → **Add New Credential** → copy **Credential ID**, **Secret** and **Version**, or download the CSV to a safe place. The secret is shown only at creation. There is no way to generate these keys from code or a third-party service.
+
+If you do not meet these conditions, the engine stays fail-closed. The interim path is operator-owned product photos plus manufacturer/official documentation as claim sources, with explicit human approval; the research gate must be extended to accept that evidence class before any artifact is created.
 
 ## Store credentials outside the repository
 

@@ -4,6 +4,7 @@ Todas las mejoras se registran aquí. Formato semántico: `feat(skill): ...` / `
 
 ## [Unreleased]
 
+- `docs(api)`: requisitos reales de Creators API verificados en la documentación oficial: cuenta Associates aceptada, ≥10 ventas calificadas en 30 días, titular principal y aprobación final; se corrige el enlace 404 de la guía. La API no es pública ni gratuita.
 - `feat(research)`: estrategia research-first en `docs/research-first-strategy.md` con jerarquía de fuentes, evidence packs, frescura y fail-closed. El gate `scripts/validate_research_evidence.py` bloquea cualquier creación sin evidencia verificada.
 - `feat(skill)`: skill 00 v1.2.0 convierte el research gate en preflight obligatorio antes de skills 01–05; sin pack válido emite `BLOCKED` y no crea nada.
 - `fix(compliance)`: el disclosure exacto se coloca dentro de la sección `#cta` antes del enlace en las 11 páginas; el validador rechaza disclosure ausente, tardío o fuera de la sección.
