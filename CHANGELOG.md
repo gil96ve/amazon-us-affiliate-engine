@@ -4,6 +4,10 @@ Todas las mejoras se registran aquí. Formato semántico: `feat(skill): ...` / `
 
 ## [Unreleased]
 
+- `feat(research)`: deep-dive dossier for catalog product n.º 2 (`B0DWRYJWKG`, WOLFBOX MegaVolt 24Air) covering the official product page/JSON, help-center manual index, four manufacturer guides, 11 product images and the intro video. Stored official media in gitignored research staging with hashes and EXIF-stripped previews; no page, evidence pack, claim approval or promotion. Flagged a blocked 10L diesel vs 6L diesel spec conflict. Documented in `docs/research/wolfbox-megavolt24air-deep-dive.md`.
+- `feat(media)`: `scripts/collect_manufacturer_media.py` stages manufacturer-owned media for local human review only, with exact URLs, SHA-256, dimensions, EXIF detection and clean PNG previews. Rights remain `MANUFACTURER_COPYRIGHT_NOT_LICENSED`; nothing is publishable or promoted.
+- `fix(research)`: `scripts/capture_evidence_snapshot.py` retries transient 403/429/5xx with bounded backoff while keeping the exact required `User-Agent: Agent/vettedgearlab-affiliate-engine`.
+
 - `feat(media)`: pipeline fail-closed `scripts/find_licensed_product_images.py` con Openverse y Wikimedia Commons directo, whitelist de licencias, consultas alternativas, reintento/throttling, filtro de modelo exacto y dHash determinista; la referencia puede ser del fabricante o una foto de Amazon traída solo a memoria, sin guardarla, publicarla ni enviarla a un modelo. Documentado en `docs/licensed-image-discovery.md`.
 - `feat(media)`: corredor `scripts/batch_find_product_images.py` y reglas `data/image_search_rules.json` para los 20 ASIN del catálogo contra ambos proveedores. Captura 18 snapshots de identidad de terceros, procesa los 20 ASIN, 0 errores fatales, 0 promociones y 4 candidatas en `REVIEW_REQUIRED` (3 NOCO GB40, 1 eero Pro 7 CC0); el resto `BLOCKED`.
 - `feat(research)`: aprobación del operador registrada en las 10 claims de `B0HJ9ZNRKT`; gate en `PASS` para ambos ASIN.

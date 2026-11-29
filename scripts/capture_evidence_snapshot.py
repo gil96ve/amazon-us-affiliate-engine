@@ -10,18 +10,22 @@ evidence pack can reference both the snapshot path and the digest.
 
 This script only stores public policy pages and manufacturer documentation.
 It never stores Amazon Program Content, product images or page screenshots.
+Transient HTTP 403/429/5xx responses are retried with bounded backoff; the
+User-Agent still includes ``Agent/<AGENT_NAME>`` on every request.
 """
 from __future__ import annotations
 
 import hashlib
 import json
 import sys
+import time
 import urllib.error
 import urllib.request
 from datetime import datetime, timezone
 from pathlib import Path
 
 AGENT_NAME = "vettedgearlab-affiliate-engine"
+REQUEST_ATTEMPTS = (0, 2, 5, 10)
 
 
 def main() -> int:
@@ -45,22 +49,37 @@ def main() -> int:
         },
         method="GET",
     )
-    try:
-        with urllib.request.urlopen(request, timeout=60) as response:
-            payload = response.read()
-            final_url = response.geturl()
-            status = response.status
-    except urllib.error.HTTPError as exc:
-        print(json.dumps({
-            "status": "BLOCKED", "reason": "HTTP_ERROR", "code": exc.code,
-            "url": url,
-        }, ensure_ascii=False))
-        return 1
-    except urllib.error.URLError as exc:
-        print(json.dumps({
-            "status": "BLOCKED", "reason": "NETWORK_ERROR",
-            "detail": type(exc.reason).__name__, "url": url,
-        }, ensure_ascii=False))
+    last_error: Exception | None = None
+    payload = b""
+    final_url = url
+    status = 0
+    for delay in REQUEST_ATTEMPTS:
+        if delay:
+            time.sleep(delay)
+        try:
+            with urllib.request.urlopen(request, timeout=60) as response:
+                payload = response.read()
+                final_url = response.geturl()
+                status = response.status
+            break
+        except urllib.error.HTTPError as exc:
+            last_error = exc
+            if exc.code not in (403, 429, 500, 502, 503, 504):
+                break
+        except urllib.error.URLError as exc:
+            last_error = exc
+    else:
+        if isinstance(last_error, urllib.error.HTTPError):
+            print(json.dumps({
+                "status": "BLOCKED", "reason": "HTTP_ERROR",
+                "code": last_error.code, "url": url,
+            }, ensure_ascii=False))
+        else:
+            print(json.dumps({
+                "status": "BLOCKED", "reason": "NETWORK_ERROR",
+                "detail": type(last_error.reason).__name__ if last_error else "UNKNOWN",
+                "url": url,
+            }, ensure_ascii=False))
         return 1
 
     if status != 200 or not payload:

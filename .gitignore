@@ -1,5 +1,6 @@
 data/staging/
 data/image_candidates/
+data/manufacturer_media/
 __pycache__/
 *.py[cod]
 .env
