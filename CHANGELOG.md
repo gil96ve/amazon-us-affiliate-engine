@@ -4,6 +4,8 @@ Todas las mejoras se registran aquí. Formato semántico: `feat(skill): ...` / `
 
 ## [Unreleased]
 
+- `feat(paapi)`: conector `scripts/fetch_paapi_images.py` para GetItems 5.0 con SigV4; descarga imágenes permitidas, sanea metadata y declara `source_rights: pa_api`. Fail-closed sin credenciales.
+- `docs(paapi)`: guía segura `docs/paapi-image-intake.md` con credenciales fuera del repo y flujo dry-run → piloto → completo.
 - `fix(media)`: `image-2.png` usa `fit_contain` sobre el crop unión producto+accesorios; ya no se cortan pinzas, cable, funda ni guía. Nueva revisión local: confianza 10/10, "all included accessories".
 - `feat(skill)`: nueva skill `05_SKILL_RUNWAY_PRODUCT_DIRECTOR` (v1.0.0) para hero centrado, producto con accesorios y clip runway 2.5D desde foto real con derechos declarados.
 - `feat(media)`: `scripts/build_runway_media.py` + `scripts/probe_photo_bbox.py`; `image-1.png`, `image-2.png` y `clip-3.mp4` regenerados para NOCO GB40 con CTA/disclosure exactos y metadata limpia.
