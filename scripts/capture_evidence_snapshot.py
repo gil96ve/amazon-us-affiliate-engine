@@ -11,7 +11,7 @@ evidence pack can reference both the snapshot path and the digest.
 This script only stores public policy pages and manufacturer documentation.
 It never stores Amazon Program Content, product images or page screenshots.
 Transient HTTP 403/429/5xx responses are retried with bounded backoff; the
-User-Agent still includes ``Agent/<AGENT_NAME>`` on every request.
+User-Agent is exactly ``Agent/<AGENT_NAME>`` on every request.
 """
 from __future__ import annotations
 

@@ -29,6 +29,9 @@
 | Manufacturer Amazon-picks guide | `https://wolfbox.com/blogs/jump-starter-with-air-compressor/best-jump-starter-with-air-compressor-on-amazon-top-picks-for-2026` | `data/evidence_snapshots/wolfbox-megavolt24air-amazon-picks.json` | `b731bbb5b2061c4886ac98e697a4837ad377871e2102c548a7c2047b08cfd6a7` |
 | Manufacturer tire-charge guide | `https://wolfbox.com/blogs/jump-starter-with-air-compressor/how-many-tires-can-a-jump-starter-inflate-on-one-charge` | `data/evidence_snapshots/wolfbox-megavolt24air-tire-charge.json` | `6a644b04b408e1e28cd9978c805d7c07b6a9e7e10f8656b878cf54972fc54799` |
 | Manufacturer comparison guide | `https://wolfbox.com/blogs/jump-starter-with-air-compressor/wolfbox-vs-stanley-jump-starter-with-air-compressor-value-compared` | `data/evidence_snapshots/wolfbox-megavolt24air-vs-stanley.json` | `c3a20831e4ae2b383fe38258d9cf972677a4746e6197c83610797c4799d5d97a` |
+| WOLFBOX Terms of Service (rights clause) | `https://wolfbox.com/policies/terms-of-service` | `data/evidence_snapshots/wolfbox-terms-of-service.html` | `1ebebdcefd9f8f7888ce7f598f96ffee8021f424bd9da3d6e58dbb8fc4e9669e` |
+| WOLFBOX Affiliate Program (free to join; contact) | `https://wolfbox.com/pages/affiliate-program` | `data/evidence_snapshots/wolfbox-affiliate-program.html` | `7ff486058c3bc8d680f780ef86014683da19621923e29da91aff93e76f46f15c` |
+| WOLFBOX Content Creator Program | `https://wolfbox.com/pages/content-creator-program` | `data/evidence_snapshots/wolfbox-content-creator-program.html` | `993038ed94e1135b9898d8fdaa162c0e689102b471fd225d3bf47ee36c888787` |
 
 The direct HTTP capture of `wolfbox.com` returned `429`, so the official page was read through the local Orca browser with the same `Agent/vettedgearlab-affiliate-engine` User-Agent policy recorded in the collector, and the JSON response was stored byte-for-byte. No Amazon Program Content was copied into these snapshots.
 
@@ -93,7 +96,33 @@ The dHash comparison is deterministic and local only. A distance of 24–41 mean
 
 Video source: `https://cdn.shopify.com/videos/c/vp/b4a20d6ccfd04dfe9f069a81a520ae16/b4a20d6ccfd04dfe9f069a81a520ae16.SD-480p-1.5Mbps-58124455.mp4`, 1,082,905 bytes, SHA-256 recorded in `inventory.json`. It is staged for review only. If used in a future video, the disclosure must be inside the video, preferably audio + text.
 
-## 6. Decisions and next actions
+## 6. Would a disclaimer or credit sheet make the photos usable?
+
+**No.** A notice saying where the photos came from is good practice *after* permission exists, but it does not create a licence and does not override the copyright owner's terms.
+
+The captured WOLFBOX Terms of Service state verbatim:
+
+> All content included as part of the Service, such as text, graphics, logos, images, as well as the compilation thereof, and any software used on the Site, is the property of WOLFBOX or its suppliers and protected by copyright and other laws that protect intellectual property and proprietary rights.
+
+> You will not modify, publish, transmit, reverse engineer, participate in the transfer or sale, create derivative works, or in any way exploit any of the content, in whole or in part, found on the Site. [...] You will use protected content solely for your personal use and will make no other use of the content without the express written permission of WOLFBOX and the copyright owner. [...] We do not grant you any licenses, express or implied, to the intellectual property of WOLFBOX or our licensors except as expressly authorized by these Terms.
+
+So the exact missing element is **express written permission**, not attribution. Two separate obligations must not be confused:
+
+- `As an Amazon Associate I earn from qualifying purchases.` is the FTC/Associates affiliate disclosure. It says nothing about image rights.
+- A photo credit / `Source: WOLFBOX product page` note is attribution. It only becomes relevant once a licence or permission allows the use.
+
+US `fair use` (17 U.S.C. § 107) is a fact-specific defence, not a permission. Here the factors are unfavourable for our intended use: commercial affiliate page, Creative/photographic works, entire images, and a market where those images are exactly the manufacturer's marketing material. We do not rely on it. "Nominative fair use" of the brand name to identify the product is different from reusing copyrighted photographs.
+
+### Paths that would actually unblock the images
+
+1. **Written permission from WOLFBOX.** Contact `service@wolfbox.com` and/or `affiliate@wolfbox.com`. Ask explicitly for permission to reproduce, crop/EXIF-clean, host and display the named product images on our site, including the required credit wording and an expiry/term. Store the reply as operator evidence with snapshot path and SHA-256, then add a `media_rights` record before any promotion.
+2. **Join the free WOLFBOX Affiliate Program or Content Creator Program** and obtain official brand assets under a written grant. Both pages were captured above; neither page itself grants a general image licence.
+3. **Use the operator's own photograph** of the unit. This remains the $0, lowest-risk route and was already chosen for the interim flow.
+4. **Keep the CC0/CC BY Commons/Openverse candidates** as the only automatically promotable source, with verifiable licence URL, exact-model match and attribution.
+
+Until one of those happens, the staged files stay in gitignored `data/manufacturer_media/B0DWRYJWKG/` with status `REVIEW_ONLY`. No crop, re-encode, EXIF-cleaned preview or credit sheet changes that status.
+
+## 7. Decisions and next actions
 
 1. **No content was created** for `B0DWRYJWKG`. No evidence pack, page, product record or promoted asset.
 2. **Engine-size claim is blocked** pending resolution of 10L diesel vs 6L diesel.
