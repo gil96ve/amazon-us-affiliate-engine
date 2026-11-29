@@ -36,7 +36,7 @@ For slug `<slug>` under `docs/media/<slug>/`:
 | File | Type | Requirement |
 |---|---|---|
 | `image-1.png` | hero centered | Product occupies at least 70% of frame width, centered, no price. |
-| `image-2.png` | product with accessories | Crop includes the product and visible accessories from the same real photo. |
+| `image-2.png` | product with accessories | Union crop of product + accessories is fitted with `contain`, never `cover`, so every accessory edge stays visible. |
 | `clip-3.mp4` | runway 2.5D | 1280×720, 30 fps, 6 s, H.264/yuv420p, no audio, slow left-to-center move with parallax/light/shadow. |
 
 All PNG files must have empty `info` (`exif`, `xmp`, `icc` absent). All videos are generated locally with FFmpeg. No upload, no API key, no cloud rendering.

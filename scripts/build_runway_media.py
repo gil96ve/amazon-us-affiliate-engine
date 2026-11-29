@@ -66,8 +66,8 @@ def pixel_bbox(image: Image.Image, bbox: tuple[int, int, int, int], pad: float =
     )
 
 
-def crop_pad(image: Image.Image, bbox: tuple[int, int, int, int]) -> Image.Image:
-    return image.crop(pixel_bbox(image, bbox))
+def crop_pad(image: Image.Image, bbox: tuple[int, int, int, int], pad: float = 0.08) -> Image.Image:
+    return image.crop(pixel_bbox(image, bbox, pad=pad))
 
 
 def gradient(top=None, bottom=None) -> Image.Image:
@@ -109,6 +109,19 @@ def fit_width(image: Image.Image, target_w: int) -> Image.Image:
     return image.resize((target_w, max(1, int(image.height * scale))), Image.Resampling.LANCZOS)
 
 
+def fit_contain(image: Image.Image, size=(W, H)) -> Image.Image:
+    """Fit the entire source crop inside the frame without cutting any edge."""
+    sw, sh = size
+    scale = min(sw / image.width, sh / image.height)
+    resized = image.resize(
+        (max(1, int(image.width * scale)), max(1, int(image.height * scale))),
+        Image.Resampling.LANCZOS,
+    )
+    canvas = gradient()
+    canvas.paste(resized, ((sw - resized.width) // 2, (sh - resized.height) // 2))
+    return canvas
+
+
 def add_text(image: Image.Image, caption: str) -> Image.Image:
     image = scrim(image)
     d = ImageDraw.Draw(image)
@@ -138,7 +151,9 @@ def compose_hero(source: Image.Image, bbox: tuple[int, int, int, int], caption: 
 
 
 def compose_accessories(source: Image.Image, bbox: tuple[int, int, int, int], caption: str) -> Image.Image:
-    return add_text(fit_cover(crop_pad(source, bbox)), caption)
+    # The operator rejected the previous cover crop because accessories were cut.
+    # Contain guarantees every edge of the union crop stays inside the frame.
+    return add_text(fit_contain(crop_pad(source, bbox, pad=0.03)), caption)
 
 
 def soft_cutout(image: Image.Image) -> Image.Image:
@@ -191,9 +206,9 @@ def main() -> int:
     ap.add_argument("--source", default="assets/products/B015TKUPIC.jpg")
     ap.add_argument("--out-dir", default="docs/media/noco-boost-gb40")
     ap.add_argument("--product-bbox", default="53,189,442,350")
-    ap.add_argument("--combo-bbox", default="53,189,957,945")
+    ap.add_argument("--combo-bbox", default="53,189,957,945", help="Union crop: product plus all accessories, normalized 0-1000")
     ap.add_argument("--hero-caption", default="One box for two failures")
-    ap.add_argument("--accessory-caption", default="The compact unit in hand")
+    ap.add_argument("--accessory-caption", default="Unit, clamps, cable and pouch")
     ap.add_argument("--runway-caption", default="Ready when the battery is not")
     ap.add_argument("--brief-out", default="data/runway_media_briefs.json")
     ap.add_argument("--light", action="store_true", help="Use a bright studio background with dark text")
