@@ -28,11 +28,17 @@ herramienta de **investigación** que nunca publica ni promueve imágenes por s�
    staging. Solo el operador puede autorizar su promoción, con limpieza de
    metadata y registro en `media_rights`.
 
-## Proveedor
+## Proveedores
 
-Se consulta la API pública de [Openverse](https://api.openverse.org/), que
-agrega Wikimedia Commons, Flickr y otros repositorios con metadatos de licencia.
-Todas las peticiones usan `User-Agent: Agent/vettedgearlab-affiliate-engine`.
+Se consultan dos proveedores con metadatos de licencia verificables:
+[Openverse](https://api.openverse.org/) (agrega Commons, Flickr y otros) y la
+API directa de [Wikimedia Commons](https://commons.wikimedia.org/w/api.php).
+Commons se consulta con `--provider commons` o `--provider both`; se admiten
+consultas adicionales con `--query-alt`. Las licencias se normalizan desde
+`extmetadata`: solo `cc0` y `by` pasan; `by-sa`, `by-nc`, `by-nd` y las
+desconocidas se rechazan. Todas las peticiones usan
+`User-Agent: Agent/vettedgearlab-affiliate-engine`, con reintento acotado y
+throttling para no disparar límites de tasa.
 
 ## Uso
 
@@ -70,11 +76,12 @@ dHash, por defecto 12 de 64 bits), `--page-size`, `--stage-dir`.
 ## Lote completo del catálogo
 
 `scripts/batch_find_product_images.py` aplica el pipeline a los 20 ASIN de
-`data/catalog.json`. Las reglas de consulta y de modelo exacto viven en
-`data/image_search_rules.json`; las consultas son amplias y los regex hacen el
-filtrado. Si falta un snapshot de identidad, se captura el HTML público de
-`camelcamelcamel.com/product/<ASIN>` con el User-Agent obligatorio. Solo se
-guarda texto: nunca bytes de imagen de Amazon.
+`data/catalog.json` contra **ambos proveedores**. Las reglas de consulta,
+consultas alternativas y modelo exacto viven en `data/image_search_rules.json`;
+las consultas son amplias y los regex hacen el filtrado. Si falta un snapshot
+de identidad, se captura el HTML público de `camelcamelcamel.com/product/<ASIN>`
+con el User-Agent obligatorio. Solo se guarda texto: nunca bytes de imagen de
+Amazon.
 
 ```powershell
 python scripts/batch_find_product_images.py
@@ -82,14 +89,17 @@ python scripts/batch_find_product_images.py
 
 El resumen se escribe en `data/image_candidates/summary.json` (gitignored).
 
-Resultado de la ejecución del 2026-11-29: 20 ASIN procesados, 0 errores
-fatales, 0 imágenes promovidas, 1 candidata en `REVIEW_REQUIRED` (NOCO GB40,
-CC BY 2.0, distancia dHash 31) y el resto `BLOCKED`. La candidata NOCO tiene
-título y licencia verificables, pero la diferencia visual exige revisión humana.
+Resultado de la ejecución ampliada del 2026-11-29: 20 ASIN procesados, 0 errores
+fatales, 0 imágenes promovidas y **4 candidatas en `REVIEW_REQUIRED`**: tres para
+NOCO GB40 (una CC BY 2.0 del producto, una copia en Commons y una de pinzas de
+batería que menciona el modelo) y una para eero Pro 7 (CC0, `Eero Pro 7 Internet
+Router.jpg`). El resto quedó `BLOCKED`. Todas tienen licencia y modelo filtrados,
+pero la distancia dHash exige revisión humana antes de cualquier promoción.
 
 ## Salida
 
-El reporte JSON contiene `status`, `reason`, cada candidata con su decisión y
+El reporte JSON contiene `status`, `reason`, `providers`, `queries`,
+`endpoints`, `search_errors` (si los hay), cada candidata con su decisión y
 motivos, `accepted`, `review`, y las banderas `amazon_reference_in_memory`,
 `amazon_images_stored: false`, `amazon_images_published: false`,
 `model_used: false`, `reference.stored: false`. Los estados son

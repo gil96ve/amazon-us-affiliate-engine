@@ -4,8 +4,8 @@ Todas las mejoras se registran aquí. Formato semántico: `feat(skill): ...` / `
 
 ## [Unreleased]
 
-- `feat(media)`: pipeline fail-closed `scripts/find_licensed_product_images.py` con búsqueda Openverse, whitelist de licencias, filtro de modelo exacto y dHash determinista; la referencia puede ser del fabricante o una foto de Amazon traída solo a memoria, sin guardarla, publicarla ni enviarla a un modelo. Documentado en `docs/licensed-image-discovery.md`.
-- `feat(media)`: corredor `scripts/batch_find_product_images.py` y reglas `data/image_search_rules.json` para los 20 ASIN del catálogo. Captura 18 snapshots de identidad de terceros, procesa los 20 ASIN, 0 errores fatales, 0 promociones, 1 candidata en `REVIEW_REQUIRED` (NOCO GB40, CC BY 2.0) y el resto `BLOCKED`.
+- `feat(media)`: pipeline fail-closed `scripts/find_licensed_product_images.py` con Openverse y Wikimedia Commons directo, whitelist de licencias, consultas alternativas, reintento/throttling, filtro de modelo exacto y dHash determinista; la referencia puede ser del fabricante o una foto de Amazon traída solo a memoria, sin guardarla, publicarla ni enviarla a un modelo. Documentado en `docs/licensed-image-discovery.md`.
+- `feat(media)`: corredor `scripts/batch_find_product_images.py` y reglas `data/image_search_rules.json` para los 20 ASIN del catálogo contra ambos proveedores. Captura 18 snapshots de identidad de terceros, procesa los 20 ASIN, 0 errores fatales, 0 promociones y 4 candidatas en `REVIEW_REQUIRED` (3 NOCO GB40, 1 eero Pro 7 CC0); el resto `BLOCKED`.
 - `feat(research)`: aprobación del operador registrada en las 10 claims de `B0HJ9ZNRKT`; gate en `PASS` para ambos ASIN.
 - `feat(research)`: evidence pack `data/evidence_packs/B0HJ9ZNRKT.json` con 10 claims de `apple.com/apple-watch-se-3/specs/`, identidad de ASIN separada (modelo MJKR4LW/A) y aprobación pendiente. No se creó contenido.
 - `fix(validator)`: cada claim debe incluir `snapshot_sha256` y el gate recalcula el hash de su snapshot; `asin_identity` se valida por separado y nunca se usa como fuente de claims.

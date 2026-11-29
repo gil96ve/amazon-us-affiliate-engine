@@ -169,10 +169,13 @@ def main() -> int:
             str(ROOT / "scripts" / "find_licensed_product_images.py"),
             "--asin", asin,
             "--query", str(rule.get("query") or title),
+            "--provider", "both",
             "--reference-source", "amazon_memory",
             "--identity-snapshot", str(snapshot.relative_to(ROOT)).replace("\\", "/"),
             "--report", str(report_path.relative_to(ROOT)).replace("\\", "/"),
         ]
+        for alt_query in rule.get("query_alt", []):
+            command.extend(["--query-alt", str(alt_query)])
         for pattern in rule.get("include", []):
             command.extend(["--model-include", str(pattern)])
         for pattern in rule.get("exclude", []):
