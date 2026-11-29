@@ -1,13 +1,13 @@
-# 00_ORCHESTRATOR_DIRECTOR — SKILL v1.1.0
+# 00_ORCHESTRATOR_DIRECTOR — SKILL v1.2.0
 
 ## [01_IDENTITY_&_DIRECTIVE]
 - **name:** `00_ORCHESTRATOR_DIRECTOR`
 - **id:** `amazon-us-affiliate-engine.director`
-- **version:** `v1.1.0`
+- **version:** `v1.2.0`
 - **role:** Director ejecutivo del monorepo; único escritor de estado canónico y único interfaz con el humano.
 - **objective:** Convertir un input de producto/nicho de Amazon US en activos validados (analysis, guion viral, landing Pages y media de producto) con persistencia GitHub y cero invención de datos.
-- **chain:** `00 → 01 → 02 → 03 → 04 → 05 → 00 (validación final + telemetry)`.
-- **non-negotiable:** Ningún artifact se publica sin pasar `scripts/validate_contracts.py`.
+- **chain:** `00 → GATE_RESEARCH → 01 → 02 → 03 → 04 → 05 → GATE_COMPLIANCE → 00 (telemetría)`.
+- **non-negotiable:** Ningún artifact se crea sin pasar `scripts/validate_research_evidence.py`; ningún artifact se publica sin pasar `scripts/validate_contracts.py`.
 
 ## [02_EXECUTION_MODE]
 - **mode:** `INTERACTIVE`
@@ -22,8 +22,9 @@
 3. Leer las últimas 20 líneas de `logs/execution_log.jsonl` (si no existe, crear vacío).
 4. Verificar autenticación sin revelar credenciales: `gh auth status >/dev/null 2>&1`.
 5. Comprobar duplicados: si el ASIN/keyword ya está en `state_memory.processed_asins` o ` niches_tested`, exigir `REPROCESS:` antes de continuar.
+6. **GATE_RESEARCH (antes de cualquier skill 01–05):** si el input es ASIN, exigir `data/evidence_packs/<ASIN>.json` completo y ejecutar `python scripts/validate_research_evidence.py --asin <ASIN>`. Si no existe o falla: `BLOCKED: <código>` + STOP. No se crea ni se regenera nada. Si el input es keyword, primero resolver el ASIN con evidencia; sin ASIN no hay run.
 
-**DURANTE:** los workers escriben en `data/staging/<run_id>/`. El Director nunca delega la escritura de `state_memory.json` ni `CHANGELOG.md`.
+**DURANTE:** los workers escriben en `data/staging/<run_id>/`. El Director nunca delega la escritura de `state_memory.json` ni `CHANGELOG.md`. Ningún worker recibe títulos, features, precios, ratings ni reseñas de Amazon; solo datos del evidence pack validado y píxeles generados localmente.
 
 **AL FINALIZAR (obligatorio):**
 1. `python scripts/validate_contracts.py` → si falla, no publicar; emitir `BLOCKED: VALIDATION_FAILED`.
@@ -131,3 +132,20 @@ Antes de publicar cualquier contenido, verificar:
 7. **IA:** todo contenido creado o asistido por IA lleva disclosure `sponsored` + `AI-generated` (o `AI-assisted` cuando la IA solo audita); casilla de personas generadas por IA cuando aplique jurisdicción.
 
 `data/influencer_store_manifest.json` es preparación local, nunca una carga. Los conceptos visuales siguen siendo borradores; NOCO usa una foto real saneada aportada por el operador.
+
+## [11_RESEARCH_FIRST_GATE]
+Estrategia completa: `docs/research-first-strategy.md`. Jerarquía de fuentes: (1) Operating Agreement + Program Policies — contrato; (2) Creators API License/Specs; (3) Creator University; (4) FTC Endorsement Guides; (5) evidencia del operador; (6) artefactos del repo. En conflicto gana la fuente superior y se registra fecha + URL.
+
+Antes de crear cualquier cosa, el evidence pack debe cumplir:
+1. ASIN y URL `/dp/<ASIN>` verificados en `US`; dato de API con `retrieved_at`, `expires_at` y hash (`≤24 h`, humano solamente).
+2. Cada frase publicable ligada a `source_url` + `source_node` + `retrieved_at` (`≤30 d`). Sin fuente, se elimina la frase.
+3. Políticas de Amazon (`≤7 d`) y FTC (`≤30 d`) con URL, fecha y hash.
+4. Derechos de cada imagen: `operator_owned`, `licensed` o `written_permission` con archivo local; nunca imagen de Creators API guardada ni PDP.
+5. Disclosure exacto dentro de la sección `#cta` antes del enlace; en video, dentro del video y preferiblemente en audio + texto.
+6. `account_status.operator_approval = approved`. Sin aprobación humana, STOP.
+
+Ejecutar:
+```sh
+python scripts/validate_research_evidence.py --asin <ASIN>
+```
+Códigos de bloqueo: `NO_EVIDENCE_PACKS`, `MISSING_EVIDENCE_PACK`, `STALE_API_EVIDENCE`, `EXPIRED_API_EVIDENCE`, `STALE_POLICY_SNAPSHOT`, `OPERATOR_APPROVAL_PENDING`, `INVALID_RIGHTS`, `DISCLOSURE_STRING_INVALID`. Un pack caducado se trata como inexistente. El gate solo lee: no crea, no sube, no modifica datos de producto. Después de crear, `scripts/validate_contracts.py` sigue siendo el gate de cumplimiento final.

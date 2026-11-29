@@ -4,6 +4,12 @@ Todas las mejoras se registran aquí. Formato semántico: `feat(skill): ...` / `
 
 ## [Unreleased]
 
+- `feat(research)`: estrategia research-first en `docs/research-first-strategy.md` con jerarquía de fuentes, evidence packs, frescura y fail-closed. El gate `scripts/validate_research_evidence.py` bloquea cualquier creación sin evidencia verificada.
+- `feat(skill)`: skill 00 v1.2.0 convierte el research gate en preflight obligatorio antes de skills 01–05; sin pack válido emite `BLOCKED` y no crea nada.
+- `fix(compliance)`: el disclosure exacto se coloca dentro de la sección `#cta` antes del enlace en las 11 páginas; el validador rechaza disclosure ausente, tardío o fuera de la sección.
+- `fix(api)`: el conector Creators API es ahora data-only: no descarga ni cachea imágenes, solicita solo `itemInfo.title`, marca expiración de 24 h y envía `User-Agent: Agent/vettedgearlab-affiliate-engine`.
+- `docs(api)`: `docs/creators-api-image-intake.md` queda deprecated; lo sustituye `docs/creators-api-data-intake.md` con las reglas de abril 2026.
+- `docs(policy)`: política de Tienda actualizada con los hallazgos de las Program Policies del 14 abril 2026 y las FTC Endorsement Guides; email/SMS solicitados permitidos, no solicitados prohibidos.
 - `docs(compliance)`: auditoría completa de Creator University en `docs/creator-university-audit.md` con matriz de permitido, condicionado y prohibido, basada en 34 páginas oficiales.
 - `fix(validator)`: el manifiesto de Tienda registra duración, audio, voz, productos etiquetados y resolución de cada video; ningún clip puede pasar a `ready` sin ≥30 s, voz, sin música y ≤10 ASIN etiquetados que aparezcan.
 - `feat(skill)`: skill 00 v1.1.0 incorpora la sección de cumplimiento Creator University, la prohibición de enviar datos de Amazon a IA y las reglas de Creator Ads.

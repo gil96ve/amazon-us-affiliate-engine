@@ -418,7 +418,7 @@ def validate_html(path: Path, errors: list[str], field: str | None = None) -> No
 
 
 def validate_store_page(path: Path, errors: list[str]) -> None:
-    """Require Amazon Store disclosures on product pages."""
+    """Require Amazon Store and FTC disclosures on product pages."""
     field = _field_for(path)
     text = path.read_text(encoding="utf-8-sig", errors="replace")
     lowered = text.lower()
@@ -429,6 +429,25 @@ def validate_store_page(path: Path, errors: list[str]) -> None:
     if media_dir.is_dir() and slug not in REAL_MEDIA_SLUGS:
         if "ai-generated" not in lowered and "ai generated" not in lowered:
             errors.append(f"{field}: AI_DISCLOSURE_MISSING")
+    cta_section = re.search(
+        r'<section\b[^>]*\bid=["\']cta["\'][^>]*>(.*?)</section>',
+        text,
+        re.IGNORECASE | re.DOTALL,
+    )
+    if not cta_section:
+        errors.append(f"{field}: CTA_SECTION_MISSING")
+        return
+    section = cta_section.group(1)
+    if DISCLOSURE not in section:
+        errors.append(f"{field}: DISCLOSURE_NOT_NEAR_CTA")
+        return
+    anchor = re.search(
+        r'<a\b[^>]*\bid=["\']affiliate-cta["\'][^>]*>',
+        section,
+        re.IGNORECASE,
+    )
+    if anchor and section.find(DISCLOSURE) > anchor.start():
+        errors.append(f"{field}: DISCLOSURE_AFTER_CTA")
 
 
 def validate_influencer_store_manifest(root: Path, errors: list[str],
