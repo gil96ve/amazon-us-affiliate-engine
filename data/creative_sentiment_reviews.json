@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "generated_at": "2026-11-28T23:59:37Z",
+  "generated_at": "2026-11-29T00:17:43Z",
   "advisory_only": true,
   "operator_is_final_decision_maker": true,
   "model": "qwen3.5:4b",
@@ -22,19 +22,389 @@
   },
   "method": "ffmpeg frame sampling + one contact sheet per creative + local Ollama vision review",
   "summary": {
-    "discovered": 1,
-    "reviewed": 1,
+    "discovered": 10,
+    "reviewed": 10,
     "failed": 0,
     "passed": 1,
-    "regenerate": 0,
+    "regenerate": 9,
     "ranking": [
-      "noco-boost-gb40"
+      "noco-boost-gb40",
+      "rockjam-61-key-keyboard",
+      "anker-25000mah-power-bank",
+      "ring-floodlight-cam-wired-plus",
+      "eero-pro-7-mesh-router",
+      "wolfbox-mv24a-jump-starter",
+      "california-air-tools-8010a",
+      "dewalt-20v-max-inflator",
+      "jbl-partybox-wireless-mic",
+      "makita-dmp180zx-inflator"
     ],
     "top_sentiment": "noco-boost-gb40",
-    "weakest_sentiment": "noco-boost-gb40",
-    "total_seconds": 123.8
+    "weakest_sentiment": "makita-dmp180zx-inflator",
+    "total_seconds": 1148.3
   },
   "records": [
+    {
+      "slug": "anker-25000mah-power-bank",
+      "clips": [
+        "clip-1.mp4",
+        "clip-2.mp4"
+      ],
+      "frames_analyzed": 4,
+      "contact_sheet_sha256": "5eb5c19a56ebf638ae2e835be4cd2c084f2ebb522772c5e6cc0309014a7d8973",
+      "status": "REVIEWED",
+      "review": {
+        "visible_product": "Anker Laptop Power Bank with USB-C ports shown in four frames highlighting its compact design and port layout",
+        "product_prominence_0_10": 7,
+        "sentiment_0_10": {
+          "premium": 4,
+          "trust": 6,
+          "excitement": 2,
+          "cheap_looking": 3,
+          "cluttered": 2
+        },
+        "composition": {
+          "focus_clear": true,
+          "text_in_safe_zone": true,
+          "background_clean": true,
+          "lighting_natural": true
+        },
+        "emotion_words": [
+          "frustrated",
+          "relatable",
+          "curious"
+        ],
+        "first_impression": "A relatable pain point about limited charging options is presented with a clean, minimal design that builds curiosity for the solution.",
+        "risk_flags": [],
+        "confidence_0_10": 9
+      },
+      "decision": {
+        "status": "REGENERATE",
+        "sentiment_index_0_10": 5.67,
+        "checks": {
+          "prominence_ok": true,
+          "trust_ok": false,
+          "cheap_ok": true,
+          "clutter_ok": true,
+          "confidence_ok": true,
+          "no_hard_flags": true
+        },
+        "failed_checks": [
+          "trust_ok"
+        ],
+        "hard_flags": [],
+        "soft_flags": [],
+        "operator_decision_required": true
+      },
+      "seconds": 195.0
+    },
+    {
+      "slug": "california-air-tools-8010a",
+      "clips": [
+        "clip-1.mp4",
+        "clip-2.mp4"
+      ],
+      "frames_analyzed": 4,
+      "contact_sheet_sha256": "6862c1dc31e7206bcce833d22655c4c9e830eb5985822f31146c12aef8eb0bd8",
+      "status": "REVIEWED",
+      "review": {
+        "visible_product": "A teal-colored rectangular device with a central circular element and three small squares, displayed against a dark background.",
+        "product_prominence_0_10": 5,
+        "sentiment_0_10": {
+          "premium": 3,
+          "trust": 4,
+          "excitement": 2,
+          "cheap_looking": 6,
+          "cluttered": 7
+        },
+        "composition": {
+          "focus_clear": true,
+          "text_in_safe_zone": false,
+          "background_clean": true,
+          "lighting_natural": true
+        },
+        "emotion_words": [
+          "mysterious",
+          "minimalist",
+          "unclear"
+        ],
+        "first_impression": "The creative uses abstract visuals and minimal text to suggest quietness but lacks clear product context.",
+        "risk_flags": [
+          "text_outside_safe_zone",
+          "product_not_dominant"
+        ],
+        "confidence_0_10": 10
+      },
+      "decision": {
+        "status": "REGENERATE",
+        "sentiment_index_0_10": 3.5,
+        "checks": {
+          "prominence_ok": false,
+          "trust_ok": false,
+          "cheap_ok": false,
+          "clutter_ok": false,
+          "confidence_ok": true,
+          "no_hard_flags": false
+        },
+        "failed_checks": [
+          "prominence_ok",
+          "trust_ok",
+          "cheap_ok",
+          "clutter_ok",
+          "no_hard_flags"
+        ],
+        "hard_flags": [
+          "product_not_dominant",
+          "text_outside_safe_zone"
+        ],
+        "soft_flags": [],
+        "operator_decision_required": true
+      },
+      "seconds": 121.9
+    },
+    {
+      "slug": "dewalt-20v-max-inflator",
+      "clips": [
+        "clip-1.mp4",
+        "clip-2.mp4"
+      ],
+      "frames_analyzed": 4,
+      "contact_sheet_sha256": "f0e5bd61f5407614eec9225a7c58582ccb48e73abfb524d245b0736339670656",
+      "status": "REVIEWED",
+      "review": {
+        "visible_product": "text and abstract icons on dark background with no physical product shown",
+        "product_prominence_0_10": 0,
+        "sentiment_0_10": {
+          "premium": 2,
+          "trust": 3,
+          "excitement": 1,
+          "cheap_looking": 4,
+          "cluttered": 1
+        },
+        "composition": {
+          "focus_clear": true,
+          "text_in_safe_zone": true,
+          "background_clean": true,
+          "lighting_natural": false
+        },
+        "emotion_words": [
+          "mysterious",
+          "minimal",
+          "abstract"
+        ],
+        "first_impression": "the creative uses only text and icons without showing the actual product which makes it feel more conceptual than commercial",
+        "risk_flags": [
+          "product_not_dominant"
+        ],
+        "confidence_0_10": 10
+      },
+      "decision": {
+        "status": "REGENERATE",
+        "sentiment_index_0_10": 3.5,
+        "checks": {
+          "prominence_ok": false,
+          "trust_ok": false,
+          "cheap_ok": false,
+          "clutter_ok": true,
+          "confidence_ok": true,
+          "no_hard_flags": false
+        },
+        "failed_checks": [
+          "prominence_ok",
+          "trust_ok",
+          "cheap_ok",
+          "no_hard_flags"
+        ],
+        "hard_flags": [
+          "product_not_dominant"
+        ],
+        "soft_flags": [],
+        "operator_decision_required": true
+      },
+      "seconds": 93.9
+    },
+    {
+      "slug": "eero-pro-7-mesh-router",
+      "clips": [
+        "clip-1.mp4",
+        "clip-2.mp4"
+      ],
+      "frames_analyzed": 4,
+      "contact_sheet_sha256": "d8252b02a3689a51f61e54984a1cf7a4c2a1410c6d16f415f16a154d2d2a4aa4",
+      "status": "REVIEWED",
+      "review": {
+        "visible_product": "Amazon eero Pro 7 tri-band mesh Wi-Fi router in a dark green box with icons representing signal strength and connectivity",
+        "product_prominence_0_10": 6,
+        "sentiment_0_10": {
+          "premium": 4,
+          "trust": 5,
+          "excitement": 2,
+          "cheap_looking": 3,
+          "cluttered": 2
+        },
+        "composition": {
+          "focus_clear": true,
+          "text_in_safe_zone": true,
+          "background_clean": true,
+          "lighting_natural": false
+        },
+        "emotion_words": [
+          "calm",
+          "reassuring",
+          "minimal"
+        ],
+        "first_impression": "A calm, reassuring visual that emphasizes reliability and simplicity rather than flashy features.",
+        "risk_flags": [
+          "lighting_unnatural"
+        ],
+        "confidence_0_10": 9
+      },
+      "decision": {
+        "status": "REGENERATE",
+        "sentiment_index_0_10": 5.33,
+        "checks": {
+          "prominence_ok": false,
+          "trust_ok": false,
+          "cheap_ok": true,
+          "clutter_ok": true,
+          "confidence_ok": true,
+          "no_hard_flags": true
+        },
+        "failed_checks": [
+          "prominence_ok",
+          "trust_ok"
+        ],
+        "hard_flags": [],
+        "soft_flags": [
+          "lighting_unnatural"
+        ],
+        "operator_decision_required": true
+      },
+      "seconds": 91.1
+    },
+    {
+      "slug": "jbl-partybox-wireless-mic",
+      "clips": [
+        "clip-1.mp4",
+        "clip-2.mp4"
+      ],
+      "frames_analyzed": 4,
+      "contact_sheet_sha256": "b0c039d9d50f1ae8fb5f759ceb5d23373668d7a8060af7bdb7dc3c2996156508",
+      "status": "REVIEWED",
+      "review": {
+        "visible_product": "text overlay with a simple icon representing two dots or circles, no physical product shown",
+        "product_prominence_0_10": 0,
+        "sentiment_0_10": {
+          "premium": 2,
+          "trust": 3,
+          "excitement": 1,
+          "cheap_looking": 4,
+          "cluttered": 2
+        },
+        "composition": {
+          "focus_clear": true,
+          "text_in_safe_zone": true,
+          "background_clean": true,
+          "lighting_natural": true
+        },
+        "emotion_words": [
+          "minimal",
+          "abstract",
+          "unclear"
+        ],
+        "first_impression": "The creative lacks a visible product and relies on abstract icons to convey a message about wireless audio.",
+        "risk_flags": [
+          "product_not_dominant"
+        ],
+        "confidence_0_10": 10
+      },
+      "decision": {
+        "status": "REGENERATE",
+        "sentiment_index_0_10": 3.33,
+        "checks": {
+          "prominence_ok": false,
+          "trust_ok": false,
+          "cheap_ok": false,
+          "clutter_ok": true,
+          "confidence_ok": true,
+          "no_hard_flags": false
+        },
+        "failed_checks": [
+          "prominence_ok",
+          "trust_ok",
+          "cheap_ok",
+          "no_hard_flags"
+        ],
+        "hard_flags": [
+          "product_not_dominant"
+        ],
+        "soft_flags": [],
+        "operator_decision_required": true
+      },
+      "seconds": 91.0
+    },
+    {
+      "slug": "makita-dmp180zx-inflator",
+      "clips": [
+        "clip-1.mp4",
+        "clip-2.mp4"
+      ],
+      "frames_analyzed": 4,
+      "contact_sheet_sha256": "241db2cfe7effd3981080f574fef07a9850eeb325638e388c2aff315e5635b33",
+      "status": "REVIEWED",
+      "review": {
+        "visible_product": "A flat ball and a missing adapter, shown in four frames with text stating the issue.",
+        "product_prominence_0_10": 3,
+        "sentiment_0_10": {
+          "premium": 2,
+          "trust": 4,
+          "excitement": 1,
+          "cheap_looking": 5,
+          "cluttered": 6
+        },
+        "composition": {
+          "focus_clear": true,
+          "text_in_safe_zone": true,
+          "background_clean": true,
+          "lighting_natural": true
+        },
+        "emotion_words": [
+          "confused",
+          "curious",
+          "frustrated"
+        ],
+        "first_impression": "The creative immediately signals a problem or error state rather than a successful product demonstration.",
+        "risk_flags": [
+          "product_not_dominant"
+        ],
+        "confidence_0_10": 10
+      },
+      "decision": {
+        "status": "REGENERATE",
+        "sentiment_index_0_10": 3.17,
+        "checks": {
+          "prominence_ok": false,
+          "trust_ok": false,
+          "cheap_ok": false,
+          "clutter_ok": false,
+          "confidence_ok": true,
+          "no_hard_flags": false
+        },
+        "failed_checks": [
+          "prominence_ok",
+          "trust_ok",
+          "cheap_ok",
+          "clutter_ok",
+          "no_hard_flags"
+        ],
+        "hard_flags": [
+          "product_not_dominant"
+        ],
+        "soft_flags": [],
+        "operator_decision_required": true
+      },
+      "seconds": 101.4
+    },
     {
       "slug": "noco-boost-gb40",
       "clips": [
@@ -50,9 +420,9 @@
         "sentiment_0_10": {
           "premium": 6,
           "trust": 7,
-          "excitement": 3,
+          "excitement": 4,
           "cheap_looking": 2,
-          "cluttered": 1
+          "cluttered": 3
         },
         "composition": {
           "focus_clear": true,
@@ -61,17 +431,17 @@
           "lighting_natural": true
         },
         "emotion_words": [
-          "professional",
           "reliable",
+          "modern",
           "ready"
         ],
-        "first_impression": "A clean, professional product showcase emphasizing reliability and ease of use.",
+        "first_impression": "A clean, professional product showcase emphasizing readiness and ease of use.",
         "risk_flags": [],
         "confidence_0_10": 9
       },
       "decision": {
         "status": "PASS",
-        "sentiment_index_0_10": 6.83,
+        "sentiment_index_0_10": 6.67,
         "checks": {
           "prominence_ok": true,
           "trust_ok": true,
@@ -85,7 +455,188 @@
         "soft_flags": [],
         "operator_decision_required": true
       },
-      "seconds": 122.1
+      "seconds": 83.1
+    },
+    {
+      "slug": "ring-floodlight-cam-wired-plus",
+      "clips": [
+        "clip-1.mp4",
+        "clip-2.mp4"
+      ],
+      "frames_analyzed": 4,
+      "contact_sheet_sha256": "991d1520bc9333f2f99bf45d499588ce2dd89e3d15d157c6c8ceb1a163a69d81",
+      "status": "REVIEWED",
+      "review": {
+        "visible_product": "Ring Floodlight Cam Wired Plus (2nd Gen) with text overlay and Amazon CTA button",
+        "product_prominence_0_10": 6,
+        "sentiment_0_10": {
+          "premium": 4,
+          "trust": 7,
+          "excitement": 3,
+          "cheap_looking": 2,
+          "cluttered": 5
+        },
+        "composition": {
+          "focus_clear": true,
+          "text_in_safe_zone": false,
+          "background_clean": true,
+          "lighting_natural": true
+        },
+        "emotion_words": [
+          "curious",
+          "calm",
+          "minimal"
+        ],
+        "first_impression": "A dark driveway with a simple product visual and Amazon CTA button",
+        "risk_flags": [
+          "text_outside_safe_zone"
+        ],
+        "confidence_0_10": 8
+      },
+      "decision": {
+        "status": "REGENERATE",
+        "sentiment_index_0_10": 5.5,
+        "checks": {
+          "prominence_ok": false,
+          "trust_ok": true,
+          "cheap_ok": true,
+          "clutter_ok": false,
+          "confidence_ok": true,
+          "no_hard_flags": false
+        },
+        "failed_checks": [
+          "prominence_ok",
+          "clutter_ok",
+          "no_hard_flags"
+        ],
+        "hard_flags": [
+          "text_outside_safe_zone"
+        ],
+        "soft_flags": [],
+        "operator_decision_required": true
+      },
+      "seconds": 125.1
+    },
+    {
+      "slug": "rockjam-61-key-keyboard",
+      "clips": [
+        "clip-1.mp4",
+        "clip-2.mp4"
+      ],
+      "frames_analyzed": 4,
+      "contact_sheet_sha256": "ad4b5b9e3f133112e3ca94583aeb568173953f842cc55330508670c06848204c",
+      "status": "REVIEWED",
+      "review": {
+        "visible_product": "A keyboard stand with a rectangular base and a central circular element, shown in two color variations (teal and yellow) against a dark background.",
+        "product_prominence_0_10": 7,
+        "sentiment_0_10": {
+          "premium": 6,
+          "trust": 5,
+          "excitement": 3,
+          "cheap_looking": 2,
+          "cluttered": 4
+        },
+        "composition": {
+          "focus_clear": true,
+          "text_in_safe_zone": true,
+          "background_clean": true,
+          "lighting_natural": false
+        },
+        "emotion_words": [
+          "curious",
+          "minimalist",
+          "direct"
+        ],
+        "first_impression": "The creative uses bold text to immediately challenge assumptions about the product's function.",
+        "risk_flags": [
+          "text_outside_safe_zone"
+        ],
+        "confidence_0_10": 9
+      },
+      "decision": {
+        "status": "REGENERATE",
+        "sentiment_index_0_10": 5.83,
+        "checks": {
+          "prominence_ok": true,
+          "trust_ok": false,
+          "cheap_ok": true,
+          "clutter_ok": false,
+          "confidence_ok": true,
+          "no_hard_flags": false
+        },
+        "failed_checks": [
+          "trust_ok",
+          "clutter_ok",
+          "no_hard_flags"
+        ],
+        "hard_flags": [
+          "text_outside_safe_zone"
+        ],
+        "soft_flags": [],
+        "operator_decision_required": true
+      },
+      "seconds": 134.3
+    },
+    {
+      "slug": "wolfbox-mv24a-jump-starter",
+      "clips": [
+        "clip-1.mp4",
+        "clip-2.mp4"
+      ],
+      "frames_analyzed": 4,
+      "contact_sheet_sha256": "a1816e7482621147641afab07df36266f7e1803b81106486a59c5f8c2ecfede3",
+      "status": "REVIEWED",
+      "review": {
+        "visible_product": "A dark green background with a stylized icon of a person and a box, accompanied by text about 'One box for the two failures that ruin a trip' and a call to action button.",
+        "product_prominence_0_10": 3,
+        "sentiment_0_10": {
+          "premium": 2,
+          "trust": 4,
+          "excitement": 1,
+          "cheap_looking": 5,
+          "cluttered": 2
+        },
+        "composition": {
+          "focus_clear": true,
+          "text_in_safe_zone": true,
+          "background_clean": true,
+          "lighting_natural": false
+        },
+        "emotion_words": [
+          "curious",
+          "minimalist",
+          "mysterious"
+        ],
+        "first_impression": "A sleek and minimalistic concept visual that hints at a product solution without revealing much detail.",
+        "risk_flags": [
+          "product_not_dominant"
+        ],
+        "confidence_0_10": 10
+      },
+      "decision": {
+        "status": "REGENERATE",
+        "sentiment_index_0_10": 3.83,
+        "checks": {
+          "prominence_ok": false,
+          "trust_ok": false,
+          "cheap_ok": false,
+          "clutter_ok": true,
+          "confidence_ok": true,
+          "no_hard_flags": false
+        },
+        "failed_checks": [
+          "prominence_ok",
+          "trust_ok",
+          "cheap_ok",
+          "no_hard_flags"
+        ],
+        "hard_flags": [
+          "product_not_dominant"
+        ],
+        "soft_flags": [],
+        "operator_decision_required": true
+      },
+      "seconds": 102.2
     }
   ]
 }

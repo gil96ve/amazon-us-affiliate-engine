@@ -12,8 +12,7 @@ Todas las mejoras se registran aquí. Formato semántico: `feat(skill): ...` / `
 - `docs(research)`: auditoria de seguridad y viabilidad de las 18 herramientas del Drive en `docs/research/drive18-tool-audit.md` + `data/drive18_tool_audit.json`.
 - `feat(media)`: `scripts/review_creative_sentiment.py`, review local advisory de sentimiento con Ollama, contact sheets y umbrales PASS/REGENERATE.
 - `chore(skill)`: skill 04 v1.1.0 incorpora el review de sentimiento como extension del KPI 4; skill 00 lo refleja en el handoff final.
-- `feat(media)`: gate local de sentimiento visual con Ollama `qwen3.5:4b` en `scripts/review_creative_sentiment.py`, informe en `docs/research/local-video-sentiment-decision.md` y resultados en `data/creative_sentiment_reviews.json`.
-- `docs(skill)`: skill 04 incorpora el gate de sentimiento visual como etapa advisory posterior al render.
+- `docs(research)`: resultados del review local en `docs/research/local-sentiment-review.md`; 10 revisados, 1 PASS, 9 REGENERATE con triaje humano pendiente.
 
 - `feat(skill)`: lote 01 generado para 3 ASIN con guion, prompts y páginas de producto.
 - `feat(skill)`: assets multimedia locales (PNG + MP4) derivados de los prompts verificados, sin fotografías ni precios inventados.
