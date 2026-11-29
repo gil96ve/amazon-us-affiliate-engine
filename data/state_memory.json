@@ -1,5 +1,5 @@
 {
-  "project_version": "1.2.0",
+  "project_version": "1.2.1",
   "schema_version": "1.0",
   "amazon_config": {
     "marketplace": "US",
@@ -115,5 +115,5 @@
     "runs": 11,
     "confidence_avg": 100
   },
-  "last_updated": "2026-11-28T01:20:00Z"
+  "last_updated": "2026-11-29T02:30:00Z"
 }

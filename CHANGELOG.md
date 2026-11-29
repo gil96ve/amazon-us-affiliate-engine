@@ -4,6 +4,7 @@ Todas las mejoras se registran aquí. Formato semántico: `feat(skill): ...` / `
 
 ## [Unreleased]
 
+- `fix(media)`: `image-2.png` usa `fit_contain` sobre el crop unión producto+accesorios; ya no se cortan pinzas, cable, funda ni guía. Nueva revisión local: confianza 10/10, "all included accessories".
 - `feat(skill)`: nueva skill `05_SKILL_RUNWAY_PRODUCT_DIRECTOR` (v1.0.0) para hero centrado, producto con accesorios y clip runway 2.5D desde foto real con derechos declarados.
 - `feat(media)`: `scripts/build_runway_media.py` + `scripts/probe_photo_bbox.py`; `image-1.png`, `image-2.png` y `clip-3.mp4` regenerados para NOCO GB40 con CTA/disclosure exactos y metadata limpia.
 - `docs(research)`: decisión de derechos de fotos de internet y resultado del gate de sentimiento en `docs/research/runway-rights-decision.md` + `data/runway_rights_assessment.json`.

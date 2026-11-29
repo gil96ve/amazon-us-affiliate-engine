@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "created_at": "2026-11-29T00:49:48Z",
+  "created_at": "2026-11-29T02:26:22Z",
   "producer": "05_SKILL_RUNWAY_PRODUCT_DIRECTOR",
   "asin": "B015TKUPIC",
   "slug": "noco-boost-gb40",
@@ -34,7 +34,7 @@
       "id": "image-2",
       "type": "product_with_accessories",
       "path": "docs\\media\\noco-boost-gb40\\image-2.png",
-      "sha256": "fc4266b7be921c6940a79eef1cb629932d196eb269f49fced044df264732464b"
+      "sha256": "4bcad6333eca7b749d21c31defa2387639f967f9006ae0ff16c31bdd0af48f96"
     },
     {
       "id": "clip-3",

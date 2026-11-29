@@ -47,3 +47,7 @@ The local Ollama `qwen3.5:4b` advisory gate was run three times on `clip-3.mp4`:
 The best variant (regeneration 1) was restored and reviewed again. Final canonical record in `data/runway_sentiment_review.json`: **PASS**, index **6.17**, prominence **8**, trust **7**, cheap-looking **3**, clutter **1**, confidence **9**, no hard flags, one soft `lighting_unnatural` note. The model remains advisory; the operator keeps final approval. Scores can vary slightly between identical local runs, so the PASS is reported with that limitation rather than presented as objective proof.
 
 A separate still review (`data/runway_still_review.json`) confirmed, with confidence 10/10: the product is centered, dominant and clearly detailed in `image-1.png`; the product and its carrying pouch, clamps and USB cable are visible in `image-2.png`; both exact compliance strings are visible; no static price or invented claim is present.
+
+### Operator correction: incomplete accessories in `image-2.png`
+
+The operator reported that accessories looked cut off. Root cause: `fit_cover` scaled the union crop to 16:9 and discarded its top and bottom edges. The renderer now uses `fit_contain` on the same union crop (`53,189,957,945`) with 3% padding, so no accessory is cropped. The caption was changed to `Unit, clamps, cable and pouch`. The new still review (confidence 10/10) lists clamps, cable, pouch and user guide and describes the shot as showing the unit with all included accessories.
