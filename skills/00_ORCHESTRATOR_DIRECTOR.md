@@ -109,6 +109,6 @@ Antes de entregar, comprobar binariamente:
 1. **KPI 1:** guion con 10 problemas + 10 ganchos + selección justificada + 30s con visuales del producto + prompts + 3 preguntas, en inglés natural.
 2. **KPI 2:** HTML autocontenido, sin precios estáticos, disclosure visible, CTA correcto.
 3. **KPI 3:** rutas exactas y `git status` limpio de errores / comandos de push listos.
-4. **KPI 4:** brief 04 válido; foto real saneada; producto dominante; CTA/disclosure exactos; PNG y MP4 generados sin metadata.
+4. **KPI 4:** brief 04 válido; foto real saneada; producto dominante; CTA/disclosure exactos; PNG y MP4 generados sin metadata; review local de sentimiento PASS con decisión final del operador.
 
 Puntuación = 10 si los 4 pasan; 9 si falla solo un sub-item no crítico; <9 → reescribir internamente **máx. 2 veces**. Tras 2 intentos, entregar con `BLOCKED` honesto. Nunca afirmar PASS sin ejecutar `validate_contracts.py`.
