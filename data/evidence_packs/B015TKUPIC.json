@@ -1,0 +1,158 @@
+{
+  "schema_version": "1.0",
+  "asin": "B015TKUPIC",
+  "product_url": "https://www.amazon.com/dp/B015TKUPIC?tag=vettedgearlab-20",
+  "market": "US",
+  "retrieved_at": "2026-11-29T11:47:08Z",
+  "api_evidence": {
+    "source": "manufacturer_docs",
+    "source_url": "https://no.co/gb40/specs",
+    "retrieved_at": "2026-11-29T11:47:08Z",
+    "api_eligibility": "not_eligible",
+    "eligibility_reason": "Creators API requires an accepted Associates account with at least 10 qualifying sales in the last 30 days. Official sources: data/evidence_snapshots/creators-api-introduction.html and data/evidence_snapshots/creators-api-onboarding-register.html where available.",
+    "snapshot_path": "data/evidence_snapshots/no-co-gb40-specs.html",
+    "evidence_sha256": "ded1ef2c610da4e1daf85ab56a6cfe52b46a5b0d28e2a94766c7d9d7d27ae3ba",
+    "ai_use": "human_reviewed_only",
+    "note": "Facts paraphrased by a human from official manufacturer documentation. No Amazon Program Content or manufacturer text was sent to any model."
+  },
+  "claims": [
+    {
+      "claim": "The GB40 is rated at 1000 amps of peak starting current for 12-volt lead-acid batteries.",
+      "source_url": "https://no.co/gb40/specs",
+      "source_node": "Tech Specs - Starting Current / Battery Types",
+      "retrieved_at": "2026-11-29T11:47:08Z",
+      "snapshot_path": "data/evidence_snapshots/no-co-gb40-specs.html",
+      "approved_by": null,
+      "approved_at": null
+    },
+    {
+      "claim": "The manufacturer rates it for gasoline engines up to 6.0 liters and diesel engines up to 3.0 liters.",
+      "source_url": "https://no.co/gb40/specs",
+      "source_node": "Tech Specs - Gas Engine Rating / Diesel Engine Rating",
+      "retrieved_at": "2026-11-29T11:47:08Z",
+      "snapshot_path": "data/evidence_snapshots/no-co-gb40-specs.html",
+      "approved_by": null,
+      "approved_at": null
+    },
+    {
+      "claim": "The manufacturer states it can deliver up to 20 jump starts on a charge.",
+      "source_url": "https://no.co/gb40",
+      "source_node": "Overview - UP TO 20 JUMP STARTS",
+      "retrieved_at": "2026-11-29T11:47:08Z",
+      "snapshot_path": "data/evidence_snapshots/no-co-gb40-overview.html",
+      "approved_by": null,
+      "approved_at": null
+    },
+    {
+      "claim": "It uses spark-proof connections and reverse polarity protection.",
+      "source_url": "https://no.co/gb40",
+      "source_node": "Overview - SPARK-PROOF / REVERSE POLARITY PROTECTION",
+      "retrieved_at": "2026-11-29T11:47:08Z",
+      "snapshot_path": "data/evidence_snapshots/no-co-gb40-overview.html",
+      "approved_by": null,
+      "approved_at": null
+    },
+    {
+      "claim": "The enclosure carries an IP65 rating.",
+      "source_url": "https://no.co/gb40/specs",
+      "source_node": "Tech Specs - IP Rating",
+      "retrieved_at": "2026-11-29T11:47:08Z",
+      "snapshot_path": "data/evidence_snapshots/no-co-gb40-specs.html",
+      "approved_by": null,
+      "approved_at": null
+    },
+    {
+      "claim": "The integrated LED flashlight produces 100 lumens and offers seven light modes, including SOS and emergency strobe.",
+      "source_url": "https://no.co/gb40",
+      "source_node": "Overview - ULTRA-BRIGHT / 100 LUMENS",
+      "retrieved_at": "2026-11-29T11:47:08Z",
+      "snapshot_path": "data/evidence_snapshots/no-co-gb40-overview.html",
+      "approved_by": null,
+      "approved_at": null
+    },
+    {
+      "claim": "The box includes the jump starter, battery clamps, a USB-C to USB-C cable, a microfiber storage bag and safety and warranty information.",
+      "source_url": "https://no.co/gb40/specs",
+      "source_node": "Tech Specs - What's In The Box",
+      "retrieved_at": "2026-11-29T11:47:08Z",
+      "snapshot_path": "data/evidence_snapshots/no-co-gb40-specs.html",
+      "approved_by": null,
+      "approved_at": null
+    },
+    {
+      "claim": "The listed weight is 2.45 pounds and the manufacturer describes up to four smartphone recharges.",
+      "source_url": "https://no.co/gb40/specs",
+      "source_node": "Tech Specs - Weight; Overview - CHARGE DEVICES",
+      "retrieved_at": "2026-11-29T11:47:08Z",
+      "snapshot_path": "data/evidence_snapshots/no-co-gb40-specs.html",
+      "approved_by": null,
+      "approved_at": null
+    }
+  ],
+  "policy_snapshot": [
+    {
+      "url": "https://affiliate-program.amazon.com/help/operating/policies",
+      "node": "Associates Program Policies, updated 2026-04-14",
+      "retrieved_at": "2026-11-29T11:47:05Z",
+      "snapshot_path": "data/evidence_snapshots/amazon-associates-policies.html",
+      "content_sha256": "4bf9782bf5c7cb04923db02ffa3edb4bd957ca7814b4badefee181253844c32f"
+    },
+    {
+      "url": "https://www.ftc.gov/business-guidance/resources/ftcs-endorsement-guides-what-people-are-asking",
+      "node": "FTC Endorsement Guides Q&A - disclosures in video",
+      "retrieved_at": "2026-11-29T11:26:42Z",
+      "snapshot_path": "data/evidence_snapshots/ftc-endorsement-guides-qa.md",
+      "content_sha256": "5592fcf9364931517ce1bcc365c6e6433083275512fd7bba170fd60835ba290c"
+    },
+    {
+      "url": "https://affiliate-program.amazon.com/creatorsapi/docs/en-us/introduction",
+      "node": "Creators API Introduction - Prerequisites",
+      "retrieved_at": "2026-11-29T11:47:49Z",
+      "snapshot_path": "data/evidence_snapshots/creators-api-introduction.html",
+      "content_sha256": "57d81ea7d7d7640006c8114aafd6f982a352b8f98718dbccdcd28a03a57699ed"
+    }
+  ],
+  "media_rights": [
+    {
+      "path": "assets/products/B015TKUPIC.jpg",
+      "rights": "operator_owned",
+      "permission_path": null,
+      "metadata_stripped": true,
+      "role": "source_photo"
+    },
+    {
+      "path": "docs/media/noco-boost-gb40/image-1.png",
+      "rights": "operator_owned",
+      "permission_path": null,
+      "metadata_stripped": true,
+      "role": "derived_still_draft"
+    },
+    {
+      "path": "docs/media/noco-boost-gb40/image-2.png",
+      "rights": "operator_owned",
+      "permission_path": null,
+      "metadata_stripped": true,
+      "role": "derived_still_draft_pending_operator_approval"
+    },
+    {
+      "path": "docs/media/noco-boost-gb40/clip-3.mp4",
+      "rights": "operator_owned",
+      "permission_path": null,
+      "metadata_stripped": true,
+      "role": "derived_clip_draft_pending_operator_approval"
+    }
+  ],
+  "disclosure_plan": {
+    "exact_string": "As an Amazon Associate I earn from qualifying purchases.",
+    "placement": "inside CTA section before affiliate link",
+    "ai_label": "none",
+    "note": "Visual assets are composed locally from an operator-supplied photo, not AI-generated. Local sentiment review is advisory only."
+  },
+  "account_status": {
+    "influencer_store_us": "not_confirmed",
+    "creators_api_credentials": "missing",
+    "associates_account": "present",
+    "qualifying_sales_last_30d": 0,
+    "operator_approval": "pending"
+  }
+}

@@ -4,6 +4,8 @@ Todas las mejoras se registran aquí. Formato semántico: `feat(skill): ...` / `
 
 ## [Unreleased]
 
+- `feat(research)`: ruta alternativa `manufacturer_docs` para cuando no se cumplen las 10 ventas calificadas; `scripts/capture_evidence_snapshot.py` guarda el contenido exacto y el gate verifica el SHA-256 de cada snapshot.
+- `feat(research)`: primer evidence pack `data/evidence_packs/B015TKUPIC.json` con 8 claims verificadas en `no.co/gb40` y `no.co/gb40/specs`. El gate pasa toda la evidencia y solo bloquea por `OPERATOR_APPROVAL_PENDING`.
 - `docs(api)`: requisitos reales de Creators API verificados en la documentación oficial: cuenta Associates aceptada, ≥10 ventas calificadas en 30 días, titular principal y aprobación final; se corrige el enlace 404 de la guía. La API no es pública ni gratuita.
 - `feat(research)`: estrategia research-first en `docs/research-first-strategy.md` con jerarquía de fuentes, evidence packs, frescura y fail-closed. El gate `scripts/validate_research_evidence.py` bloquea cualquier creación sin evidencia verificada.
 - `feat(skill)`: skill 00 v1.2.0 convierte el research gate en preflight obligatorio antes de skills 01–05; sin pack válido emite `BLOCKED` y no crea nada.

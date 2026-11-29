@@ -11,6 +11,7 @@ evidence packs and reports whether research is complete and fresh enough.
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import re
 import sys
@@ -20,6 +21,7 @@ from typing import Any
 
 ROOT = Path(__file__).resolve().parent.parent
 PACKS = ROOT / "data" / "evidence_packs"
+SNAPSHOTS = ROOT / "data" / "evidence_snapshots"
 DISCLOSURE = "As an Amazon Associate I earn from qualifying purchases."
 ASIN_RE = re.compile(r"[A-Z0-9]{10}\Z")
 MAX_AGE = {
@@ -27,6 +29,7 @@ MAX_AGE = {
     "ftc.gov": timedelta(days=30),
 }
 API_MAX_AGE = timedelta(hours=24)
+MANUFACTURER_MAX_AGE = timedelta(days=30)
 
 
 def parse_ts(value: Any) -> datetime | None:
@@ -44,6 +47,18 @@ def parse_ts(value: Any) -> datetime | None:
 
 def fresh_enough(moment: datetime | None, limit: timedelta, now: datetime) -> bool:
     return moment is not None and now - moment <= limit and now - moment >= timedelta(0)
+
+
+def snapshot_matches(rel_path: Any, expected_digest: Any) -> bool:
+    """Verify that a referenced local snapshot really has the declared hash."""
+    if not isinstance(rel_path, str) or not rel_path:
+        return False
+    if not isinstance(expected_digest, str) or len(expected_digest) != 64:
+        return False
+    target = ROOT / rel_path
+    if not target.is_file() or not target.resolve().is_relative_to(ROOT):
+        return False
+    return hashlib.sha256(target.read_bytes()).hexdigest() == expected_digest.lower()
 
 
 def validate_pack(path: Path, now: datetime) -> list[str]:
@@ -82,13 +97,30 @@ def validate_pack(path: Path, now: datetime) -> list[str]:
     if not isinstance(api, dict):
         errors.append(f"{field}: MISSING_FIELD api_evidence")
     else:
-        if api.get("source") != "creators_api":
+        source = api.get("source")
+        if source not in ("creators_api", "manufacturer_docs"):
             errors.append(f"{field}: INVALID_API_SOURCE")
-        if not fresh_enough(parse_ts(api.get("retrieved_at")), API_MAX_AGE, now):
-            errors.append(f"{field}: STALE_API_EVIDENCE")
-        expires = parse_ts(api.get("expires_at"))
-        if expires is None or expires <= now:
-            errors.append(f"{field}: EXPIRED_API_EVIDENCE")
+        if source == "creators_api":
+            if not fresh_enough(parse_ts(api.get("retrieved_at")), API_MAX_AGE, now):
+                errors.append(f"{field}: STALE_API_EVIDENCE")
+            expires = parse_ts(api.get("expires_at"))
+            if expires is None or expires <= now:
+                errors.append(f"{field}: EXPIRED_API_EVIDENCE")
+            if not snapshot_matches(api.get("snapshot_path"), api.get("evidence_sha256")):
+                errors.append(f"{field}: API_SNAPSHOT_MISMATCH")
+        elif source == "manufacturer_docs":
+            if not fresh_enough(
+                parse_ts(api.get("retrieved_at")), MANUFACTURER_MAX_AGE, now
+            ):
+                errors.append(f"{field}: STALE_MANUFACTURER_EVIDENCE")
+            if not str(api.get("source_url", "")).startswith("https://"):
+                errors.append(f"{field}: MANUFACTURER_SOURCE_NOT_HTTPS")
+            if not snapshot_matches(api.get("snapshot_path"), api.get("evidence_sha256")):
+                errors.append(f"{field}: MANUFACTURER_SNAPSHOT_MISMATCH")
+            if api.get("ai_use") != "human_reviewed_only":
+                errors.append(f"{field}: MANUFACTURER_AI_USE_INVALID")
+            if api.get("api_eligibility") != "not_eligible":
+                errors.append(f"{field}: API_ELIGIBILITY_NOT_DOCUMENTED")
         digest = api.get("evidence_sha256")
         if not isinstance(digest, str) or len(digest) != 64:
             errors.append(f"{field}: EVIDENCE_SHA256_INVALID")
@@ -129,6 +161,10 @@ def validate_pack(path: Path, now: datetime) -> list[str]:
                 parse_ts(snapshot.get("retrieved_at")), MAX_AGE[host], now
             ):
                 errors.append(f"{sfield}: STALE_POLICY_SNAPSHOT")
+            if not snapshot_matches(
+                snapshot.get("snapshot_path"), snapshot.get("content_sha256")
+            ):
+                errors.append(f"{sfield}: POLICY_SNAPSHOT_MISMATCH")
 
     rights = pack.get("media_rights")
     if not isinstance(rights, list) or not rights:

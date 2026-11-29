@@ -60,10 +60,14 @@ Each pack lives at `data/evidence_packs/<ASIN>.json` and contains:
   "market": "US",
   "retrieved_at": "<UTC timestamp>",
   "api_evidence": {
-    "source": "creators_api",
+    "source": "creators_api | manufacturer_docs",
+    "source_url": "<official URL; required for manufacturer_docs>",
     "retrieved_at": "<UTC timestamp>",
-    "expires_at": "<UTC timestamp>",
-    "evidence_sha256": "<sha256>"
+    "expires_at": "<UTC timestamp; creators_api only>",
+    "api_eligibility": "eligible | not_eligible",
+    "snapshot_path": "data/evidence_snapshots/<name>.html",
+    "evidence_sha256": "<sha256 of the exact snapshot bytes>",
+    "ai_use": "PROHIBITED | human_reviewed_only"
   },
   "claims": [
     {
@@ -71,6 +75,7 @@ Each pack lives at `data/evidence_packs/<ASIN>.json` and contains:
       "source_url": "<official source>",
       "source_node": "<node id or endpoint>",
       "retrieved_at": "<UTC timestamp>",
+      "snapshot_path": "data/evidence_snapshots/<name>.html",
       "approved_by": "<operator or null>",
       "approved_at": "<UTC timestamp or null>"
     }
@@ -80,6 +85,7 @@ Each pack lives at `data/evidence_packs/<ASIN>.json` and contains:
       "url": "<official URL>",
       "node": "<node id>",
       "retrieved_at": "<UTC timestamp>",
+      "snapshot_path": "data/evidence_snapshots/<name>.html",
       "content_sha256": "<sha256>"
     }
   ],
@@ -111,6 +117,19 @@ Rules:
 3. `operator_approval` must be `approved` before generation.
 4. No field may be filled from memory, a third-party tracker, an LLM guess or an unverifiable source.
 5. Amazon data in `api_evidence` is for human review only and expires after 24 hours.
+
+### Fallback when the Creators API is not available
+
+Amazon requires an accepted Associates account and at least 10 qualifying sales in the previous 30 days before granting Creators API access. If the operator does not meet that threshold, `api_evidence.source` may be `manufacturer_docs` instead of `creators_api`, provided that:
+
+- the source is official manufacturer documentation over HTTPS, captured byte-for-byte with `scripts/capture_evidence_snapshot.py`;
+- `snapshot_path` points to that local file and `evidence_sha256` matches its exact bytes — the gate recomputes the hash;
+- the evidence is no older than 30 days;
+- `ai_use` is `human_reviewed_only`: a human paraphrases the facts and no Amazon or manufacturer text is sent to a model;
+- `api_eligibility` is explicitly `not_eligible`, with the reason recorded;
+- no Amazon PDP, listing copy, price, rating or review text is used as a claim source.
+
+This fallback does not waive media rights or operator approval. It only replaces the product-text verification source.
 
 ## Freshness limits
 
