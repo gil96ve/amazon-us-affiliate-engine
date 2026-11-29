@@ -7,6 +7,8 @@ Todas las mejoras se registran aquí. Formato semántico: `feat(skill): ...` / `
 - `fix(api)`: PA-API 5 está deprecado; el conector `scripts/fetch_paapi_images.py` ahora usa Amazon Creators API (OAuth `client_credentials`, endpoint `/catalog/v1/getItems`) y declara `source_rights: creators_api`. El valor `pa_api` sigue aceptado por compatibilidad.
 - `fix(media)`: el conector ya no crea briefs incompletos; solo actualiza registros existentes y deja que la skill 04 construya el brief completo.
 - `docs(api)`: guía segura `docs/creators-api-image-intake.md` con credenciales fuera del repo, enlaces oficiales de registro y flujo dry-run → piloto → completo.
+- `feat(store)`: política `docs/amazon-influencer-store-content-policy.md`, manifiesto `data/influencer_store_manifest.json` y scripts `build_influencer_store_manifest.py` / `add_store_disclosures.py`. Todo contenido de Tienda exige ASIN, imagen ≥105 px en formato permitido y declaración `sponsored` + `AI-generated` cuando aplica.
+- `fix(validator)`: valida las 11 páginas de producto, el manifiesto de Tienda y los requisitos de disclosure sponsored/AI-generated; `under-desk-cable-tray` queda bloqueado por `NO_AMAZON_PRODUCT_ASIN`.
 - `fix(media)`: `image-2.png` usa `fit_contain` sobre el crop unión producto+accesorios; ya no se cortan pinzas, cable, funda ni guía. Nueva revisión local: confianza 10/10, "all included accessories".
 - `feat(skill)`: nueva skill `05_SKILL_RUNWAY_PRODUCT_DIRECTOR` (v1.0.0) para hero centrado, producto con accesorios y clip runway 2.5D desde foto real con derechos declarados.
 - `feat(media)`: `scripts/build_runway_media.py` + `scripts/probe_photo_bbox.py`; `image-1.png`, `image-2.png` y `clip-3.mp4` regenerados para NOCO GB40 con CTA/disclosure exactos y metadata limpia.
