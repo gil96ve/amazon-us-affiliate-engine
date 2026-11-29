@@ -1,0 +1,36 @@
+{
+  "schema_version": "1.0",
+  "generated_at": "2026-11-29T00:56:28Z",
+  "advisory_only": true,
+  "model": "qwen3.5:4b",
+  "privacy": "localhost only; no upload",
+  "files": [
+    "docs\\media\\noco-boost-gb40\\image-1.png",
+    "docs\\media\\noco-boost-gb40\\image-2.png"
+  ],
+  "review": {
+    "image_1": {
+      "product_is_centered": true,
+      "product_is_dominant": true,
+      "product_detail_clear": true,
+      "cta_visible": true,
+      "disclosure_visible": true,
+      "note": "Top-down view of the main unit showing branding and status lights."
+    },
+    "image_2": {
+      "product_visible": true,
+      "accessories_visible": true,
+      "accessory_examples": [
+        "carrying pouch",
+        "clamps",
+        "USB cable"
+      ],
+      "cta_visible": true,
+      "disclosure_visible": true,
+      "note": "Flat lay showing the unit with accessories and cable lengths."
+    },
+    "static_price_present": false,
+    "invented_claim_present": false,
+    "confidence_0_10": 10
+  }
+}

@@ -4,7 +4,13 @@ Todas las mejoras se registran aquí. Formato semántico: `feat(skill): ...` / `
 
 ## [Unreleased]
 
-- `fix(skill)`: v1.1.0 — nueva skill `04_SKILL_PRODUCT_MEDIA_DIRECTOR` con dirección de arte, fail-closed por derechos de imagen y KPI 4.
+- `feat(skill)`: nueva skill `05_SKILL_RUNWAY_PRODUCT_DIRECTOR` (v1.0.0) para hero centrado, producto con accesorios y clip runway 2.5D desde foto real con derechos declarados.
+- `feat(media)`: `scripts/build_runway_media.py` + `scripts/probe_photo_bbox.py`; `image-1.png`, `image-2.png` y `clip-3.mp4` regenerados para NOCO GB40 con CTA/disclosure exactos y metadata limpia.
+- `docs(research)`: decisión de derechos de fotos de internet y resultado del gate de sentimiento en `docs/research/runway-rights-decision.md` + `data/runway_rights_assessment.json`.
+- `feat(review)`: `scripts/review_creative_sentiment.py` acepta `--clip` para revisar una pieza específica; resultado final del clip runway: PASS advisory, índice 6.17, sin flags duros.
+- `feat(review)`: `scripts/review_runway_stills.py` confirma producto centrado/dominante en `image-1.png`, accesorios visibles en `image-2.png` y textos de compliance exactos (confianza 10/10).
+- `fix(skill)`: skill 00 incorpora la etapa 05 y el KPI 5 al chain y al schema de salida.
+- `fix(skill)`: v1.1.0 - nueva skill `04_SKILL_PRODUCT_MEDIA_DIRECTOR` con dirección de arte, fail-closed por derechos de imagen y KPI 4.
 - `fix(skill)`: renderer de fotos reales reescrito: producto dominante, scrim inferior localizado, zoom controlado y metadata saneada.
 - `feat(skill)`: contrato `data/media_briefs.json` validado por `scripts/validate_contracts.py`.
 - `docs(research)`: 30 composiciones publicitarias analizadas y comparadas en `docs/research/product-photo-composition-30.md` + `data/media_reference_library.json`.

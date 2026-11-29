@@ -1,0 +1,54 @@
+{
+  "schema_version": "1.0",
+  "created_at": "2026-11-28T00:00:00Z",
+  "subject": "NOCO Boost Plus GB40 / ASIN B015TKUPIC",
+  "operator_request": "Search the internet for product photos and use them for a centered hero, product-with-accessories shot and a 3D-style runway video.",
+  "decision": "No internet image used. Rendered from the operator-supplied photo with a declared operator_owned rights record.",
+  "sources_checked": [
+    {
+      "source": "Amazon product listing gallery",
+      "url": "https://www.amazon.com/dp/B015TKUPIC?tag=vettedgearlab-20",
+      "verdict": "rejected",
+      "reason": "Standing project rule forbids scraping or reusing Amazon listing images. Product Advertising API imagery would require credentials and a pa_api rights record; none are present."
+    },
+    {
+      "source": "NOCO official site Terms of Use",
+      "url": "https://no.co/terms-of-use",
+      "checked_at": "2026-11-28",
+      "verdict": "rejected",
+      "reason": "Terms prohibit commercial use/reproduction of site content without express advance written permission; reseller imagery is limited to authorized resellers. No written permission is on file."
+    },
+    {
+      "source": "Wikimedia Commons media search",
+      "url": "https://commons.wikimedia.org/w/index.php?search=NOCO+Boost+GB40&title=Special:MediaSearch&type=image",
+      "checked_at": "2026-11-28",
+      "verdict": "rejected",
+      "reason": "No file for this exact model was identified. Substituting a generic jump starter would violate the no-invented-appearance rule."
+    },
+    {
+      "source": "Stock photo libraries (Unsplash / Pexels / Pixabay)",
+      "url": "https://www.pexels.com/search/jump%20starter/",
+      "checked_at": "2026-11-28",
+      "verdict": "rejected",
+      "reason": "No exact GB40 model with a license covering this commercial affiliate use was identified."
+    }
+  ],
+  "fallback_used": {
+    "source_photo": "assets/products/B015TKUPIC.jpg",
+    "rights_record": "data/media_briefs.json records[asin=B015TKUPIC].source_rights",
+    "rights_value": "operator_owned",
+    "method": "Local vision-derived bounding boxes plus local PIL/FFmpeg composition. 2.5D camera move over real pixels, not a fabricated 3D model."
+  },
+  "compliance": {
+    "no_amazon_image_scraping": true,
+    "no_invented_appearance": true,
+    "no_upload": true,
+    "metadata_stripped": true
+  },
+  "required_if_internet_photos_are_insisted_upon": [
+    "Written permission from NOCO naming this commercial affiliate use, or",
+    "An authorized-reseller declaration, or",
+    "Amazon PA API credentials plus an accepted pa_api rights declaration, or",
+    "Operator-supplied photos with a complete rights declaration."
+  ]
+}
