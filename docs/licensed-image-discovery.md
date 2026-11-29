@@ -5,9 +5,12 @@ herramienta de **investigación** que nunca publica ni promueve imágenes por s�
 
 ## Reglas duras
 
-1. **No se usa ninguna imagen de Amazon.** No se descarga, no se guarda, no se
-  hashea y no se envía a ningún modelo. La referencia visual es una imagen
-   oficial del fabricante, traída a memoria y descartada al terminar.
+1. **Ninguna imagen de Amazon se publica ni se guarda.** Con
+   `--reference-source amazon_memory`, la URL se lee de un snapshot local de
+   identidad y la foto se trae a memoria solo para calcular un dHash; se
+   descarta al terminar y se omite del reporte. Con `official`, la referencia
+   es una imagen del fabricante. En ambos casos la referencia se descarta y
+   nunca se envía a un modelo.
 2. **No se usa ningún modelo de IA, visión por computadora ni ML.** La comparación
    es un dHash determinista de 64 bits calculado localmente con Pillow.
 3. **Solo licencias verificables.** Whitelist: `cc0` y `by`. Se rechazan
@@ -17,11 +20,13 @@ herramienta de **investigación** que nunca publica ni promueve imágenes por s�
    `--model-include` y se rechaza cualquiera que coincida con `--model-exclude`.
    Esto evita el fallo real detectado: fotos CC0 del **SE 2** presentadas como si
    fueran del **SE 3**.
-5. **Fail-closed.** Sin candidata que pase licencia + modelo + dimensiones +
-   similitud, el resultado es `BLOCKED: NO_LICENSED_MATCH`. Nada entra a `assets/`.
-6. **Aprobación humana obligatoria.** Una candidata `ACCEPTED` sigue en staging.
-   Solo el operador puede autorizar su promoción, con limpieza de metadata y
-   registro en `media_rights`.
+5. **Fail-closed.** Sin candidata que pase licencia + modelo + dimensiones, el
+   resultado es `BLOCKED: NO_LICENSED_MATCH`. Si pasa esos filtros pero el dHash
+   difiere, el estado es `REVIEW_REQUIRED` y la imagen sigue en staging. Nada
+   entra a `assets/` automáticamente.
+6. **Aprobación humana obligatoria.** Tanto `ACCEPTED` como `REVIEW` siguen en
+   staging. Solo el operador puede autorizar su promoción, con limpieza de
+   metadata y registro en `media_rights`.
 
 ## Proveedor
 
@@ -42,14 +47,53 @@ python scripts/find_licensed_product_images.py `
   --report data/image_candidates/B0HJ9ZNRKT/report.json
 ```
 
+Para usar la foto de Amazon **solo como referencia en memoria**:
+
+```powershell
+python scripts/find_licensed_product_images.py `
+  --asin B0HJ9ZNRKT `
+  --query "Apple Watch SE" `
+  --model-include "se\s*3" --model-include "40\s*mm" `
+  --model-exclude "se\s*2|series\s*\d|ultra" `
+  --reference-source amazon_memory `
+  --identity-snapshot data/evidence_snapshots/asin-B0HJ9ZNRKT-identity.html `
+  --report data/image_candidates/B0HJ9ZNRKT/report-amazon.json
+```
+
+La URL se extrae del snapshot local de identidad; la imagen se descarga a
+memoria, se hashea con dHash y se descarta. El reporte omite la URL
+(`url_omitted_from_report: true`).
+
 Opciones útiles: `--no-download` (solo metadatos), `--max-distance` (umbral de
 dHash, por defecto 12 de 64 bits), `--page-size`, `--stage-dir`.
+
+## Lote completo del catálogo
+
+`scripts/batch_find_product_images.py` aplica el pipeline a los 20 ASIN de
+`data/catalog.json`. Las reglas de consulta y de modelo exacto viven en
+`data/image_search_rules.json`; las consultas son amplias y los regex hacen el
+filtrado. Si falta un snapshot de identidad, se captura el HTML público de
+`camelcamelcamel.com/product/<ASIN>` con el User-Agent obligatorio. Solo se
+guarda texto: nunca bytes de imagen de Amazon.
+
+```powershell
+python scripts/batch_find_product_images.py
+```
+
+El resumen se escribe en `data/image_candidates/summary.json` (gitignored).
+
+Resultado de la ejecución del 2026-11-29: 20 ASIN procesados, 0 errores
+fatales, 0 imágenes promovidas, 1 candidata en `REVIEW_REQUIRED` (NOCO GB40,
+CC BY 2.0, distancia dHash 31) y el resto `BLOCKED`. La candidata NOCO tiene
+título y licencia verificables, pero la diferencia visual exige revisión humana.
 
 ## Salida
 
 El reporte JSON contiene `status`, `reason`, cada candidata con su decisión y
-motivos, `accepted`, y las banderas `amazon_images_used: false`,
-`model_used: false`, `reference.stored: false`.
+motivos, `accepted`, `review`, y las banderas `amazon_reference_in_memory`,
+`amazon_images_stored: false`, `amazon_images_published: false`,
+`model_used: false`, `reference.stored: false`. Los estados son
+`CANDIDATES_FOUND`, `REVIEW_REQUIRED` y `BLOCKED`.
 
 Los archivos descargados quedan en `data/image_candidates/<ASIN>/`, que está
 en `.gitignore`. No se versionan binarios.
@@ -57,7 +101,9 @@ en `.gitignore`. No se versionan binarios.
 ## Límites
 
 - El dHash es una **señal débil**: mide similitud global de la imagen, no
-  identidad del producto. Una distancia baja no sustituye la revisión humana.
+  identidad del producto. Una distancia alta tampoco prueba que sea otro
+  producto; por eso esas candidatas se marcan `REVIEW`, no se descartan.
+  Ninguna distancia sustituye la revisión humana.
 - CC BY exige atribución visible en la página; CC BY-SA está excluido por sus
   obligaciones de licencia derivada.
 - Una licencia "usuable" no implica que la foto represente al ASIN. El filtro de

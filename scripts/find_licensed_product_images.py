@@ -8,8 +8,9 @@ Rules enforced here:
 * A candidate is never promoted automatically. It must pass licence and
   exact-model filters, then a deterministic dHash comparison against an
   official manufacturer image fetched into memory only.
-* No Amazon image is fetched, stored, hashed or sent to any model. No image
-  is sent to an LLM, vision model or ML system of any kind.
+* With `--reference-source amazon_memory`, an Amazon product photo is fetched
+  into memory only to compute a deterministic dHash. It is never written to
+  disk, published, or sent to an LLM, vision model or ML system of any kind.
 * Downloaded candidates live in a local staging directory that is gitignored.
   Moving one into assets/ requires explicit human approval.
 
@@ -22,6 +23,17 @@ Usage:
         --model-exclude "se\\s*2|series\\s*\\d|ultra" \
         --reference-url "https://www.apple.com/v/apple-watch-se-3/d/images/overview/welcome/hero__fnvi3x49ydei_large.jpg" \
         --report data/image_candidates/B0HJ9ZNRKT/report.json
+
+Amazon as an in-memory reference only (the URL is read from a local identity
+snapshot; the image is never stored or published):
+
+    python scripts/find_licensed_product_images.py \
+        --asin B0HJ9ZNRKT \
+        --query "Apple Watch SE" \
+        --model-include "se\\s*3" --model-include "40\\s*mm" \
+        --reference-source amazon_memory \
+        --identity-snapshot data/evidence_snapshots/asin-B0HJ9ZNRKT-identity.html \
+        --report data/image_candidates/B0HJ9ZNRKT/report-amazon.json
 """
 from __future__ import annotations
 
@@ -45,6 +57,20 @@ ALLOWED_LICENSES = {"cc0", "by"}
 MIN_DIMENSION = 400
 MAX_BYTES = 20 * 1024 * 1024
 TIMEOUT = 60
+AMAZON_IMAGE_RE = re.compile(
+    r"https://m\.media-amazon\.com/images/I/[A-Za-z0-9_+.-]+\.(?:jpg|jpeg|png)",
+    re.IGNORECASE,
+)
+
+
+def extract_amazon_image_url(snapshot: Path) -> str | None:
+    """Read an identity snapshot and return the first Amazon product image URL.
+
+    Only the URL string is read. The image itself is never fetched here.
+    """
+    text = snapshot.read_text(encoding="utf-8-sig", errors="replace")
+    match = AMAZON_IMAGE_RE.search(text)
+    return match.group(0) if match else None
 
 
 def utc_now() -> str:
@@ -173,7 +199,10 @@ def main() -> int:
     parser.add_argument("--query", required=True)
     parser.add_argument("--model-include", action="append", default=[])
     parser.add_argument("--model-exclude", action="append", default=[])
-    parser.add_argument("--reference-url", required=True)
+    parser.add_argument("--reference-url", default=None)
+    parser.add_argument("--reference-source", choices=("official", "amazon_memory"),
+                        default="official")
+    parser.add_argument("--identity-snapshot", default=None)
     parser.add_argument("--report", required=True)
     parser.add_argument("--stage-dir", default=None)
     parser.add_argument("--page-size", type=int, default=20)
@@ -184,14 +213,34 @@ def main() -> int:
     if not re.fullmatch(r"[A-Z0-9]{10}", args.asin):
         print(json.dumps({"status": "BLOCKED", "reason": "INVALID_ASIN"}))
         return 2
-    if not args.reference_url.startswith("https://"):
-        print(json.dumps({"status": "BLOCKED", "reason": "REFERENCE_NOT_HTTPS"}))
-        return 2
     if not args.model_include:
         print(json.dumps({"status": "BLOCKED", "reason": "MODEL_RULE_REQUIRED"}))
         return 2
 
     root = Path(__file__).resolve().parent.parent
+    reference_url = args.reference_url
+    if args.reference_source == "amazon_memory":
+        if not args.identity_snapshot:
+            print(json.dumps({
+                "status": "BLOCKED", "reason": "IDENTITY_SNAPSHOT_REQUIRED"
+            }))
+            return 2
+        snapshot = Path(args.identity_snapshot)
+        if not snapshot.is_file():
+            print(json.dumps({
+                "status": "BLOCKED", "reason": "IDENTITY_SNAPSHOT_MISSING"
+            }))
+            return 2
+        reference_url = extract_amazon_image_url(snapshot)
+        if not reference_url:
+            print(json.dumps({
+                "status": "BLOCKED", "reason": "AMAZON_REFERENCE_NOT_FOUND"
+            }))
+            return 2
+    elif not str(reference_url or "").startswith("https://"):
+        print(json.dumps({"status": "BLOCKED", "reason": "REFERENCE_NOT_HTTPS"}))
+        return 2
+
     stage = Path(args.stage_dir) if args.stage_dir else (
         root / "data" / "image_candidates" / args.asin
     )
@@ -218,15 +267,32 @@ def main() -> int:
         "query": args.query,
         "model_include": args.model_include,
         "model_exclude": args.model_exclude,
-        "reference": {
-            "url": args.reference_url,
-            "stored": False,
-            "sent_to_model": False,
-        },
-        "amazon_images_used": False,
+        "reference": (
+            {
+                "source": "amazon_memory",
+                "identity_snapshot": str(Path(args.identity_snapshot)).replace("\\", "/"),
+                "url": None,
+                "url_omitted_from_report": True,
+                "stored": False,
+                "published": False,
+                "sent_to_model": False,
+            }
+            if args.reference_source == "amazon_memory"
+            else {
+                "source": "manufacturer",
+                "url": args.reference_url,
+                "stored": False,
+                "published": False,
+                "sent_to_model": False,
+            }
+        ),
+        "amazon_reference_in_memory": args.reference_source == "amazon_memory",
+        "amazon_images_stored": False,
+        "amazon_images_published": False,
         "model_used": False,
         "candidates": [],
         "accepted": [],
+        "review": [],
     }
 
     try:
@@ -255,7 +321,7 @@ def main() -> int:
     reference_bits: int | None = None
     if not args.no_download:
         try:
-            reference_bits, _ = difference_hash(fetch_bytes(args.reference_url))
+            reference_bits, _ = difference_hash(fetch_bytes(reference_url))
         except (urllib.error.URLError, urllib.error.HTTPError, RuntimeError,
                 ValueError, OSError) as exc:
             report["reason"] = f"REFERENCE_FAILED:{type(exc).__name__}"
@@ -308,13 +374,15 @@ def main() -> int:
                     "image_metadata": meta,
                     "dhash_distance": distance,
                     "visual_match": distance <= args.max_distance,
-                    "decision": "ACCEPTED" if distance <= args.max_distance else "REJECTED",
                 })
                 if distance > args.max_distance:
+                    entry["decision"] = "REVIEW"
                     entry["reasons"].append(
                         f"VISUAL_DISTANCE_TOO_HIGH:{distance}>{args.max_distance}"
                     )
+                    report["review"].append(entry)
                 else:
+                    entry["decision"] = "ACCEPTED"
                     report["accepted"].append(entry)
             except (urllib.error.URLError, urllib.error.HTTPError, RuntimeError,
                     ValueError, OSError) as exc:
@@ -328,6 +396,14 @@ def main() -> int:
         report["note"] = (
             "Deterministic dHash is a weak signal, not proof of product identity. "
             "Human approval is still required before any file is promoted to assets/."
+        )
+    elif report["review"]:
+        report["status"] = "REVIEW_REQUIRED"
+        report["reason"] = "HUMAN_REVIEW_REQUIRED"
+        report["note"] = (
+            "Candidates passed licence, exact-model and dimension filters, but the "
+            "dHash differs from the in-memory reference. They stay in gitignored "
+            "staging for human review. Nothing was added to assets/."
         )
     else:
         report["reason"] = "NO_LICENSED_MATCH"
