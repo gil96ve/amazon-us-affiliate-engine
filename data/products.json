@@ -17,40 +17,40 @@
         "target_audience_us": "US drivers who commute, road-trip, or park outdoors and want a compact backup for a dead battery.",
         "benefits": [
           {
-            "claim": "Delivers 1000 amps of peak lithium power and up to 20 starts per charge for engines up to 6.0 liters gas and 3.0 liters diesel.",
-            "source": "amazon_page",
+            "claim": "The GB40 is rated at 1000 amps peak starting current for 12-volt lead-acid batteries, with up to 20 jump starts per charge and engine ratings up to 6.0 liters gasoline and 3.0 liters diesel.",
+            "source": "manufacturer_docs",
             "verified": true,
-            "evidence": "Amazon listing: START DEAD BATTERIES - 1000 amps peak lithium power, up to 20 starts per charge, engines up to 6.0L gas and 3.0L diesel."
+            "evidence": "no.co/gb40/specs: Starting Current 1000 Amps (Peak), Battery Types 12 Volt Lead-Acid Batteries, Gas Engine Rating Up to 6.0 Liters, Diesel Engine Rating Up to 3.0 Liters; no.co/gb40: UP TO 20 JUMP STARTS. Snapshot hashes verified in data/evidence_packs/B015TKUPIC.json."
           },
           {
-            "claim": "Uses spark-proof connections and reverse polarity protection to reduce connection mistakes.",
-            "source": "amazon_page",
+            "claim": "It uses spark-proof connections, reverse polarity protection and an IP65-rated enclosure.",
+            "source": "manufacturer_docs",
             "verified": true,
-            "evidence": "Amazon listing: ULTRASAFE TECHNOLOGY - patented spark-proof and reverse polarity protection for any 12-volt vehicle."
+            "evidence": "no.co/gb40: SPARK-PROOF / REVERSE POLARITY PROTECTION; no.co/gb40/specs: IP Rating IP65."
           },
           {
-            "claim": "Includes an integrated power bank and a 100-lumen LED with several light modes.",
-            "source": "amazon_page",
+            "claim": "The integrated LED produces 100 lumens with seven light modes, including SOS and emergency strobe.",
+            "source": "manufacturer_docs",
             "verified": true,
-            "evidence": "Amazon listing: PORTABLE POWER BANK and INTEGRATED LED FLASHLIGHT with 100 lumens and 7 light modes."
+            "evidence": "no.co/gb40: ULTRA-BRIGHT 100 LUMENS, seven light modes including SOS and Emergency Strobe; no.co/gb40/specs: LED Flashlight 100 Lumens."
           }
         ],
         "objections": [
           {
             "objection": "Will it take up much space in the car?",
-            "response": "Check the dimensions and weight listed on the Amazon page before deciding where to store it."
+            "response": "The manufacturer lists 3.16 x 7.72 x 1.71 inches and 2.45 pounds; compare that with your storage space."
           },
           {
             "objection": "Is it safe for someone who has never used jumper cables?",
-            "response": "The listing describes spark-proof connections and reverse polarity protection; read the manufacturer guidance supplied with the unit."
+            "response": "The manufacturer describes spark-proof connections and reverse polarity protection; read the guidance supplied with the unit."
           },
           {
             "objection": "Will it handle a larger engine?",
-            "response": "The listing rates it for gasoline engines up to 6.0 liters and diesel engines up to 3.0 liters; confirm your engine size first."
+            "response": "The manufacturer rates it for gasoline engines up to 6.0 liters and diesel engines up to 3.0 liters; confirm your engine size first."
           },
           {
             "objection": "Can it help when a phone battery dies too?",
-            "response": "The listing describes an integrated power bank for phones and tablets."
+            "response": "The manufacturer describes charging personal devices, including up to four smartphone recharges."
           }
         ],
         "specs_verified": true,

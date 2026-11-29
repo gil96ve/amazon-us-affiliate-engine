@@ -4,6 +4,8 @@ Todas las mejoras se registran aquí. Formato semántico: `feat(skill): ...` / `
 
 ## [Unreleased]
 
+- `fix(validator)`: `manufacturer_docs` aceptado como fuente verificable en benefits, junto a `user` y `amazon_page`.
+- `feat(research)`: aprobación del operador registrada en el pack de NOCO; gate en `PASS` y página `docs/p/noco-boost-gb40.html` regenerada con claims verificadas del fabricante, sin precios y con disclosure junto al CTA.
 - `feat(research)`: ruta alternativa `manufacturer_docs` para cuando no se cumplen las 10 ventas calificadas; `scripts/capture_evidence_snapshot.py` guarda el contenido exacto y el gate verifica el SHA-256 de cada snapshot.
 - `feat(research)`: primer evidence pack `data/evidence_packs/B015TKUPIC.json` con 8 claims verificadas en `no.co/gb40` y `no.co/gb40/specs`. El gate pasa toda la evidencia y solo bloquea por `OPERATOR_APPROVAL_PENDING`.
 - `docs(api)`: requisitos reales de Creators API verificados en la documentación oficial: cuenta Associates aceptada, ≥10 ventas calificadas en 30 días, titular principal y aprobación final; se corrige el enlace 404 de la guía. La API no es pública ni gratuita.

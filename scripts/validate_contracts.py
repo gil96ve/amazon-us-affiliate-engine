@@ -199,7 +199,9 @@ def validate_products(records: list[Any], errors: list[str]) -> None:
                 if not isinstance(benefit, dict):
                     errors.append(f"{bfield}: INVALID_RECORD")
                     continue
-                if benefit.get("source") not in ("user", "amazon_page"):
+                if benefit.get("source") not in (
+                    "user", "amazon_page", "manufacturer_docs"
+                ):
                     errors.append(f"{bfield}: SOURCE_NOT_VERIFIABLE")
                 if benefit.get("verified") is not True:
                     errors.append(f"{bfield}: NOT_VERIFIED")

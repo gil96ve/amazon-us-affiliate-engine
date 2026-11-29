@@ -22,8 +22,8 @@
       "source_node": "Tech Specs - Starting Current / Battery Types",
       "retrieved_at": "2026-11-29T11:47:08Z",
       "snapshot_path": "data/evidence_snapshots/no-co-gb40-specs.html",
-      "approved_by": null,
-      "approved_at": null
+      "approved_by": "operator",
+      "approved_at": "2026-11-29T11:53:51Z"
     },
     {
       "claim": "The manufacturer rates it for gasoline engines up to 6.0 liters and diesel engines up to 3.0 liters.",
@@ -31,8 +31,8 @@
       "source_node": "Tech Specs - Gas Engine Rating / Diesel Engine Rating",
       "retrieved_at": "2026-11-29T11:47:08Z",
       "snapshot_path": "data/evidence_snapshots/no-co-gb40-specs.html",
-      "approved_by": null,
-      "approved_at": null
+      "approved_by": "operator",
+      "approved_at": "2026-11-29T11:53:51Z"
     },
     {
       "claim": "The manufacturer states it can deliver up to 20 jump starts on a charge.",
@@ -40,8 +40,8 @@
       "source_node": "Overview - UP TO 20 JUMP STARTS",
       "retrieved_at": "2026-11-29T11:47:08Z",
       "snapshot_path": "data/evidence_snapshots/no-co-gb40-overview.html",
-      "approved_by": null,
-      "approved_at": null
+      "approved_by": "operator",
+      "approved_at": "2026-11-29T11:53:51Z"
     },
     {
       "claim": "It uses spark-proof connections and reverse polarity protection.",
@@ -49,8 +49,8 @@
       "source_node": "Overview - SPARK-PROOF / REVERSE POLARITY PROTECTION",
       "retrieved_at": "2026-11-29T11:47:08Z",
       "snapshot_path": "data/evidence_snapshots/no-co-gb40-overview.html",
-      "approved_by": null,
-      "approved_at": null
+      "approved_by": "operator",
+      "approved_at": "2026-11-29T11:53:51Z"
     },
     {
       "claim": "The enclosure carries an IP65 rating.",
@@ -58,8 +58,8 @@
       "source_node": "Tech Specs - IP Rating",
       "retrieved_at": "2026-11-29T11:47:08Z",
       "snapshot_path": "data/evidence_snapshots/no-co-gb40-specs.html",
-      "approved_by": null,
-      "approved_at": null
+      "approved_by": "operator",
+      "approved_at": "2026-11-29T11:53:51Z"
     },
     {
       "claim": "The integrated LED flashlight produces 100 lumens and offers seven light modes, including SOS and emergency strobe.",
@@ -67,8 +67,8 @@
       "source_node": "Overview - ULTRA-BRIGHT / 100 LUMENS",
       "retrieved_at": "2026-11-29T11:47:08Z",
       "snapshot_path": "data/evidence_snapshots/no-co-gb40-overview.html",
-      "approved_by": null,
-      "approved_at": null
+      "approved_by": "operator",
+      "approved_at": "2026-11-29T11:53:51Z"
     },
     {
       "claim": "The box includes the jump starter, battery clamps, a USB-C to USB-C cable, a microfiber storage bag and safety and warranty information.",
@@ -76,8 +76,8 @@
       "source_node": "Tech Specs - What's In The Box",
       "retrieved_at": "2026-11-29T11:47:08Z",
       "snapshot_path": "data/evidence_snapshots/no-co-gb40-specs.html",
-      "approved_by": null,
-      "approved_at": null
+      "approved_by": "operator",
+      "approved_at": "2026-11-29T11:53:51Z"
     },
     {
       "claim": "The listed weight is 2.45 pounds and the manufacturer describes up to four smartphone recharges.",
@@ -85,8 +85,8 @@
       "source_node": "Tech Specs - Weight; Overview - CHARGE DEVICES",
       "retrieved_at": "2026-11-29T11:47:08Z",
       "snapshot_path": "data/evidence_snapshots/no-co-gb40-specs.html",
-      "approved_by": null,
-      "approved_at": null
+      "approved_by": "operator",
+      "approved_at": "2026-11-29T11:53:51Z"
     }
   ],
   "policy_snapshot": [
@@ -153,6 +153,6 @@
     "creators_api_credentials": "missing",
     "associates_account": "present",
     "qualifying_sales_last_30d": 0,
-    "operator_approval": "pending"
+    "operator_approval": "approved"
   }
 }
