@@ -32,8 +32,8 @@
       "retrieved_at": "2026-11-29T11:58:44Z",
       "snapshot_path": "data/evidence_snapshots/apple-watch-se-3-specs.html",
       "snapshot_sha256": "fdeca9694aa644cbf374f9c1f11725dfb4d09674e54088c1d4fde7a8dd1e3662",
-      "approved_by": null,
-      "approved_at": null
+      "approved_by": "operator",
+      "approved_at": "2026-11-29T12:06:00Z"
     },
     {
       "claim": "Apple lists a 324 by 394 pixel display with 759 square millimeters of display area for the 40mm model.",
@@ -42,8 +42,8 @@
       "retrieved_at": "2026-11-29T11:58:44Z",
       "snapshot_path": "data/evidence_snapshots/apple-watch-se-3-specs.html",
       "snapshot_sha256": "fdeca9694aa644cbf374f9c1f11725dfb4d09674e54088c1d4fde7a8dd1e3662",
-      "approved_by": null,
-      "approved_at": null
+      "approved_by": "operator",
+      "approved_at": "2026-11-29T12:06:00Z"
     },
     {
       "claim": "It uses the S10 chip with a 64-bit dual-core processor, a 4-core Neural Engine and 64GB capacity.",
@@ -52,8 +52,8 @@
       "retrieved_at": "2026-11-29T11:58:44Z",
       "snapshot_path": "data/evidence_snapshots/apple-watch-se-3-specs.html",
       "snapshot_sha256": "fdeca9694aa644cbf374f9c1f11725dfb4d09674e54088c1d4fde7a8dd1e3662",
-      "approved_by": null,
-      "approved_at": null
+      "approved_by": "operator",
+      "approved_at": "2026-11-29T12:06:00Z"
     },
     {
       "claim": "The Always-On Retina display uses OLED with LTPO, peaks at 1000 nits and has a 2-nit minimum; Apple specifies Ion-X front glass with four times the crack resistance of Apple Watch SE 2.",
@@ -62,8 +62,8 @@
       "retrieved_at": "2026-11-29T11:58:44Z",
       "snapshot_path": "data/evidence_snapshots/apple-watch-se-3-specs.html",
       "snapshot_sha256": "fdeca9694aa644cbf374f9c1f11725dfb4d09674e54088c1d4fde7a8dd1e3662",
-      "approved_by": null,
-      "approved_at": null
+      "approved_by": "operator",
+      "approved_at": "2026-11-29T12:06:00Z"
     },
     {
       "claim": "Apple rates battery life at up to 18 hours of normal use and up to 32 hours in Low Power Mode, with up to 7 hours of workout tracking.",
@@ -72,8 +72,8 @@
       "retrieved_at": "2026-11-29T11:58:44Z",
       "snapshot_path": "data/evidence_snapshots/apple-watch-se-3-specs.html",
       "snapshot_sha256": "fdeca9694aa644cbf374f9c1f11725dfb4d09674e54088c1d4fde7a8dd1e3662",
-      "approved_by": null,
-      "approved_at": null
+      "approved_by": "operator",
+      "approved_at": "2026-11-29T12:06:00Z"
     },
     {
       "claim": "Fast charging reaches up to 80 percent in about 45 minutes, and a 15-minute charge provides up to 8 hours of normal use.",
@@ -82,8 +82,8 @@
       "retrieved_at": "2026-11-29T11:58:44Z",
       "snapshot_path": "data/evidence_snapshots/apple-watch-se-3-specs.html",
       "snapshot_sha256": "fdeca9694aa644cbf374f9c1f11725dfb4d09674e54088c1d4fde7a8dd1e3662",
-      "approved_by": null,
-      "approved_at": null
+      "approved_by": "operator",
+      "approved_at": "2026-11-29T12:06:00Z"
     },
     {
       "claim": "It includes a second-generation optical heart sensor, a temperature sensor, an always-on altimeter and a high-g accelerometer; Apple states that temperature sensing is not intended for medical use.",
@@ -92,8 +92,8 @@
       "retrieved_at": "2026-11-29T11:58:44Z",
       "snapshot_path": "data/evidence_snapshots/apple-watch-se-3-specs.html",
       "snapshot_sha256": "fdeca9694aa644cbf374f9c1f11725dfb4d09674e54088c1d4fde7a8dd1e3662",
-      "approved_by": null,
-      "approved_at": null
+      "approved_by": "operator",
+      "approved_at": "2026-11-29T12:06:00Z"
     },
     {
       "claim": "Water resistance is rated at 50 meters under ISO 22810:2010 for shallow-water activities; Apple says it should not be used for scuba diving or high-velocity water sports.",
@@ -102,8 +102,8 @@
       "retrieved_at": "2026-11-29T11:58:44Z",
       "snapshot_path": "data/evidence_snapshots/apple-watch-se-3-specs.html",
       "snapshot_sha256": "fdeca9694aa644cbf374f9c1f11725dfb4d09674e54088c1d4fde7a8dd1e3662",
-      "approved_by": null,
-      "approved_at": null
+      "approved_by": "operator",
+      "approved_at": "2026-11-29T12:06:00Z"
     },
     {
       "claim": "All models support 2.4GHz Wi-Fi (Wi-Fi 4 / 802.11n), Bluetooth 5.3 and L1 GPS with GLONASS, Galileo, QZSS and BeiDou.",
@@ -112,8 +112,8 @@
       "retrieved_at": "2026-11-29T11:58:44Z",
       "snapshot_path": "data/evidence_snapshots/apple-watch-se-3-specs.html",
       "snapshot_sha256": "fdeca9694aa644cbf374f9c1f11725dfb4d09674e54088c1d4fde7a8dd1e3662",
-      "approved_by": null,
-      "approved_at": null
+      "approved_by": "operator",
+      "approved_at": "2026-11-29T12:06:00Z"
     },
     {
       "claim": "It requires an iPhone 11 or later with iOS 27 or later, and the box includes the watch, a band and a magnetic fast charger to USB-C cable measuring 1 meter.",
@@ -122,8 +122,8 @@
       "retrieved_at": "2026-11-29T11:58:44Z",
       "snapshot_path": "data/evidence_snapshots/apple-watch-se-3-specs.html",
       "snapshot_sha256": "fdeca9694aa644cbf374f9c1f11725dfb4d09674e54088c1d4fde7a8dd1e3662",
-      "approved_by": null,
-      "approved_at": null
+      "approved_by": "operator",
+      "approved_at": "2026-11-29T12:06:00Z"
     }
   ],
   "policy_snapshot": [
@@ -169,6 +169,6 @@
     "creators_api_credentials": "missing",
     "associates_account": "present",
     "qualifying_sales_last_30d": 0,
-    "operator_approval": "pending"
+    "operator_approval": "approved"
   }
 }
