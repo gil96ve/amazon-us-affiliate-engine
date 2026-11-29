@@ -9,7 +9,7 @@
       "source": "Amazon product listing gallery",
       "url": "https://www.amazon.com/dp/B015TKUPIC?tag=vettedgearlab-20",
       "verdict": "rejected",
-      "reason": "Standing project rule forbids scraping or reusing Amazon listing images. Product Advertising API imagery would require credentials and a pa_api rights record; none are present."
+      "reason": "Standing project rule forbids scraping or reusing Amazon listing images. Amazon Creators API imagery would require credentials and a creators_api rights record; none are present."
     },
     {
       "source": "NOCO official site Terms of Use",
@@ -48,15 +48,17 @@
   "required_if_internet_photos_are_insisted_upon": [
     "Written permission from NOCO naming this commercial affiliate use, or",
     "An authorized-reseller declaration, or",
-    "Amazon PA API credentials plus an accepted pa_api rights declaration, or",
+    "Amazon Creators API credentials plus an accepted creators_api rights declaration, or",
     "Operator-supplied photos with a complete rights declaration."
   ],
-  "pa_api_connector": {
+  "creators_api_connector": {
     "status": "implemented_pending_credentials",
+    "api": "Amazon Creators API (successor to deprecated PA-API 5)",
     "script": "scripts/fetch_paapi_images.py",
-    "guide": "docs/paapi-image-intake.md",
-    "rights_value": "pa_api",
+    "guide": "docs/creators-api-image-intake.md",
+    "rights_value": "creators_api",
+    "legacy_rights_value": "pa_api",
     "credentials_location": "user profile only; never in the repository",
-    "first_validation": "BLOCKED: MISSING_PAAPI_CREDENTIALS"
+    "first_validation": "BLOCKED: MISSING_CREATORS_API_CREDENTIALS"
   }
 }

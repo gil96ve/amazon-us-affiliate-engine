@@ -12,7 +12,7 @@
 ## [02_NON_NEGOTIABLE_INPUTS]
 1. `--asin` and `--slug` are mandatory.
 2. `--source` must exist and match `assets/products/<ASIN>.jpg` unless an explicit absolute path is supplied.
-3. `data/media_briefs.json` must contain a record for the ASIN with `source_rights` in `operator_owned`, `licensed`, or `pa_api`.
+3. `data/media_briefs.json` must contain a record for the ASIN with `source_rights` in `operator_owned`, `licensed`, `creators_api`, or `pa_api` (legacy).
 4. Bounding boxes are normalized `0–1000` from top-left and must come from local visual inspection (`scripts/probe_photo_bbox.py`) or an operator-approved crop.
 5. If `source_rights` is absent or unknown, stop with exactly: `BLOCKED: MISSING_RIGHTS_DECLARATION`.
 6. If the photo file is absent, stop with exactly: `BLOCKED: MISSING_PHOTO_ASSET <asin>`.
@@ -23,7 +23,7 @@ The operator asked to search the internet for product photos. That request is ac
 
 | Source | Verdict | Evidence |
 |---|---|---|
-| Amazon listing gallery | Rejected | Explicit no-scraping rule. PA API is allowed only with credentials and a declared `pa_api` record. |
+| Amazon listing gallery | Rejected | Explicit no-scraping rule. Amazon Creators API is allowed only with credentials and a declared `creators_api` record (`pa_api` remains valid for legacy records). |
 | NOCO official site (`no.co`) | Rejected for this run | Terms of Use prohibit commercial use of site content without express prior written permission; reseller imagery is limited to authorized resellers. |
 | Wikimedia Commons | Rejected for this run | Media search returned no file for this exact GB40 model; a generic jump starter would invent product appearance. |
 | Unsplash / Pexels / Pixabay | Rejected for this run | No exact-model result with a license that covers this commercial affiliate use. |

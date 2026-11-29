@@ -19,7 +19,7 @@
 
 ## [03_GITHUB_SYNC_&_STATE_MEMORY]
 - **Al iniciar:** verificar `product.specs_verified === true`, `winning_combo` válido y coherencia de `input_sha256` entre `01` y `02`. Si no → `BLOCKED: INVALID_HANDOFF`.
-- **Fuente de imagen:** exigir `source_rights` declarado en el brief: `operator_owned` | `licensed` | `pa_api`. Si falta o es `unknown` → `BLOCKED: MISSING_RIGHTS_DECLARATION`.
+- **Fuente de imagen:** exigir `source_rights` declarado en el brief: `operator_owned` | `licensed` | `creators_api` | `pa_api` (legacy). Si falta o es `unknown` → `BLOCKED: MISSING_RIGHTS_DECLARATION`.
 - **Metadata:** toda foto se reconstruye píxel a píxel antes de renderizar; EXIF/XMP/ICC y miniaturas embebidas se descartan. Salida PNG con `info == []`.
 - **Al finalizar:** escribir brief en staging `data/staging/<run_id>/media_brief.json`; el Director consolida a `data/media_briefs.json`. No tocar `state_memory.json` ni `CHANGELOG.md`.
 
@@ -92,7 +92,7 @@ Un registro por ASIN en `data/media_briefs.json`:
   "status": "OK",
   "asin": "<ASIN>",
   "slug": "<slug>",
-  "source_rights": "operator_owned|licensed|pa_api",
+  "source_rights": "operator_owned|licensed|creators_api|pa_api",
   "source_photo": "assets/products/<asin>.<ext>",
   "art_direction": {
     "style": "real_product_photo",
