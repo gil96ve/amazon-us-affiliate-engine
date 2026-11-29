@@ -4,6 +4,11 @@ Todas las mejoras se registran aquí. Formato semántico: `feat(skill): ...` / `
 
 ## [Unreleased]
 
+- `docs(compliance)`: auditoría completa de Creator University en `docs/creator-university-audit.md` con matriz de permitido, condicionado y prohibido, basada en 34 páginas oficiales.
+- `fix(validator)`: el manifiesto de Tienda registra duración, audio, voz, productos etiquetados y resolución de cada video; ningún clip puede pasar a `ready` sin ≥30 s, voz, sin música y ≤10 ASIN etiquetados que aparezcan.
+- `feat(skill)`: skill 00 v1.1.0 incorpora la sección de cumplimiento Creator University, la prohibición de enviar datos de Amazon a IA y las reglas de Creator Ads.
+- `docs(policy)`: la política de Tienda cubre fotos, listas, collages, videos, Creator Ads, IA y tráfico; el portal público enlaza la auditoría.
+
 - `fix(api)`: PA-API 5 está deprecado; el conector `scripts/fetch_paapi_images.py` ahora usa Amazon Creators API (OAuth `client_credentials`, endpoint `/catalog/v1/getItems`) y declara `source_rights: creators_api`. El valor `pa_api` sigue aceptado por compatibilidad.
 - `fix(media)`: el conector ya no crea briefs incompletos; solo actualiza registros existentes y deja que la skill 04 construya el brief completo.
 - `docs(api)`: guía segura `docs/creators-api-image-intake.md` con credenciales fuera del repo, enlaces oficiales de registro y flujo dry-run → piloto → completo.
