@@ -14,6 +14,9 @@ This replaces the previous order (`research → generate → validate`) with:
 
 `research → evidence gate → human decision → generation → compliance gate → publication request`
 
+Image research has its own fail-closed pipeline, documented in
+`docs/licensed-image-discovery.md`. It never uses an Amazon image or an ML model.
+
 ## Sources consulted for this strategy
 
 - [Amazon Associates Program Policies](https://affiliate-program.amazon.com/help/operating/policies) — updated April 14, 2026.

@@ -25,12 +25,13 @@
 - Operator explicitly approved the pack and the single-page regeneration. `account_status.operator_approval` is now `approved`, all eight claims carry `approved_by: operator`, and `scripts/validate_research_evidence.py --all` returns `PASS`.
 - `docs/p/noco-boost-gb40.html` and its `data/products.json` record were regenerated with manufacturer-verified claims. No prices, exact strings preserved, disclosure before the affiliate link. `validate_contracts.py` and cold tests are clean.
 - The gate now recomputes the SHA-256 of every claim snapshot and validates `asin_identity` separately (third-party mapping only, never a claim source). Both packs were migrated to the stricter schema.
-- Research for `B0HJ9ZNRKT` is complete: `data/evidence_packs/B0HJ9ZNRKT.json` has 10 claims from official Apple specs, byte-verified snapshots, ASIN→model mapping `MJKR4LW/A`, and no prices. The gate returns a single `OPERATOR_APPROVAL_PENDING` error. No page, media or product record was created for this ASIN.
+- Research for `B0HJ9ZNRKT` is complete and operator-approved: `data/evidence_packs/B0HJ9ZNRKT.json` has 10 claims from official Apple specs, byte-verified snapshots, ASIN→model mapping `MJKR4LW/A`, and no prices. The gate is `PASS` for both ASINs. No page, media or product record was created for this ASIN.
+- Operator requested automated image discovery. `scripts/find_licensed_product_images.py` searches Openverse, accepts only `cc0`/`by` licences with verifiable URL, requires exact model match, compares by deterministic dHash against an in-memory official Apple image, and is fail-closed. Policy: no Amazon image is fetched/stored/sent to any model; no ML is used. First run returned 7 candidates, all rejected (`NO_LICENSED_MATCH`); nothing was promoted to `assets/`. Details: `docs/licensed-image-discovery.md`.
 
 ## Pending operator decisions
 
 1. **Approve or reject** the corrected `image-2.png` and the runway clip. The local video review is advisory `PASS` (index 6.17, no hard flags, one soft `lighting_unnatural` note) and the operator remains the final decision maker.
-2. `B0HJ9ZNRKT` has a verified pack and only needs operator approval; `B0HJB69GJL` and `B0DZ75TN5F` still need research. Batch 4 stays frozen until each pack is approved. Do not create a page for the Apple Watch without explicit approval.
+2. `B0HJ9ZNRKT` has an approved pack but no compliant image yet: licensed sources only offered SE 2 photos, so the pipeline returned `NO_LICENSED_MATCH`. `B0HJB69GJL` and `B0DZ75TN5F` still need research. Do not create a page for the Apple Watch until an image source is approved or a text-only page is explicitly authorized.
 3. A true 3D product model still requires operator-supplied turntable photos or written manufacturer permission. Do not invent geometry from the Amazon description.
 4. Decide whether to delete duplicate `assets/products/cono.jpg` now that `assets/products/B015TKUPIC.jpg` exists. It has not been removed.
 5. `scripts/build_concept_media.py` remains untracked and was not touched. Do not delete or commit it without asking.

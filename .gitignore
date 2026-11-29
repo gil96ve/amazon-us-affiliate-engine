@@ -1,4 +1,5 @@
 data/staging/
+data/image_candidates/
 __pycache__/
 *.py[cod]
 .env

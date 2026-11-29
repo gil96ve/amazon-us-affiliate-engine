@@ -4,6 +4,8 @@ Todas las mejoras se registran aquí. Formato semántico: `feat(skill): ...` / `
 
 ## [Unreleased]
 
+- `feat(media)`: pipeline fail-closed `scripts/find_licensed_product_images.py` con búsqueda Openverse, whitelist de licencias, filtro de modelo exacto y dHash determinista contra imagen oficial del fabricante; sin imágenes de Amazon ni modelos de IA. Documentado en `docs/licensed-image-discovery.md`. Primera ejecución: 7 candidatas rechazadas, `NO_LICENSED_MATCH`.
+- `feat(research)`: aprobación del operador registrada en las 10 claims de `B0HJ9ZNRKT`; gate en `PASS` para ambos ASIN.
 - `feat(research)`: evidence pack `data/evidence_packs/B0HJ9ZNRKT.json` con 10 claims de `apple.com/apple-watch-se-3/specs/`, identidad de ASIN separada (modelo MJKR4LW/A) y aprobación pendiente. No se creó contenido.
 - `fix(validator)`: cada claim debe incluir `snapshot_sha256` y el gate recalcula el hash de su snapshot; `asin_identity` se valida por separado y nunca se usa como fuente de claims.
 - `fix(validator)`: `manufacturer_docs` aceptado como fuente verificable en benefits, junto a `user` y `amazon_page`.
