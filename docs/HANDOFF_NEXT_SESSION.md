@@ -1,6 +1,7 @@
 # Handoff — Next session
 
-**Status timestamp:** 2026-11-29T14:19:52Z
+**Status timestamp:** 2026-11-29T14:30:44Z
+**Enfoque actual (cambio del operador):** no hay muestra física para fotografiar. Se investigan los 20 ASIN buscando fotos con derechos verificables (CC0/CC BY con URL HTTPS, autor y modelo exacto) o términos oficiales de prensa que permitan uso comercial. Las fotos del fabricante siguen sin ser usables sin permiso escrito. Nada se promueve ni publica.
 **Power-cut recovery:** after any interruption, run `git status --short` and `git log -1 --oneline` before doing anything else. Expected tree: clean except untracked `scripts/build_concept_media.py`. Gitignored research files under `data/manufacturer_media/` and `data/image_candidates/` survive locally; do not assume a commit landed just because it was attempted. Re-run the three gates before continuing.
 **Branch:** `docs/creator-university-compliance` (PR #23 open, not merged). `main` was at `2d4eedf` before this work.
 **Language:** chat `es-ES`; published artifacts `en-US`.
@@ -33,6 +34,7 @@
 - Answered the attribution question with captured WOLFBOX Terms of Service: images are WOLFBOX copyright and may be used only with **express written permission**; a disclaimer or source credit does not grant a licence. Snapshots: `wolfbox-terms-of-service.html`, `wolfbox-affiliate-program.html`, `wolfbox-content-creator-program.html` with hashes in the dossier. The affiliate disclosure string remains separate from copyright permission.
 - Prepared a ready-to-send permission-request email in English at `docs/research/wolfbox-image-permission-request.md`. It is `DRAFT_FOR_OPERATOR` and was NOT sent. It lists the exact 11 image URLs, the video sources, the proposed credit line, and the evidence fields required if a reply arrives.
 - Explained the operator-owned-photo path in detail at `docs/research/operator-photo-path.md`: why it is $0 and lower risk, what it does not solve, exact photo brief for `B0DWRYJWKG`, rights declaration, local pipeline commands, metadata stripping and the blockers that remain.
+- Operator changed approach: no physical sample exists, so the goal is now to find already-usable photos for all 20 catalog ASIN. Four parallel research workers are investigating groups A–D and writing gitignored reports under `data/deep_photo_research/`. `scripts/summarize_deep_photo_research.py` combines them into `docs/research/catalog-photo-rights-deep-dive.md` plus `data/deep_photo_research/combined.json`.
 
 ## Pending operator decisions
 

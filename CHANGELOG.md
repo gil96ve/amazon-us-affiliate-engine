@@ -4,6 +4,7 @@ Todas las mejoras se registran aquí. Formato semántico: `feat(skill): ...` / `
 
 ## [Unreleased]
 
+- `feat(research)`: switched to a 20-ASIN photo-rights investigation because no operator sample is available. Added `scripts/summarize_deep_photo_research.py` to combine four gitignored worker reports into `docs/research/catalog-photo-rights-deep-dive.md` and `data/deep_photo_research/combined.json`. Nothing is promoted or published.
 - `docs(research)`: detailed explanation of the operator-owned-photo path in `docs/research/operator-photo-path.md` — $0/lower-risk rationale, residual risks, exact hero/detail photo brief for `B0DWRYJWKG`, rights declaration, local pipeline commands and what remains blocked.
 - `docs(research)`: added a ready-to-send, NOT-sent WOLFBOX image-permission request at `docs/research/wolfbox-image-permission-request.md` with exact image/video URLs, proposed credit wording and the evidence checklist for a future reply. Added power-cut recovery instructions to `docs/HANDOFF_NEXT_SESSION.md`.
 - `docs(research)`: answered whether a disclaimer/source credit authorises WOLFBOX photos. No: captured Terms of Service require express written permission; the affiliate disclosure is a separate FTC obligation. Documented four compliant paths (written permission, affiliate/creator program assets, operator photo, CC0/CC BY fallback) in `docs/research/wolfbox-megavolt24air-deep-dive.md`. Stored byte snapshots and SHA-256 of the WOLFBOX Terms, Affiliate Program and Content Creator Program pages. Media remains `REVIEW_ONLY`.
