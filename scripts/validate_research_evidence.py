@@ -125,6 +125,21 @@ def validate_pack(path: Path, now: datetime) -> list[str]:
         if not isinstance(digest, str) or len(digest) != 64:
             errors.append(f"{field}: EVIDENCE_SHA256_INVALID")
 
+    identity = pack.get("asin_identity")
+    if isinstance(identity, dict):
+        if not str(identity.get("source_url", "")).startswith("https://"):
+            errors.append(f"{field}: IDENTITY_SOURCE_NOT_HTTPS")
+        if not fresh_enough(
+            parse_ts(identity.get("retrieved_at")), timedelta(days=30), now
+        ):
+            errors.append(f"{field}: STALE_IDENTITY_SOURCE")
+        if not snapshot_matches(
+            identity.get("snapshot_path"), identity.get("evidence_sha256")
+        ):
+            errors.append(f"{field}: IDENTITY_SNAPSHOT_MISMATCH")
+    elif identity is not None:
+        errors.append(f"{field}: INVALID_IDENTITY_RECORD")
+
     claims = pack.get("claims")
     if not isinstance(claims, list) or not claims:
         errors.append(f"{field}: NO_CLAIMS")
@@ -142,6 +157,8 @@ def validate_pack(path: Path, now: datetime) -> list[str]:
                 errors.append(f"{cfield}: SOURCE_NOT_HTTPS")
             if not fresh_enough(parse_ts(claim.get("retrieved_at")), timedelta(days=30), now):
                 errors.append(f"{cfield}: STALE_CLAIM_SOURCE")
+            if not snapshot_matches(claim.get("snapshot_path"), claim.get("snapshot_sha256")):
+                errors.append(f"{cfield}: CLAIM_SNAPSHOT_MISMATCH")
 
     snapshots = pack.get("policy_snapshot")
     if not isinstance(snapshots, list) or not snapshots:

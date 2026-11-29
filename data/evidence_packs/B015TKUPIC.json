@@ -9,11 +9,18 @@
     "source_url": "https://no.co/gb40/specs",
     "retrieved_at": "2026-11-29T11:47:08Z",
     "api_eligibility": "not_eligible",
-    "eligibility_reason": "Creators API requires an accepted Associates account with at least 10 qualifying sales in the last 30 days. Official sources: data/evidence_snapshots/creators-api-introduction.html and data/evidence_snapshots/creators-api-onboarding-register.html where available.",
+    "eligibility_reason": "Creators API requires an accepted Associates account with at least 10 qualifying sales in the last 30 days. Official sources: data/evidence_snapshots/creators-api-introduction.html and data/evidence_snapshots/creators-api-onboarding-register.html.",
     "snapshot_path": "data/evidence_snapshots/no-co-gb40-specs.html",
     "evidence_sha256": "ded1ef2c610da4e1daf85ab56a6cfe52b46a5b0d28e2a94766c7d9d7d27ae3ba",
     "ai_use": "human_reviewed_only",
     "note": "Facts paraphrased by a human from official manufacturer documentation. No Amazon Program Content or manufacturer text was sent to any model."
+  },
+  "asin_identity": {
+    "source_url": "https://camelcamelcamel.com/product/B015TKUPIC",
+    "retrieved_at": "2026-11-29T11:59:37Z",
+    "snapshot_path": "data/evidence_snapshots/asin-B015TKUPIC-identity.html",
+    "evidence_sha256": "81a405e28c7a699084251f6176462cc2ba360f518551de09d7c9bf0c1bd9ae01",
+    "note": "Identity mapping only. Never used as a claim source."
   },
   "claims": [
     {
@@ -22,6 +29,7 @@
       "source_node": "Tech Specs - Starting Current / Battery Types",
       "retrieved_at": "2026-11-29T11:47:08Z",
       "snapshot_path": "data/evidence_snapshots/no-co-gb40-specs.html",
+      "snapshot_sha256": "ded1ef2c610da4e1daf85ab56a6cfe52b46a5b0d28e2a94766c7d9d7d27ae3ba",
       "approved_by": "operator",
       "approved_at": "2026-11-29T11:53:51Z"
     },
@@ -31,6 +39,7 @@
       "source_node": "Tech Specs - Gas Engine Rating / Diesel Engine Rating",
       "retrieved_at": "2026-11-29T11:47:08Z",
       "snapshot_path": "data/evidence_snapshots/no-co-gb40-specs.html",
+      "snapshot_sha256": "ded1ef2c610da4e1daf85ab56a6cfe52b46a5b0d28e2a94766c7d9d7d27ae3ba",
       "approved_by": "operator",
       "approved_at": "2026-11-29T11:53:51Z"
     },
@@ -40,6 +49,7 @@
       "source_node": "Overview - UP TO 20 JUMP STARTS",
       "retrieved_at": "2026-11-29T11:47:08Z",
       "snapshot_path": "data/evidence_snapshots/no-co-gb40-overview.html",
+      "snapshot_sha256": "edd38493058312255b01d42ecd6a0402bbc2331cf7287f8d43da5e3999fa36f2",
       "approved_by": "operator",
       "approved_at": "2026-11-29T11:53:51Z"
     },
@@ -49,6 +59,7 @@
       "source_node": "Overview - SPARK-PROOF / REVERSE POLARITY PROTECTION",
       "retrieved_at": "2026-11-29T11:47:08Z",
       "snapshot_path": "data/evidence_snapshots/no-co-gb40-overview.html",
+      "snapshot_sha256": "edd38493058312255b01d42ecd6a0402bbc2331cf7287f8d43da5e3999fa36f2",
       "approved_by": "operator",
       "approved_at": "2026-11-29T11:53:51Z"
     },
@@ -58,6 +69,7 @@
       "source_node": "Tech Specs - IP Rating",
       "retrieved_at": "2026-11-29T11:47:08Z",
       "snapshot_path": "data/evidence_snapshots/no-co-gb40-specs.html",
+      "snapshot_sha256": "ded1ef2c610da4e1daf85ab56a6cfe52b46a5b0d28e2a94766c7d9d7d27ae3ba",
       "approved_by": "operator",
       "approved_at": "2026-11-29T11:53:51Z"
     },
@@ -67,6 +79,7 @@
       "source_node": "Overview - ULTRA-BRIGHT / 100 LUMENS",
       "retrieved_at": "2026-11-29T11:47:08Z",
       "snapshot_path": "data/evidence_snapshots/no-co-gb40-overview.html",
+      "snapshot_sha256": "edd38493058312255b01d42ecd6a0402bbc2331cf7287f8d43da5e3999fa36f2",
       "approved_by": "operator",
       "approved_at": "2026-11-29T11:53:51Z"
     },
@@ -76,15 +89,17 @@
       "source_node": "Tech Specs - What's In The Box",
       "retrieved_at": "2026-11-29T11:47:08Z",
       "snapshot_path": "data/evidence_snapshots/no-co-gb40-specs.html",
+      "snapshot_sha256": "ded1ef2c610da4e1daf85ab56a6cfe52b46a5b0d28e2a94766c7d9d7d27ae3ba",
       "approved_by": "operator",
       "approved_at": "2026-11-29T11:53:51Z"
     },
     {
-      "claim": "The listed weight is 2.45 pounds and the manufacturer describes up to four smartphone recharges.",
+      "claim": "The listed weight is 2.45 pounds (1.11 kg).",
       "source_url": "https://no.co/gb40/specs",
-      "source_node": "Tech Specs - Weight; Overview - CHARGE DEVICES",
+      "source_node": "Tech Specs - Weight",
       "retrieved_at": "2026-11-29T11:47:08Z",
       "snapshot_path": "data/evidence_snapshots/no-co-gb40-specs.html",
+      "snapshot_sha256": "ded1ef2c610da4e1daf85ab56a6cfe52b46a5b0d28e2a94766c7d9d7d27ae3ba",
       "approved_by": "operator",
       "approved_at": "2026-11-29T11:53:51Z"
     }

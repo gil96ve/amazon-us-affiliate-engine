@@ -69,6 +69,14 @@ Each pack lives at `data/evidence_packs/<ASIN>.json` and contains:
     "evidence_sha256": "<sha256 of the exact snapshot bytes>",
     "ai_use": "PROHIBITED | human_reviewed_only"
   },
+  "asin_identity": {
+    "source_url": "<third-party ASIN tracker, identity mapping only>",
+    "retrieved_at": "<UTC timestamp>",
+    "snapshot_path": "data/evidence_snapshots/<name>.html",
+    "evidence_sha256": "<sha256 of the exact snapshot bytes>",
+    "model": "<manufacturer model number>",
+    "note": "Identity mapping only. Never used as a claim source."
+  },
   "claims": [
     {
       "claim": "<exact sentence to publish>",
@@ -76,6 +84,7 @@ Each pack lives at `data/evidence_packs/<ASIN>.json` and contains:
       "source_node": "<node id or endpoint>",
       "retrieved_at": "<UTC timestamp>",
       "snapshot_path": "data/evidence_snapshots/<name>.html",
+      "snapshot_sha256": "<sha256 of that exact snapshot bytes>",
       "approved_by": "<operator or null>",
       "approved_at": "<UTC timestamp or null>"
     }
@@ -112,11 +121,12 @@ Each pack lives at `data/evidence_packs/<ASIN>.json` and contains:
 
 Rules:
 
-1. Every publishable claim needs an entry in `claims`.
-2. Every image needs an entry in `media_rights`.
-3. `operator_approval` must be `approved` before generation.
-4. No field may be filled from memory, a third-party tracker, an LLM guess or an unverifiable source.
-5. Amazon data in `api_evidence` is for human review only and expires after 24 hours.
+1. Every publishable claim needs an entry in `claims`, with `snapshot_path` and `snapshot_sha256`; the gate recomputes the hash of each one.
+2. `asin_identity` maps the ASIN to a model using a third-party tracker. It is never a source for product claims, prices or availability.
+3. Every image needs an entry in `media_rights`.
+4. `operator_approval` must be `approved` before generation.
+5. No field may be filled from memory, a third-party tracker, an LLM guess or an unverifiable source.
+6. Amazon data in `api_evidence` is for human review only and expires after 24 hours.
 
 ### Fallback when the Creators API is not available
 

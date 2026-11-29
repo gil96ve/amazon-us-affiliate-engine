@@ -4,6 +4,8 @@ Todas las mejoras se registran aquí. Formato semántico: `feat(skill): ...` / `
 
 ## [Unreleased]
 
+- `feat(research)`: evidence pack `data/evidence_packs/B0HJ9ZNRKT.json` con 10 claims de `apple.com/apple-watch-se-3/specs/`, identidad de ASIN separada (modelo MJKR4LW/A) y aprobación pendiente. No se creó contenido.
+- `fix(validator)`: cada claim debe incluir `snapshot_sha256` y el gate recalcula el hash de su snapshot; `asin_identity` se valida por separado y nunca se usa como fuente de claims.
 - `fix(validator)`: `manufacturer_docs` aceptado como fuente verificable en benefits, junto a `user` y `amazon_page`.
 - `feat(research)`: aprobación del operador registrada en el pack de NOCO; gate en `PASS` y página `docs/p/noco-boost-gb40.html` regenerada con claims verificadas del fabricante, sin precios y con disclosure junto al CTA.
 - `feat(research)`: ruta alternativa `manufacturer_docs` para cuando no se cumplen las 10 ventas calificadas; `scripts/capture_evidence_snapshot.py` guarda el contenido exacto y el gate verifica el SHA-256 de cada snapshot.

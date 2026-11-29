@@ -24,11 +24,13 @@
 - First real evidence pack built: `data/evidence_packs/B015TKUPIC.json`. Eight claims traced to `https://no.co/gb40` and `/specs`, captured with hashes in `data/evidence_snapshots/`.
 - Operator explicitly approved the pack and the single-page regeneration. `account_status.operator_approval` is now `approved`, all eight claims carry `approved_by: operator`, and `scripts/validate_research_evidence.py --all` returns `PASS`.
 - `docs/p/noco-boost-gb40.html` and its `data/products.json` record were regenerated with manufacturer-verified claims. No prices, exact strings preserved, disclosure before the affiliate link. `validate_contracts.py` and cold tests are clean.
+- The gate now recomputes the SHA-256 of every claim snapshot and validates `asin_identity` separately (third-party mapping only, never a claim source). Both packs were migrated to the stricter schema.
+- Research for `B0HJ9ZNRKT` is complete: `data/evidence_packs/B0HJ9ZNRKT.json` has 10 claims from official Apple specs, byte-verified snapshots, ASIN→model mapping `MJKR4LW/A`, and no prices. The gate returns a single `OPERATOR_APPROVAL_PENDING` error. No page, media or product record was created for this ASIN.
 
 ## Pending operator decisions
 
 1. **Approve or reject** the corrected `image-2.png` and the runway clip. The local video review is advisory `PASS` (index 6.17, no hard flags, one soft `lighting_unnatural` note) and the operator remains the final decision maker.
-2. Batch 4 (`B0HJ9ZNRKT`, `B0HJB69GJL`, `B0DZ75TN5F`) stays frozen until each ASIN has its own valid evidence pack and the single-product pilot passes.
+2. `B0HJ9ZNRKT` has a verified pack and only needs operator approval; `B0HJB69GJL` and `B0DZ75TN5F` still need research. Batch 4 stays frozen until each pack is approved. Do not create a page for the Apple Watch without explicit approval.
 3. A true 3D product model still requires operator-supplied turntable photos or written manufacturer permission. Do not invent geometry from the Amazon description.
 4. Decide whether to delete duplicate `assets/products/cono.jpg` now that `assets/products/B015TKUPIC.jpg` exists. It has not been removed.
 5. `scripts/build_concept_media.py` remains untracked and was not touched. Do not delete or commit it without asking.
@@ -86,4 +88,5 @@ python scripts/build_runway_media.py \
 - `data/evidence_packs/` — one verified pack per ASIN; empty on purpose so no artifact can be created yet.
 - `docs/creators-api-data-intake.md` — data-only Creators API credentials guide.
 - `data/evidence_snapshots/` — byte-exact official sources with SHA-256; the gate recomputes the hash.
-- `data/evidence_packs/B015TKUPIC.json` — first verified pack, pending operator approval.
+- `data/evidence_packs/B015TKUPIC.json` — first verified and operator-approved pack.
+- `data/evidence_packs/B0HJ9ZNRKT.json` — Apple Watch SE 3 GPS 40mm pack, verified and pending operator approval.
