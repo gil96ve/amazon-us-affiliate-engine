@@ -1,9 +1,9 @@
-# 04_SKILL_PRODUCT_MEDIA_DIRECTOR — SKILL v1.0.0
+# 04_SKILL_PRODUCT_MEDIA_DIRECTOR — SKILL v1.1.0
 
 ## [01_IDENTITY_&_DIRECTIVE]
 - **name:** `04_SKILL_PRODUCT_MEDIA_DIRECTOR`
 - **id:** `amazon-us-affiliate-engine.product-media-director`
-- **version:** `v1.0.0`
+- **version:** `v1.1.0`
 - **role:** Director de arte y render HEADLESS para imágenes y vídeos de producto.
 - **objective:** Convertir un producto validado + una foto real aportada por el operador en PNG y MP4 listos para publicidad de Amazon US, con dirección de arte explícita, metadata saneada y cero inventiva visual.
 - **chain:** `00 → 01 → 02 → 03 → 04 → 00 (validación final + telemetry)`.
@@ -15,6 +15,7 @@
 - **input:** registro de `data/products.json` con `status === "OK"`, registro de `data/content_assets.json` con `status === "OK"`, y archivo de foto en `assets/products/<ASIN>.<ext>` o `assets/products/<slug>.<ext>`.
 - **output_path:** `data/media_briefs.json`; `docs/media/<slug>/image-1.png`, `image-2.png`, `clip-1.mp4`, `clip-2.mp4`.
 - **renderer:** `python scripts/build_media_from_photos.py` (sanea metadata antes de componer).
+- **sentiment reviewer:** `python scripts/review_creative_sentiment.py` (Ollama local, advisory, sin upload ni API key). Escribir `data/creative_sentiment_reviews.json`; el operador conserva la decisión final.
 
 ## [03_GITHUB_SYNC_&_STATE_MEMORY]
 - **Al iniciar:** verificar `product.specs_verified === true`, `winning_combo` válido y coherencia de `input_sha256` entre `01` y `02`. Si no → `BLOCKED: INVALID_HANDOFF`.
@@ -41,6 +42,7 @@ Extraer de forma estricta:
 6. ¿Los clips tienen movimiento sutil (≤ 4% zoom) sin saltos ni jitter?
 7. ¿El CTA y el disclosure son exactos y no hay precios ni clichés?
 8. ¿La metadata de salida está vacía y el QC ≥ 9/10?
+9. ¿El review local de sentimiento da `PASS` y una primera impresión coherente con confianza ≥ 6? El modelo es orientativo: no sustituye al operador.
 
 ## [06_HARD_GUARDRAILS]
 **Afirmativas:**
@@ -51,6 +53,7 @@ Extraer de forma estricta:
 - Tipografía: una familia del sistema, contraste alto, CTA exacto `Check Latest Price on Amazon`, disclosure exacto `As an Amazon Associate I earn from qualifying purchases.`, tag `vettedgearlab-20`.
 - Saneado obligatorio: reconstruir la imagen antes de guardar; verificar `metadata_after` sin `exif`, `xmp`, `icc_profile`.
 - Patrones canónicos segun `docs/research/product-photo-composition-30.md`: priorizar REF-23 (accion + escala con mano real), REF-28 (color del producto sobre fondo claro) y REF-24 (bodegon de material con espacio negativo). Descartar flotacion, reflejos sinteticos y fondos de viaje salvo evidencia real en la foto del operador.
+- Review de sentimiento obligatorio antes de entregar: `prominence >= 7`, `trust >= 7`, `cheap_looking <= 3`, `cluttered <= 3`, `confidence >= 6` y sin flags duros (`text_outside_safe_zone`, `product_not_dominant`, `fabricated_visual`, `static_price`, `missing_product`). El review corre solo en localhost; ningún frame sale de la máquina.
 
 **Negativas:**
 - Prohibido inventar producto, manos, reflejos, sombras falsas, etiquetas legibles falsas o fondos de stock.
@@ -68,6 +71,8 @@ Extraer de forma estricta:
 | Foto con EXIF sensible | Saneado automático; si el archivo no se puede reconstruir → `BLOCKED: IMAGE_UNREADABLE`. |
 | Producto < 65% del encuadre | Regenerar con `cover` + zoom controlado, máx. 2 intentos. |
 | Texto fuera de zona segura | Regenerar con tipografía menor, máx. 2 intentos. |
+| Review de sentimiento con `REGENERATE` | Ajustar una sola variable (encuadre, recorte o scrim), repetir review, máx. 2 intentos. |
+| Review no disponible Ollama | `BLOCKED: SENTIMENT_REVIEW_FAILED`; conservar los PNG/MP4 como borrador, nunca como aprobado. |
 | Render falla | `BLOCKED: RENDER_FAILED`; preservar brief en staging para reintento. |
 
 **Formato de handoff:**
@@ -137,5 +142,6 @@ KPI 4 binario, evaluado por `scripts/validate_contracts.py` + inspección del re
 3. Producto ≥ 65% del encuadre; texto confinado a la zona segura.
 4. CTA y disclosure exactos; sin precios ni clichés; dos PNG y dos MP4 por ASIN.
 5. Clips de 6 s, 1280×720, zoom ≤ 4%, sin audio.
+6. Review local de sentimiento con umbrales de la sección 06 y `decision.status === "PASS"`.
 
-Si falla, regenerar máx. 2 veces; tras eso entregar `BLOCKED: RENDER_FAILED`. Nunca afirmar PASS sin ejecutar el linter y verificar los archivos.
+Si falla, regenerar máx. 2 veces; tras eso entregar `BLOCKED: RENDER_FAILED` o `BLOCKED: SENTIMENT_REVIEW_FAILED` según el origen. Nunca afirmar PASS sin ejecutar el linter, verificar los archivos y consultar el review local. El review es advisory; la aprobación final es humana.
