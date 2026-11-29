@@ -93,7 +93,7 @@ def load_credentials() -> dict:
     file_path = Path.home() / ".amazon_creators_api_credentials.json"
     if file_path.exists():
         try:
-            data = json.loads(file_path.read_text(encoding="utf-8"))
+            data = json.loads(file_path.read_text(encoding="utf-8-sig"))
             client_id = str(data.get("client_id", "")).strip()
             client_secret = str(data.get("client_secret", "")).strip()
             version = str(data.get("version", "")).strip()
