@@ -301,7 +301,7 @@ def validate_media_briefs(path: Path, errors: list[str], warnings: list[str]) ->
             continue
         if record.get("status") not in ("OK", "BLOCKED"):
             errors.append(f"{rfield}: INVALID_STATUS")
-        if record.get("source_rights") not in ("operator_owned", "licensed", "pa_api"):
+        if record.get("source_rights") not in ("operator_owned", "licensed", "pa_api", "creators_api"):
             errors.append(f"{rfield}: SOURCE_RIGHTS_INVALID")
         for key in ("asin", "slug", "source_photo", "art_direction", "shots",
                     "video_plan", "negative_prompts", "metadata_policy", "qc", "warnings"):

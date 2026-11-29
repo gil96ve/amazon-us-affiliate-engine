@@ -223,7 +223,7 @@ def main() -> int:
     briefs_path = Path("data/media_briefs.json")
     brief_doc = json.loads(briefs_path.read_text(encoding="utf-8"))
     record = next((r for r in brief_doc.get("records", []) if r.get("asin") == args.asin), None)
-    if not record or record.get("source_rights") not in ("operator_owned", "licensed", "pa_api"):
+    if not record or record.get("source_rights") not in ("operator_owned", "licensed", "creators_api", "pa_api"):
         print(json.dumps({"status": "BLOCKED", "warnings": ["BLOCKED: MISSING_RIGHTS_DECLARATION"]}))
         return 2
 

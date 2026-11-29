@@ -10,7 +10,7 @@ No internet image was used. The three requested pieces were rendered locally fro
 
 ## Sources checked
 
-1. **Amazon listing gallery** — rejected. The project has a standing no-scraping rule. Amazon Product Advertising API imagery would be acceptable only with credentials and a `pa_api` rights record; neither exists in this workspace.
+1. **Amazon listing gallery** — rejected. The project has a standing no-scraping rule. Amazon Creators API imagery would be acceptable only with credentials and a `creators_api` rights record; neither exists in this workspace.
 2. **NOCO official site** — rejected. The Terms of Use at `https://no.co/terms-of-use` prohibit commercial reproduction or derivative use of site material without express advance written permission, and limit reseller imagery to authorized resellers. No permission letter or reseller declaration is on file.
 3. **Wikimedia Commons** — rejected. The media search for `NOCO Boost GB40` returned no file for this exact model. Substituting a generic jump starter would assert an appearance that is not verified.
 4. **Stock libraries** — rejected. No exact-model photo with a license covering this commercial affiliate use was identified.
@@ -29,7 +29,7 @@ Building a 3D model from the Amazon text description would invent geometry and s
 
 - Written NOCO permission naming this commercial affiliate use; or
 - An authorized-reseller declaration; or
-- Amazon PA API credentials plus an accepted `pa_api` rights declaration; or
+- Amazon Creators API credentials plus an accepted `creators_api` rights declaration; or
 - Additional operator-supplied photos with a complete rights declaration.
 
 Machine-readable record: `data/runway_rights_assessment.json`.
