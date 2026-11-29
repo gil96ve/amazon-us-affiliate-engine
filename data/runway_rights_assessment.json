@@ -50,5 +50,13 @@
     "An authorized-reseller declaration, or",
     "Amazon PA API credentials plus an accepted pa_api rights declaration, or",
     "Operator-supplied photos with a complete rights declaration."
-  ]
+  ],
+  "pa_api_connector": {
+    "status": "implemented_pending_credentials",
+    "script": "scripts/fetch_paapi_images.py",
+    "guide": "docs/paapi-image-intake.md",
+    "rights_value": "pa_api",
+    "credentials_location": "user profile only; never in the repository",
+    "first_validation": "BLOCKED: MISSING_PAAPI_CREDENTIALS"
+  }
 }

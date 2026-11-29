@@ -4,3 +4,5 @@ __pycache__/
 .env
 *.token
 *.pem
+.amazon_paapi_credentials.json
+*.credentials.json

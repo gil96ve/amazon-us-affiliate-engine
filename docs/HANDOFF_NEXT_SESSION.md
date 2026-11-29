@@ -22,6 +22,7 @@
 4. Decide whether to delete duplicate `assets/products/cono.jpg` now that `assets/products/B015TKUPIC.jpg` exists. It has not been removed.
 5. `scripts/build_concept_media.py` remains untracked and was not touched. Do not delete or commit it without asking.
 6. `social-publish` has not been used. Ask before any upload, scheduling or posting.
+7. **Operator chose PA API** for the remaining product images. The connector `scripts/fetch_paapi_images.py` is implemented and fail-closed, but credentials are not configured yet. Guide: `docs/paapi-image-intake.md`. Run `--dry-run` first, then `--limit 3` as a pilot, then the full fetch.
 
 ## Do not repeat
 
