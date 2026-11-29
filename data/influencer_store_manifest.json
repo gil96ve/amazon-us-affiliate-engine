@@ -1,0 +1,880 @@
+{
+  "schema_version": "1.0",
+  "generated_from": "2026-11-29T02:30:00Z",
+  "policy_source": "https://www.amazon.com/-/es/b?node=53641474011",
+  "marketplace": "US",
+  "store_status": "not_confirmed",
+  "allowed_content_types": [
+    "shoppable_photo",
+    "video",
+    "list"
+  ],
+  "notes": [
+    "Preparation artifact only; nothing has been uploaded to Amazon.",
+    "Concept media are drafts and must not be presented as final product photography.",
+    "Video upload requires an active US Amazon Influencer Store."
+  ],
+  "entries": [
+    {
+      "slug": "anker-25000mah-power-bank",
+      "content_type": "shoppable_photo",
+      "asin": "B0DCBB2YTR",
+      "product_asins": [
+        "B0DCBB2YTR"
+      ],
+      "path": "docs/media/anker-25000mah-power-bank/image-1.png",
+      "ext": ".png",
+      "width": 1280,
+      "height": 720,
+      "ai_generated": true,
+      "rights_status": "unverified_concept",
+      "disclosures": [
+        "As an Amazon Associate I earn from qualifying purchases.",
+        "Sponsored content. AI-generated visuals."
+      ],
+      "status": "draft",
+      "blockers": []
+    },
+    {
+      "slug": "anker-25000mah-power-bank",
+      "content_type": "shoppable_photo",
+      "asin": "B0DCBB2YTR",
+      "product_asins": [
+        "B0DCBB2YTR"
+      ],
+      "path": "docs/media/anker-25000mah-power-bank/image-2.png",
+      "ext": ".png",
+      "width": 1280,
+      "height": 720,
+      "ai_generated": true,
+      "rights_status": "unverified_concept",
+      "disclosures": [
+        "As an Amazon Associate I earn from qualifying purchases.",
+        "Sponsored content. AI-generated visuals."
+      ],
+      "status": "draft",
+      "blockers": []
+    },
+    {
+      "slug": "anker-25000mah-power-bank",
+      "content_type": "video",
+      "asin": "B0DCBB2YTR",
+      "product_asins": [
+        "B0DCBB2YTR"
+      ],
+      "path": "docs/media/anker-25000mah-power-bank/clip-1.mp4",
+      "ai_generated": true,
+      "rights_status": "unverified_concept",
+      "disclosures": [
+        "As an Amazon Associate I earn from qualifying purchases.",
+        "Sponsored content. AI-generated visuals."
+      ],
+      "status": "blocked",
+      "blockers": [
+        "INFLUENCER_STORE_NOT_CONFIRMED",
+        "US_ONLY"
+      ]
+    },
+    {
+      "slug": "anker-25000mah-power-bank",
+      "content_type": "video",
+      "asin": "B0DCBB2YTR",
+      "product_asins": [
+        "B0DCBB2YTR"
+      ],
+      "path": "docs/media/anker-25000mah-power-bank/clip-2.mp4",
+      "ai_generated": true,
+      "rights_status": "unverified_concept",
+      "disclosures": [
+        "As an Amazon Associate I earn from qualifying purchases.",
+        "Sponsored content. AI-generated visuals."
+      ],
+      "status": "blocked",
+      "blockers": [
+        "INFLUENCER_STORE_NOT_CONFIRMED",
+        "US_ONLY"
+      ]
+    },
+    {
+      "slug": "california-air-tools-8010a",
+      "content_type": "shoppable_photo",
+      "asin": "B07N528213",
+      "product_asins": [
+        "B07N528213"
+      ],
+      "path": "docs/media/california-air-tools-8010a/image-1.png",
+      "ext": ".png",
+      "width": 1280,
+      "height": 720,
+      "ai_generated": true,
+      "rights_status": "unverified_concept",
+      "disclosures": [
+        "As an Amazon Associate I earn from qualifying purchases.",
+        "Sponsored content. AI-generated visuals."
+      ],
+      "status": "draft",
+      "blockers": []
+    },
+    {
+      "slug": "california-air-tools-8010a",
+      "content_type": "shoppable_photo",
+      "asin": "B07N528213",
+      "product_asins": [
+        "B07N528213"
+      ],
+      "path": "docs/media/california-air-tools-8010a/image-2.png",
+      "ext": ".png",
+      "width": 1280,
+      "height": 720,
+      "ai_generated": true,
+      "rights_status": "unverified_concept",
+      "disclosures": [
+        "As an Amazon Associate I earn from qualifying purchases.",
+        "Sponsored content. AI-generated visuals."
+      ],
+      "status": "draft",
+      "blockers": []
+    },
+    {
+      "slug": "california-air-tools-8010a",
+      "content_type": "video",
+      "asin": "B07N528213",
+      "product_asins": [
+        "B07N528213"
+      ],
+      "path": "docs/media/california-air-tools-8010a/clip-1.mp4",
+      "ai_generated": true,
+      "rights_status": "unverified_concept",
+      "disclosures": [
+        "As an Amazon Associate I earn from qualifying purchases.",
+        "Sponsored content. AI-generated visuals."
+      ],
+      "status": "blocked",
+      "blockers": [
+        "INFLUENCER_STORE_NOT_CONFIRMED",
+        "US_ONLY"
+      ]
+    },
+    {
+      "slug": "california-air-tools-8010a",
+      "content_type": "video",
+      "asin": "B07N528213",
+      "product_asins": [
+        "B07N528213"
+      ],
+      "path": "docs/media/california-air-tools-8010a/clip-2.mp4",
+      "ai_generated": true,
+      "rights_status": "unverified_concept",
+      "disclosures": [
+        "As an Amazon Associate I earn from qualifying purchases.",
+        "Sponsored content. AI-generated visuals."
+      ],
+      "status": "blocked",
+      "blockers": [
+        "INFLUENCER_STORE_NOT_CONFIRMED",
+        "US_ONLY"
+      ]
+    },
+    {
+      "slug": "dewalt-20v-max-inflator",
+      "content_type": "shoppable_photo",
+      "asin": "B07H39S9JQ",
+      "product_asins": [
+        "B07H39S9JQ"
+      ],
+      "path": "docs/media/dewalt-20v-max-inflator/image-1.png",
+      "ext": ".png",
+      "width": 1280,
+      "height": 720,
+      "ai_generated": true,
+      "rights_status": "unverified_concept",
+      "disclosures": [
+        "As an Amazon Associate I earn from qualifying purchases.",
+        "Sponsored content. AI-generated visuals."
+      ],
+      "status": "draft",
+      "blockers": []
+    },
+    {
+      "slug": "dewalt-20v-max-inflator",
+      "content_type": "shoppable_photo",
+      "asin": "B07H39S9JQ",
+      "product_asins": [
+        "B07H39S9JQ"
+      ],
+      "path": "docs/media/dewalt-20v-max-inflator/image-2.png",
+      "ext": ".png",
+      "width": 1280,
+      "height": 720,
+      "ai_generated": true,
+      "rights_status": "unverified_concept",
+      "disclosures": [
+        "As an Amazon Associate I earn from qualifying purchases.",
+        "Sponsored content. AI-generated visuals."
+      ],
+      "status": "draft",
+      "blockers": []
+    },
+    {
+      "slug": "dewalt-20v-max-inflator",
+      "content_type": "video",
+      "asin": "B07H39S9JQ",
+      "product_asins": [
+        "B07H39S9JQ"
+      ],
+      "path": "docs/media/dewalt-20v-max-inflator/clip-1.mp4",
+      "ai_generated": true,
+      "rights_status": "unverified_concept",
+      "disclosures": [
+        "As an Amazon Associate I earn from qualifying purchases.",
+        "Sponsored content. AI-generated visuals."
+      ],
+      "status": "blocked",
+      "blockers": [
+        "INFLUENCER_STORE_NOT_CONFIRMED",
+        "US_ONLY"
+      ]
+    },
+    {
+      "slug": "dewalt-20v-max-inflator",
+      "content_type": "video",
+      "asin": "B07H39S9JQ",
+      "product_asins": [
+        "B07H39S9JQ"
+      ],
+      "path": "docs/media/dewalt-20v-max-inflator/clip-2.mp4",
+      "ai_generated": true,
+      "rights_status": "unverified_concept",
+      "disclosures": [
+        "As an Amazon Associate I earn from qualifying purchases.",
+        "Sponsored content. AI-generated visuals."
+      ],
+      "status": "blocked",
+      "blockers": [
+        "INFLUENCER_STORE_NOT_CONFIRMED",
+        "US_ONLY"
+      ]
+    },
+    {
+      "slug": "eero-pro-7-mesh-router",
+      "content_type": "shoppable_photo",
+      "asin": "B0C6RBS846",
+      "product_asins": [
+        "B0C6RBS846"
+      ],
+      "path": "docs/media/eero-pro-7-mesh-router/image-1.png",
+      "ext": ".png",
+      "width": 1280,
+      "height": 720,
+      "ai_generated": true,
+      "rights_status": "unverified_concept",
+      "disclosures": [
+        "As an Amazon Associate I earn from qualifying purchases.",
+        "Sponsored content. AI-generated visuals."
+      ],
+      "status": "draft",
+      "blockers": []
+    },
+    {
+      "slug": "eero-pro-7-mesh-router",
+      "content_type": "shoppable_photo",
+      "asin": "B0C6RBS846",
+      "product_asins": [
+        "B0C6RBS846"
+      ],
+      "path": "docs/media/eero-pro-7-mesh-router/image-2.png",
+      "ext": ".png",
+      "width": 1280,
+      "height": 720,
+      "ai_generated": true,
+      "rights_status": "unverified_concept",
+      "disclosures": [
+        "As an Amazon Associate I earn from qualifying purchases.",
+        "Sponsored content. AI-generated visuals."
+      ],
+      "status": "draft",
+      "blockers": []
+    },
+    {
+      "slug": "eero-pro-7-mesh-router",
+      "content_type": "video",
+      "asin": "B0C6RBS846",
+      "product_asins": [
+        "B0C6RBS846"
+      ],
+      "path": "docs/media/eero-pro-7-mesh-router/clip-1.mp4",
+      "ai_generated": true,
+      "rights_status": "unverified_concept",
+      "disclosures": [
+        "As an Amazon Associate I earn from qualifying purchases.",
+        "Sponsored content. AI-generated visuals."
+      ],
+      "status": "blocked",
+      "blockers": [
+        "INFLUENCER_STORE_NOT_CONFIRMED",
+        "US_ONLY"
+      ]
+    },
+    {
+      "slug": "eero-pro-7-mesh-router",
+      "content_type": "video",
+      "asin": "B0C6RBS846",
+      "product_asins": [
+        "B0C6RBS846"
+      ],
+      "path": "docs/media/eero-pro-7-mesh-router/clip-2.mp4",
+      "ai_generated": true,
+      "rights_status": "unverified_concept",
+      "disclosures": [
+        "As an Amazon Associate I earn from qualifying purchases.",
+        "Sponsored content. AI-generated visuals."
+      ],
+      "status": "blocked",
+      "blockers": [
+        "INFLUENCER_STORE_NOT_CONFIRMED",
+        "US_ONLY"
+      ]
+    },
+    {
+      "slug": "jbl-partybox-wireless-mic",
+      "content_type": "shoppable_photo",
+      "asin": "B0CTDJ45M4",
+      "product_asins": [
+        "B0CTDJ45M4"
+      ],
+      "path": "docs/media/jbl-partybox-wireless-mic/image-1.png",
+      "ext": ".png",
+      "width": 1280,
+      "height": 720,
+      "ai_generated": true,
+      "rights_status": "unverified_concept",
+      "disclosures": [
+        "As an Amazon Associate I earn from qualifying purchases.",
+        "Sponsored content. AI-generated visuals."
+      ],
+      "status": "draft",
+      "blockers": []
+    },
+    {
+      "slug": "jbl-partybox-wireless-mic",
+      "content_type": "shoppable_photo",
+      "asin": "B0CTDJ45M4",
+      "product_asins": [
+        "B0CTDJ45M4"
+      ],
+      "path": "docs/media/jbl-partybox-wireless-mic/image-2.png",
+      "ext": ".png",
+      "width": 1280,
+      "height": 720,
+      "ai_generated": true,
+      "rights_status": "unverified_concept",
+      "disclosures": [
+        "As an Amazon Associate I earn from qualifying purchases.",
+        "Sponsored content. AI-generated visuals."
+      ],
+      "status": "draft",
+      "blockers": []
+    },
+    {
+      "slug": "jbl-partybox-wireless-mic",
+      "content_type": "video",
+      "asin": "B0CTDJ45M4",
+      "product_asins": [
+        "B0CTDJ45M4"
+      ],
+      "path": "docs/media/jbl-partybox-wireless-mic/clip-1.mp4",
+      "ai_generated": true,
+      "rights_status": "unverified_concept",
+      "disclosures": [
+        "As an Amazon Associate I earn from qualifying purchases.",
+        "Sponsored content. AI-generated visuals."
+      ],
+      "status": "blocked",
+      "blockers": [
+        "INFLUENCER_STORE_NOT_CONFIRMED",
+        "US_ONLY"
+      ]
+    },
+    {
+      "slug": "jbl-partybox-wireless-mic",
+      "content_type": "video",
+      "asin": "B0CTDJ45M4",
+      "product_asins": [
+        "B0CTDJ45M4"
+      ],
+      "path": "docs/media/jbl-partybox-wireless-mic/clip-2.mp4",
+      "ai_generated": true,
+      "rights_status": "unverified_concept",
+      "disclosures": [
+        "As an Amazon Associate I earn from qualifying purchases.",
+        "Sponsored content. AI-generated visuals."
+      ],
+      "status": "blocked",
+      "blockers": [
+        "INFLUENCER_STORE_NOT_CONFIRMED",
+        "US_ONLY"
+      ]
+    },
+    {
+      "slug": "makita-dmp180zx-inflator",
+      "content_type": "shoppable_photo",
+      "asin": "B085DV34VC",
+      "product_asins": [
+        "B085DV34VC"
+      ],
+      "path": "docs/media/makita-dmp180zx-inflator/image-1.png",
+      "ext": ".png",
+      "width": 1280,
+      "height": 720,
+      "ai_generated": true,
+      "rights_status": "unverified_concept",
+      "disclosures": [
+        "As an Amazon Associate I earn from qualifying purchases.",
+        "Sponsored content. AI-generated visuals."
+      ],
+      "status": "draft",
+      "blockers": []
+    },
+    {
+      "slug": "makita-dmp180zx-inflator",
+      "content_type": "shoppable_photo",
+      "asin": "B085DV34VC",
+      "product_asins": [
+        "B085DV34VC"
+      ],
+      "path": "docs/media/makita-dmp180zx-inflator/image-2.png",
+      "ext": ".png",
+      "width": 1280,
+      "height": 720,
+      "ai_generated": true,
+      "rights_status": "unverified_concept",
+      "disclosures": [
+        "As an Amazon Associate I earn from qualifying purchases.",
+        "Sponsored content. AI-generated visuals."
+      ],
+      "status": "draft",
+      "blockers": []
+    },
+    {
+      "slug": "makita-dmp180zx-inflator",
+      "content_type": "video",
+      "asin": "B085DV34VC",
+      "product_asins": [
+        "B085DV34VC"
+      ],
+      "path": "docs/media/makita-dmp180zx-inflator/clip-1.mp4",
+      "ai_generated": true,
+      "rights_status": "unverified_concept",
+      "disclosures": [
+        "As an Amazon Associate I earn from qualifying purchases.",
+        "Sponsored content. AI-generated visuals."
+      ],
+      "status": "blocked",
+      "blockers": [
+        "INFLUENCER_STORE_NOT_CONFIRMED",
+        "US_ONLY"
+      ]
+    },
+    {
+      "slug": "makita-dmp180zx-inflator",
+      "content_type": "video",
+      "asin": "B085DV34VC",
+      "product_asins": [
+        "B085DV34VC"
+      ],
+      "path": "docs/media/makita-dmp180zx-inflator/clip-2.mp4",
+      "ai_generated": true,
+      "rights_status": "unverified_concept",
+      "disclosures": [
+        "As an Amazon Associate I earn from qualifying purchases.",
+        "Sponsored content. AI-generated visuals."
+      ],
+      "status": "blocked",
+      "blockers": [
+        "INFLUENCER_STORE_NOT_CONFIRMED",
+        "US_ONLY"
+      ]
+    },
+    {
+      "slug": "noco-boost-gb40",
+      "content_type": "shoppable_photo",
+      "asin": "B015TKUPIC",
+      "product_asins": [
+        "B015TKUPIC"
+      ],
+      "path": "docs/media/noco-boost-gb40/image-1.png",
+      "ext": ".png",
+      "width": 1280,
+      "height": 720,
+      "ai_generated": false,
+      "rights_status": "operator_owned",
+      "disclosures": [
+        "As an Amazon Associate I earn from qualifying purchases.",
+        "Sponsored content. Visuals composed locally from an operator-supplied photo."
+      ],
+      "status": "draft",
+      "blockers": []
+    },
+    {
+      "slug": "noco-boost-gb40",
+      "content_type": "shoppable_photo",
+      "asin": "B015TKUPIC",
+      "product_asins": [
+        "B015TKUPIC"
+      ],
+      "path": "docs/media/noco-boost-gb40/image-2.png",
+      "ext": ".png",
+      "width": 1280,
+      "height": 720,
+      "ai_generated": false,
+      "rights_status": "operator_owned",
+      "disclosures": [
+        "As an Amazon Associate I earn from qualifying purchases.",
+        "Sponsored content. Visuals composed locally from an operator-supplied photo."
+      ],
+      "status": "draft",
+      "blockers": []
+    },
+    {
+      "slug": "noco-boost-gb40",
+      "content_type": "video",
+      "asin": "B015TKUPIC",
+      "product_asins": [
+        "B015TKUPIC"
+      ],
+      "path": "docs/media/noco-boost-gb40/clip-1.mp4",
+      "ai_generated": false,
+      "rights_status": "operator_owned",
+      "disclosures": [
+        "As an Amazon Associate I earn from qualifying purchases.",
+        "Sponsored content. Visuals composed locally from an operator-supplied photo."
+      ],
+      "status": "blocked",
+      "blockers": [
+        "INFLUENCER_STORE_NOT_CONFIRMED",
+        "US_ONLY"
+      ]
+    },
+    {
+      "slug": "noco-boost-gb40",
+      "content_type": "video",
+      "asin": "B015TKUPIC",
+      "product_asins": [
+        "B015TKUPIC"
+      ],
+      "path": "docs/media/noco-boost-gb40/clip-2.mp4",
+      "ai_generated": false,
+      "rights_status": "operator_owned",
+      "disclosures": [
+        "As an Amazon Associate I earn from qualifying purchases.",
+        "Sponsored content. Visuals composed locally from an operator-supplied photo."
+      ],
+      "status": "blocked",
+      "blockers": [
+        "INFLUENCER_STORE_NOT_CONFIRMED",
+        "US_ONLY"
+      ]
+    },
+    {
+      "slug": "noco-boost-gb40",
+      "content_type": "video",
+      "asin": "B015TKUPIC",
+      "product_asins": [
+        "B015TKUPIC"
+      ],
+      "path": "docs/media/noco-boost-gb40/clip-3.mp4",
+      "ai_generated": false,
+      "rights_status": "operator_owned",
+      "disclosures": [
+        "As an Amazon Associate I earn from qualifying purchases.",
+        "Sponsored content. Visuals composed locally from an operator-supplied photo."
+      ],
+      "status": "blocked",
+      "blockers": [
+        "INFLUENCER_STORE_NOT_CONFIRMED",
+        "US_ONLY"
+      ]
+    },
+    {
+      "slug": "ring-floodlight-cam-wired-plus",
+      "content_type": "shoppable_photo",
+      "asin": "B08F6GPQQ7",
+      "product_asins": [
+        "B08F6GPQQ7"
+      ],
+      "path": "docs/media/ring-floodlight-cam-wired-plus/image-1.png",
+      "ext": ".png",
+      "width": 1280,
+      "height": 720,
+      "ai_generated": true,
+      "rights_status": "unverified_concept",
+      "disclosures": [
+        "As an Amazon Associate I earn from qualifying purchases.",
+        "Sponsored content. AI-generated visuals."
+      ],
+      "status": "draft",
+      "blockers": []
+    },
+    {
+      "slug": "ring-floodlight-cam-wired-plus",
+      "content_type": "shoppable_photo",
+      "asin": "B08F6GPQQ7",
+      "product_asins": [
+        "B08F6GPQQ7"
+      ],
+      "path": "docs/media/ring-floodlight-cam-wired-plus/image-2.png",
+      "ext": ".png",
+      "width": 1280,
+      "height": 720,
+      "ai_generated": true,
+      "rights_status": "unverified_concept",
+      "disclosures": [
+        "As an Amazon Associate I earn from qualifying purchases.",
+        "Sponsored content. AI-generated visuals."
+      ],
+      "status": "draft",
+      "blockers": []
+    },
+    {
+      "slug": "ring-floodlight-cam-wired-plus",
+      "content_type": "video",
+      "asin": "B08F6GPQQ7",
+      "product_asins": [
+        "B08F6GPQQ7"
+      ],
+      "path": "docs/media/ring-floodlight-cam-wired-plus/clip-1.mp4",
+      "ai_generated": true,
+      "rights_status": "unverified_concept",
+      "disclosures": [
+        "As an Amazon Associate I earn from qualifying purchases.",
+        "Sponsored content. AI-generated visuals."
+      ],
+      "status": "blocked",
+      "blockers": [
+        "INFLUENCER_STORE_NOT_CONFIRMED",
+        "US_ONLY"
+      ]
+    },
+    {
+      "slug": "ring-floodlight-cam-wired-plus",
+      "content_type": "video",
+      "asin": "B08F6GPQQ7",
+      "product_asins": [
+        "B08F6GPQQ7"
+      ],
+      "path": "docs/media/ring-floodlight-cam-wired-plus/clip-2.mp4",
+      "ai_generated": true,
+      "rights_status": "unverified_concept",
+      "disclosures": [
+        "As an Amazon Associate I earn from qualifying purchases.",
+        "Sponsored content. AI-generated visuals."
+      ],
+      "status": "blocked",
+      "blockers": [
+        "INFLUENCER_STORE_NOT_CONFIRMED",
+        "US_ONLY"
+      ]
+    },
+    {
+      "slug": "rockjam-61-key-keyboard",
+      "content_type": "shoppable_photo",
+      "asin": "B083ZCWWWK",
+      "product_asins": [
+        "B083ZCWWWK"
+      ],
+      "path": "docs/media/rockjam-61-key-keyboard/image-1.png",
+      "ext": ".png",
+      "width": 1280,
+      "height": 720,
+      "ai_generated": true,
+      "rights_status": "unverified_concept",
+      "disclosures": [
+        "As an Amazon Associate I earn from qualifying purchases.",
+        "Sponsored content. AI-generated visuals."
+      ],
+      "status": "draft",
+      "blockers": []
+    },
+    {
+      "slug": "rockjam-61-key-keyboard",
+      "content_type": "shoppable_photo",
+      "asin": "B083ZCWWWK",
+      "product_asins": [
+        "B083ZCWWWK"
+      ],
+      "path": "docs/media/rockjam-61-key-keyboard/image-2.png",
+      "ext": ".png",
+      "width": 1280,
+      "height": 720,
+      "ai_generated": true,
+      "rights_status": "unverified_concept",
+      "disclosures": [
+        "As an Amazon Associate I earn from qualifying purchases.",
+        "Sponsored content. AI-generated visuals."
+      ],
+      "status": "draft",
+      "blockers": []
+    },
+    {
+      "slug": "rockjam-61-key-keyboard",
+      "content_type": "video",
+      "asin": "B083ZCWWWK",
+      "product_asins": [
+        "B083ZCWWWK"
+      ],
+      "path": "docs/media/rockjam-61-key-keyboard/clip-1.mp4",
+      "ai_generated": true,
+      "rights_status": "unverified_concept",
+      "disclosures": [
+        "As an Amazon Associate I earn from qualifying purchases.",
+        "Sponsored content. AI-generated visuals."
+      ],
+      "status": "blocked",
+      "blockers": [
+        "INFLUENCER_STORE_NOT_CONFIRMED",
+        "US_ONLY"
+      ]
+    },
+    {
+      "slug": "rockjam-61-key-keyboard",
+      "content_type": "video",
+      "asin": "B083ZCWWWK",
+      "product_asins": [
+        "B083ZCWWWK"
+      ],
+      "path": "docs/media/rockjam-61-key-keyboard/clip-2.mp4",
+      "ai_generated": true,
+      "rights_status": "unverified_concept",
+      "disclosures": [
+        "As an Amazon Associate I earn from qualifying purchases.",
+        "Sponsored content. AI-generated visuals."
+      ],
+      "status": "blocked",
+      "blockers": [
+        "INFLUENCER_STORE_NOT_CONFIRMED",
+        "US_ONLY"
+      ]
+    },
+    {
+      "slug": "wolfbox-mv24a-jump-starter",
+      "content_type": "shoppable_photo",
+      "asin": "B0DWRYJWKG",
+      "product_asins": [
+        "B0DWRYJWKG"
+      ],
+      "path": "docs/media/wolfbox-mv24a-jump-starter/image-1.png",
+      "ext": ".png",
+      "width": 1280,
+      "height": 720,
+      "ai_generated": true,
+      "rights_status": "unverified_concept",
+      "disclosures": [
+        "As an Amazon Associate I earn from qualifying purchases.",
+        "Sponsored content. AI-generated visuals."
+      ],
+      "status": "draft",
+      "blockers": []
+    },
+    {
+      "slug": "wolfbox-mv24a-jump-starter",
+      "content_type": "shoppable_photo",
+      "asin": "B0DWRYJWKG",
+      "product_asins": [
+        "B0DWRYJWKG"
+      ],
+      "path": "docs/media/wolfbox-mv24a-jump-starter/image-2.png",
+      "ext": ".png",
+      "width": 1280,
+      "height": 720,
+      "ai_generated": true,
+      "rights_status": "unverified_concept",
+      "disclosures": [
+        "As an Amazon Associate I earn from qualifying purchases.",
+        "Sponsored content. AI-generated visuals."
+      ],
+      "status": "draft",
+      "blockers": []
+    },
+    {
+      "slug": "wolfbox-mv24a-jump-starter",
+      "content_type": "video",
+      "asin": "B0DWRYJWKG",
+      "product_asins": [
+        "B0DWRYJWKG"
+      ],
+      "path": "docs/media/wolfbox-mv24a-jump-starter/clip-1.mp4",
+      "ai_generated": true,
+      "rights_status": "unverified_concept",
+      "disclosures": [
+        "As an Amazon Associate I earn from qualifying purchases.",
+        "Sponsored content. AI-generated visuals."
+      ],
+      "status": "blocked",
+      "blockers": [
+        "INFLUENCER_STORE_NOT_CONFIRMED",
+        "US_ONLY"
+      ]
+    },
+    {
+      "slug": "wolfbox-mv24a-jump-starter",
+      "content_type": "video",
+      "asin": "B0DWRYJWKG",
+      "product_asins": [
+        "B0DWRYJWKG"
+      ],
+      "path": "docs/media/wolfbox-mv24a-jump-starter/clip-2.mp4",
+      "ai_generated": true,
+      "rights_status": "unverified_concept",
+      "disclosures": [
+        "As an Amazon Associate I earn from qualifying purchases.",
+        "Sponsored content. AI-generated visuals."
+      ],
+      "status": "blocked",
+      "blockers": [
+        "INFLUENCER_STORE_NOT_CONFIRMED",
+        "US_ONLY"
+      ]
+    }
+  ],
+  "lists": [
+    {
+      "id": "daily-carry-power",
+      "content_type": "list",
+      "product_asins": [
+        "B0DCBB2YTR",
+        "B015TKUPIC",
+        "B0GHR5DXFC"
+      ],
+      "ai_generated": false,
+      "disclosures": [
+        "As an Amazon Associate I earn from qualifying purchases.",
+        "Sponsored content."
+      ],
+      "status": "planned",
+      "blockers": []
+    },
+    {
+      "id": "roadside-readiness",
+      "content_type": "list",
+      "product_asins": [
+        "B0DWRYJWKG",
+        "B07H39S9JQ",
+        "B085DV34VC"
+      ],
+      "ai_generated": false,
+      "disclosures": [
+        "As an Amazon Associate I earn from qualifying purchases.",
+        "Sponsored content."
+      ],
+      "status": "planned",
+      "blockers": []
+    }
+  ],
+  "blocked": [
+    {
+      "slug": "under-desk-cable-tray",
+      "reason": "NO_AMAZON_PRODUCT_ASIN",
+      "detail": "Product page has no Amazon product detail URL."
+    }
+  ]
+}

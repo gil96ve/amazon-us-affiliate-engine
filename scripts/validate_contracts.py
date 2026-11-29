@@ -22,7 +22,11 @@ CTA = "Check Latest Price on Amazon"
 TAG = "vettedgearlab-20"
 
 CLICHES = ("game changer", "buy now", "must-have", "life-changing", "best seller")
+ALLOWED_IMAGE_EXTS = (".jpg", ".jpeg", ".png", ".bmp")
+MIN_IMAGE_WIDTH = 105
+REAL_MEDIA_SLUGS = ("noco-boost-gb40",)
 PRICE_RE = re.compile(r"(?:\$\s*\d|\bUSD\s*\d|\bonly\s+\d)", re.IGNORECASE)
+ASIN_RE = re.compile(r"[A-Z0-9]{10}\Z")
 SECRET_PATTERNS = (
     re.compile(r"gh[pousr]_[A-Za-z0-9]{20,}"),
     re.compile(r"github_pat_[A-Za-z0-9_]{20,}"),
@@ -338,8 +342,16 @@ def validate_media_briefs(path: Path, errors: list[str], warnings: list[str]) ->
             _check_text(f"{rfield}", value, errors)
 
 
-def validate_html(path: Path, errors: list[str]) -> None:
-    field = "docs/index.html"
+def _field_for(path: Path, root: Path | None = None) -> str:
+    """Relative path for messages, safe for temporary roots in cold tests."""
+    try:
+        return str(path.relative_to(root or ROOT))
+    except ValueError:
+        return path.name
+
+
+def validate_html(path: Path, errors: list[str], field: str | None = None) -> None:
+    field = field or _field_for(path)
     try:
         text = path.read_text(encoding="utf-8-sig")
     except OSError as exc:
@@ -392,6 +404,88 @@ def validate_html(path: Path, errors: list[str]) -> None:
             break
 
 
+def validate_store_page(path: Path, errors: list[str]) -> None:
+    """Require Amazon Store disclosures on product pages."""
+    field = _field_for(path)
+    text = path.read_text(encoding="utf-8-sig", errors="replace")
+    lowered = text.lower()
+    if "sponsored" not in lowered:
+        errors.append(f"{field}: SPONSORED_DISCLOSURE_MISSING")
+    slug = path.stem
+    media_dir = path.parent.parent / "media" / slug
+    if media_dir.is_dir() and slug not in REAL_MEDIA_SLUGS:
+        if "ai-generated" not in lowered and "ai generated" not in lowered:
+            errors.append(f"{field}: AI_DISCLOSURE_MISSING")
+
+
+def validate_influencer_store_manifest(root: Path, errors: list[str],
+                                       warnings: list[str]) -> None:
+    """Validate the Amazon Influencer Store preparation manifest."""
+    field = "data/influencer_store_manifest.json"
+    path = root / field
+    if not path.exists():
+        # Minimal cold-test fixtures do not ship Store content. The real repo
+        # always generates this file before validation.
+        warnings.append(f"{field}: MANIFEST_NOT_PRESENT")
+        return
+    document = _load_json(path, field, errors)
+    if document is None:
+        return
+
+    groups = (
+        ("entries", document.get("entries")),
+        ("lists", document.get("lists")),
+    )
+    for group_name, records in groups:
+        if not isinstance(records, list):
+            errors.append(f"{field}.{group_name}: INVALID_TYPE")
+            continue
+        for index, entry in enumerate(records):
+            efield = f"{field}.{group_name}[{index}]"
+            if not isinstance(entry, dict):
+                errors.append(f"{efield}: INVALID_RECORD")
+                continue
+            if entry.get("content_type") not in ("shoppable_photo", "video", "list"):
+                errors.append(f"{efield}: INVALID_CONTENT_TYPE")
+            products = entry.get("product_asins")
+            if not isinstance(products, list) or not products:
+                errors.append(f"{efield}: NO_PRODUCT_ASSOCIATION")
+            else:
+                for pindex, asin in enumerate(products):
+                    if not isinstance(asin, str) or not ASIN_RE.fullmatch(asin):
+                        errors.append(f"{efield}.product_asins[{pindex}]: INVALID_ASIN")
+            disclosures = entry.get("disclosures")
+            joined = " ".join(disclosures).lower() if isinstance(disclosures, list) else ""
+            if "sponsored" not in joined:
+                errors.append(f"{efield}: SPONSORED_DISCLOSURE_MISSING")
+            if entry.get("ai_generated") is True and (
+                "ai-generated" not in joined and "ai generated" not in joined
+            ):
+                errors.append(f"{efield}: AI_DISCLOSURE_MISSING")
+            if entry.get("content_type") == "shoppable_photo":
+                ext = str(entry.get("ext", "")).lower()
+                if ext not in ALLOWED_IMAGE_EXTS:
+                    errors.append(f"{efield}: UNSUPPORTED_IMAGE_FORMAT")
+                width = entry.get("width")
+                if not isinstance(width, int) or width < MIN_IMAGE_WIDTH:
+                    errors.append(f"{efield}: IMAGE_TOO_NARROW")
+                asset = entry.get("path")
+                if not isinstance(asset, str) or not (root / asset).is_file():
+                    errors.append(f"{efield}: MISSING_PHOTO_ASSET")
+            status = entry.get("status")
+            if status not in ("draft", "blocked", "planned", "ready"):
+                errors.append(f"{efield}: INVALID_STATUS")
+            if status == "blocked" and not entry.get("blockers"):
+                errors.append(f"{efield}: BLOCKERS_MISSING")
+            for value in _walk_strings(entry):
+                _check_text(efield, value, errors)
+
+    for index, item in enumerate(document.get("blocked", []) or []):
+        bfield = f"{field}.blocked[{index}]"
+        if not isinstance(item, dict) or not item.get("reason"):
+            errors.append(f"{bfield}: BLOCK_REASON_MISSING")
+
+
 def validate_all(root: Path) -> dict[str, Any]:
     errors: list[str] = []
     warnings: list[str] = []
@@ -412,7 +506,12 @@ def validate_all(root: Path) -> dict[str, Any]:
     if not html_path.exists():
         errors.append("docs/index.html: MISSING_FILE")
     else:
-        validate_html(html_path, errors)
+        validate_html(html_path, errors, "docs/index.html")
+    for page in sorted((root / "docs" / "p").glob("*.html")):
+        page_field = _field_for(page, root)
+        validate_html(page, errors, page_field)
+        validate_store_page(page, errors)
+    validate_influencer_store_manifest(root, errors, warnings)
     return {
         "ok": not errors,
         "errors": errors,
