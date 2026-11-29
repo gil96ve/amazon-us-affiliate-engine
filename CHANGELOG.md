@@ -36,3 +36,4 @@ Todas las mejoras se registran aquí. Formato semántico: `feat(skill): ...` / `
 - `feat(skill)`: `tests/run_cold_tests.py` con 4 pruebas adversariales (happy, degradado/offline, estrés, inyección).
 - `chore(skill)`: landing demo autocontenida en `docs/index.html` con disclosure y CTA dinámico.
 - Configuración preservada: Associate Tag `vettedgearlab-20`, marketplace US, `allow_static_prices=false`.
+- `docs(handoff)`: estado y pasos para completar los lotes 1-7 en el worktree aislado.
