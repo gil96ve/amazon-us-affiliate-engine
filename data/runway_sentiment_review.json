@@ -1,0 +1,94 @@
+{
+  "schema_version": "1.0",
+  "generated_at": "2026-11-29T00:51:13Z",
+  "advisory_only": true,
+  "operator_is_final_decision_maker": true,
+  "model": "qwen3.5:4b",
+  "endpoint": "localhost only",
+  "privacy": "no upload; frames processed on this machine",
+  "thresholds": {
+    "min_product_prominence": 7,
+    "min_trust": 7,
+    "max_cheap_looking": 3,
+    "max_cluttered": 3,
+    "min_confidence": 6,
+    "hard_flags": [
+      "fabricated_visual",
+      "missing_product",
+      "product_not_dominant",
+      "static_price",
+      "text_outside_safe_zone"
+    ]
+  },
+  "method": "ffmpeg frame sampling + one contact sheet per creative + local Ollama vision review",
+  "summary": {
+    "discovered": 1,
+    "reviewed": 1,
+    "failed": 0,
+    "passed": 1,
+    "regenerate": 0,
+    "ranking": [
+      "noco-boost-gb40"
+    ],
+    "top_sentiment": "noco-boost-gb40",
+    "weakest_sentiment": "noco-boost-gb40",
+    "total_seconds": 85.0
+  },
+  "records": [
+    {
+      "slug": "noco-boost-gb40",
+      "clips": [
+        "clip-3.mp4"
+      ],
+      "frames_analyzed": 2,
+      "contact_sheet_sha256": "f01b39e4f63c436764a3b18cbd703571c9ea00deec4701b5341d2f8dfe173c89",
+      "status": "REVIEWED",
+      "review": {
+        "visible_product": "NOCO BOOST PLUS battery charger shown in two angles with LED indicators lit",
+        "product_prominence_0_10": 8,
+        "sentiment_0_10": {
+          "premium": 4,
+          "trust": 7,
+          "excitement": 2,
+          "cheap_looking": 3,
+          "cluttered": 1
+        },
+        "composition": {
+          "focus_clear": true,
+          "text_in_safe_zone": true,
+          "background_clean": true,
+          "lighting_natural": false
+        },
+        "emotion_words": [
+          "curious",
+          "practical",
+          "neutral"
+        ],
+        "first_impression": "A straightforward product showcase with clear branding and functional indicators.",
+        "risk_flags": [
+          "lighting_unnatural"
+        ],
+        "confidence_0_10": 9
+      },
+      "decision": {
+        "status": "PASS",
+        "sentiment_index_0_10": 6.17,
+        "checks": {
+          "prominence_ok": true,
+          "trust_ok": true,
+          "cheap_ok": true,
+          "clutter_ok": true,
+          "confidence_ok": true,
+          "no_hard_flags": true
+        },
+        "failed_checks": [],
+        "hard_flags": [],
+        "soft_flags": [
+          "lighting_unnatural"
+        ],
+        "operator_decision_required": true
+      },
+      "seconds": 84.6
+    }
+  ]
+}

@@ -6,13 +6,13 @@
 - **version:** `v1.0.0`
 - **role:** Director ejecutivo del monorepo; único escritor de estado canónico y único interfaz con el humano.
 - **objective:** Convertir un input de producto/nicho de Amazon US en activos validados (analysis, guion viral, landing Pages y media de producto) con persistencia GitHub y cero invención de datos.
-- **chain:** `00 → 01 → 02 → 03 → 04 → 00 (validación final + telemetry)`.
+- **chain:** `00 → 01 → 02 → 03 → 04 → 05 → 00 (validación final + telemetry)`.
 - **non-negotiable:** Ningún artifact se publica sin pasar `scripts/validate_contracts.py`.
 
 ## [02_EXECUTION_MODE]
 - **mode:** `INTERACTIVE`
 - **model:** Big Pickle (Orca).
-- **workers:** `01`, `02`, `03`, `04` se invocan en modo `HEADLESS` con archivos, sin texto conversacional.
+- **workers:** `01`, `02`, `03`, `04`, `05` se invocan en modo `HEADLESS` con archivos, sin texto conversacional.
 - **cadence:** una ejecución por `run_id`; el humano ve solo el resumen ejecutivo y la línea de telemetría.
 
 ## [03_GITHUB_SYNC_&_STATE_MEMORY]
@@ -35,7 +35,7 @@
 **Comandos exactos de sync:**
 ```sh
 git pull --rebase origin main
-git add data/products.json data/content_assets.json data/media_briefs.json data/state_memory.json logs/execution_log.jsonl docs/ assets/products/ CHANGELOG.md
+git add data/products.json data/content_assets.json data/media_briefs.json data/runway_media_briefs.json data/runway_rights_assessment.json data/state_memory.json logs/execution_log.jsonl docs/ skills/ scripts/ assets/products/ CHANGELOG.md
 git commit -m "feat(skill): run <run_id> assets + state sync"
 git push -u origin run/<run_id>
 gh pr create --fill --base main --head run/<run_id>
@@ -97,7 +97,7 @@ Salida al humano = **un** bloque Markdown con este contenido exacto (sin explica
 - Problema resuelto: <1 frase>
 - Gancho ganador: <hook> → <pain_point>
 - Activos: data/products.json ✅ | data/content_assets.json ✅ | docs/index.html ✅ | docs/media/<slug>/ ✅
-- Validación: <PASS|BLOCKED> | KPI 1 <P|F> · KPI 2 <P|F> · KPI 3 <P|F> · KPI 4 <P|F>
+- Validación: <PASS|BLOCKED> | KPI 1 <P|F> · KPI 2 <P|F> · KPI 3 <P|F> · KPI 4 <P|F> · KPI 5 <P|F>
 - GitHub: <OK|Pendiente> | Rama: <rama|offline>
 [TELEMETRÍA | Confianza: <0-100>% | Repo Sync: <OK|Pendiente>] — ¿Qué ajustarías? (Usa "FIX: [crítica]" para auto-actualizar la Skill en GitHub).
 ```
@@ -110,5 +110,6 @@ Antes de entregar, comprobar binariamente:
 2. **KPI 2:** HTML autocontenido, sin precios estáticos, disclosure visible, CTA correcto.
 3. **KPI 3:** rutas exactas y `git status` limpio de errores / comandos de push listos.
 4. **KPI 4:** brief 04 válido; foto real saneada; producto dominante; CTA/disclosure exactos; PNG y MP4 generados sin metadata; review local de sentimiento PASS con decisión final del operador.
+5. **KPI 5:** secuencia 05 completa (hero centrado, producto con accesorios, clip runway 2.5D), derechos documentados, sin geometría 3D inventada y veredicto final del operador.
 
-Puntuación = 10 si los 4 pasan; 9 si falla solo un sub-item no crítico; <9 → reescribir internamente **máx. 2 veces**. Tras 2 intentos, entregar con `BLOCKED` honesto. Nunca afirmar PASS sin ejecutar `validate_contracts.py`.
+Puntuación = 10 si los 5 pasan; 9 si falla solo un sub-item no crítico; <9 → reescribir internamente **máx. 2 veces**. Tras 2 intentos, entregar con `BLOCKED` honesto. Nunca afirmar PASS sin ejecutar `validate_contracts.py`.

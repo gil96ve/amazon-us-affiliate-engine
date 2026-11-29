@@ -1,0 +1,57 @@
+{
+  "schema_version": "1.0",
+  "created_at": "2026-11-29T00:49:48Z",
+  "producer": "05_SKILL_RUNWAY_PRODUCT_DIRECTOR",
+  "asin": "B015TKUPIC",
+  "slug": "noco-boost-gb40",
+  "source_rights": "operator_owned",
+  "source_photo": "assets\\products\\B015TKUPIC.jpg",
+  "source_sha256": "15f14728e0e691a979fa6cb28417ce42ca99f42c3beca491a70d12fd19169985",
+  "method": "operator photo only; vision-derived bbox; 2.5D runway from real pixels",
+  "light_mode": "dark_studio",
+  "bbox_norm": {
+    "product": [
+      53,
+      189,
+      442,
+      350
+    ],
+    "product_and_accessories": [
+      53,
+      189,
+      957,
+      945
+    ]
+  },
+  "outputs": [
+    {
+      "id": "image-1",
+      "type": "hero_centered",
+      "path": "docs\\media\\noco-boost-gb40\\image-1.png",
+      "sha256": "abf3f3072cbe137fee84e73b65df4b61099ad06bce64826c853667fed2e17330"
+    },
+    {
+      "id": "image-2",
+      "type": "product_with_accessories",
+      "path": "docs\\media\\noco-boost-gb40\\image-2.png",
+      "sha256": "fc4266b7be921c6940a79eef1cb629932d196eb269f49fced044df264732464b"
+    },
+    {
+      "id": "clip-3",
+      "type": "runway_25d",
+      "path": "docs\\media\\noco-boost-gb40\\clip-3.mp4",
+      "sha256": "4637b912016209a6e6f652f56840b78fec48a69149738c19fedac553888a46dc"
+    }
+  ],
+  "compliance": {
+    "cta": "Check Latest Price on Amazon",
+    "disclosure": "As an Amazon Associate I earn from qualifying purchases.",
+    "no_static_price": true
+  },
+  "metadata_policy": {
+    "strip_exif": true,
+    "strip_xmp": true,
+    "strip_icc": true
+  },
+  "warnings": []
+}

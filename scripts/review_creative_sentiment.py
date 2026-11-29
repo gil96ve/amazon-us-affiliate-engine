@@ -224,13 +224,15 @@ def call_model(sheet: Path, model: str, endpoint: str, timeout: int) -> dict:
     return parsed
 
 
-def discover(root: Path, slug: str | None, limit: int | None) -> list[dict]:
+def discover(root: Path, slug: str | None, limit: int | None, clip: str | None = None) -> list[dict]:
     media_root = root / "docs" / "media"
     records: list[dict] = []
     for folder in sorted(p for p in media_root.iterdir() if p.is_dir()):
         if slug and folder.name != slug:
             continue
         videos = sorted(folder.glob("clip-*.mp4"))
+        if clip:
+            videos = [video for video in videos if video.name == clip]
         if not videos:
             continue
         records.append({"slug": folder.name, "clips": [v.name for v in videos]})
@@ -245,6 +247,7 @@ def main() -> int:
     parser.add_argument("--model", default="qwen3.5:4b")
     parser.add_argument("--endpoint", default="http://localhost:11434")
     parser.add_argument("--slug")
+    parser.add_argument("--clip", help="Review only this clip filename, e.g. clip-3.mp4")
     parser.add_argument("--limit", type=int)
     parser.add_argument("--timeout", type=int, default=420)
     parser.add_argument("--output", default="data/creative_sentiment_reviews.json")
@@ -252,7 +255,7 @@ def main() -> int:
 
     root = Path(args.root).resolve()
     output_path = root / args.output
-    targets = discover(root, args.slug, args.limit)
+    targets = discover(root, args.slug, args.limit, args.clip)
     if not targets:
         print(json.dumps({"ok": False, "error": "NO_CREATIVES_FOUND"}, ensure_ascii=False))
         return 2
