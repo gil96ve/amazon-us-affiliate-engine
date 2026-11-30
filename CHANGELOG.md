@@ -4,6 +4,7 @@ Todas las mejoras se registran aquí. Formato semántico: `feat(skill): ...` / `
 
 ## [Unreleased]
 
+- `docs(research)`: completed the 20-ASIN photo-rights deep dive. The committed English shortlist at `docs/research/catalog-photo-rights-deep-dive.md` reports 0 rights-cleared images, 7 review-required candidates, 9 manufacturer-permission-needed, 3 press-kit/human-review and 1 blocked ASIN. Full evidence stays in gitignored `data/deep_photo_research/`. No image was promoted or published.
 - `feat(research)`: switched to a 20-ASIN photo-rights investigation because no operator sample is available. Added `scripts/summarize_deep_photo_research.py` to combine four gitignored worker reports into `docs/research/catalog-photo-rights-deep-dive.md` and `data/deep_photo_research/combined.json`. Nothing is promoted or published.
 - `docs(research)`: detailed explanation of the operator-owned-photo path in `docs/research/operator-photo-path.md` — $0/lower-risk rationale, residual risks, exact hero/detail photo brief for `B0DWRYJWKG`, rights declaration, local pipeline commands and what remains blocked.
 - `docs(research)`: added a ready-to-send, NOT-sent WOLFBOX image-permission request at `docs/research/wolfbox-image-permission-request.md` with exact image/video URLs, proposed credit wording and the evidence checklist for a future reply. Added power-cut recovery instructions to `docs/HANDOFF_NEXT_SESSION.md`.
