@@ -1,6 +1,6 @@
 # Handoff — Next session
 
-**Status timestamp:** 2026-11-30T10:55:48Z
+**Status timestamp:** 2026-11-30T11:00:04Z
 **Enfoque actual (cambio del operador):** no hay muestra física para fotografiar. Se investigan los 20 ASIN buscando fotos con derechos verificables (CC0/CC BY con URL HTTPS, autor y modelo exacto) o términos oficiales de prensa que permitan uso comercial. Las fotos del fabricante siguen sin ser usables sin permiso escrito. Nada se promueve ni publica.
 **Tras reinicio de Orca (2026-11-30):** verificados `git status`, commit `51aa55a` y los tres gates (`RESEARCH PASS`, contratos `0/0`, cold tests `10/10`). Los reportes `group-a.json` y `group-d.json` sobrevivieron; `group-b.json` y `group-c.json` no se escribieron antes del corte, pero sí quedaron sus reportes parciales y archivos staged. Se reanudaron solo los trabajadores B y C para completar esos dos JSON sin repetir A/D.
 **Power-cut recovery:** after any interruption, run `git status --short` and `git log -1 --oneline` before doing anything else. Expected tree: clean except untracked `scripts/build_concept_media.py` and the generated `docs/research/catalog-photo-rights-deep-dive.md` until it is committed. Gitignored research files under `data/manufacturer_media/`, `data/image_candidates/` and `data/deep_photo_research/` survive locally; do not assume a commit landed just because it was attempted. Re-run the three gates before continuing.
@@ -40,6 +40,7 @@
 - Group B completed and validated at `data/deep_photo_research/group-b.json`: eero Pro 7 and RockJam `REVIEW_REQUIRED`; JBL PartyBox Mic and California Air Tools 8010A `MANUFACTURER_PERMISSION_NEEDED`; Ring Floodlight Wired Plus 2nd Gen `PRESS_KIT_NEEDS_HUMAN_REVIEW`. Consolidated partial total: 15/20 ASIN, 0 rights-cleared.
 - Local Wi-Fi optimisation (machine only, no repo artifacts): flushed DNS, reconnected to `TECNO SPARK Go 2023`, restored `connectionmode=auto`. RX improved 39→65 Mbps, TX 11→65 Mbps, signal 70%→78%. Adapter is a single-band 2.4 GHz Tenda W311MI v6, so 5 GHz cannot be enabled by software; power-management changes require admin and were not made.
 - Group C completed and validated at `data/deep_photo_research/group-c.json`. Final consolidated report: 20/20 ASIN, **0 rights-cleared**; 7 `REVIEW_REQUIRED`, 9 `MANUFACTURER_PERMISSION_NEEDED`, 3 `PRESS_KIT_NEEDS_HUMAN_REVIEW`, 1 `BLOCKED`. `docs/research/catalog-photo-rights-deep-dive.md` is the committed English shortlist; `data/deep_photo_research/combined.json` remains gitignored evidence.
+- Retried the two exact-model CC0 iPad candidates with the exact required `User-Agent`: `File:IPad 11 (A16).png` downloaded but dHash 30 > 12; the Apple-hosted candidate returned 404. Both remain `REVIEW_REQUIRED`; nothing was promoted.
 
 ## Pending operator decisions
 

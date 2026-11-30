@@ -1,6 +1,6 @@
 # Catalog photo-rights deep dive
 
-**Generated:** 2026-11-30T10:55:40Z  
+**Generated:** 2026-11-30T11:00:04Z  
 **Status:** `RESEARCH_ONLY`. Nothing has been promoted or published.
 
 Only CC0 or CC BY photos with a verifiable HTTPS licence URL, named author,
@@ -34,7 +34,7 @@ None. No photo has a complete rights chain plus exact-model and visual match.
 | `B0HJB69GJL` | Apple AirPods 5 Wireless Earbuds with Active Noise Cancellation | File:Fifth-generation AirPods in their charging case.jpg | by-sa | — | Licence is outside the CC0/CC BY whitelist. |
 | `B0HJB69GJL` | Apple AirPods 5 Wireless Earbuds with Active Noise Cancellation | File:Airpods 4.jpg | cc0 | — | Licence fields present but the file could not be downloaded and verified; no dHash or visual approval exists. |
 | `B0HJB69GJL` | Apple AirPods 5 Wireless Earbuds with Active Noise Cancellation | File:AirPods (cropped).jpg | by | — | Licence fields present but the file could not be downloaded and verified; no dHash or visual approval exists. |
-| `B0DZ75TN5F` | Apple iPad 11-inch: A16 chip, 11-inch Model, Liquid Retina Display, 128GB, Wi-Fi 6, 12MP Front/12MP Back Camera, Touch ID, All-Day Battery Life - Blue | File:IPad 11 (A16).png | cc0 | — | Licence fields present but the file could not be downloaded and verified; no dHash or visual approval exists. |
+| `B0DZ75TN5F` | Apple iPad 11-inch: A16 chip, 11-inch Model, Liquid Retina Display, 128GB, Wi-Fi 6, 12MP Front/12MP Back Camera, Touch ID, All-Day Battery Life - Blue | File:IPad 11 (A16).png | cc0 | 30 | Formal licence fields present; dHash 30 exceeds threshold 12; human visual approval required. |
 | `B0DZ75TN5F` | Apple iPad 11-inch: A16 chip, 11-inch Model, Liquid Retina Display, 128GB, Wi-Fi 6, 12MP Front/12MP Back Camera, Touch ID, All-Day Battery Life - Blue | Apple iPad 11-inch - 128GB - Blue | cc0 | — | Licence fields present but the file could not be downloaded and verified; no dHash or visual approval exists. |
 | `B0DZ75TN5F` | Apple iPad 11-inch: A16 chip, 11-inch Model, Liquid Retina Display, 128GB, Wi-Fi 6, 12MP Front/12MP Back Camera, Touch ID, All-Day Battery Life - Blue | A16 iPad with Magic Keyboard on display | by | — | Licence fields present but the file could not be downloaded and verified; no dHash or visual approval exists. |
 | `B0DZ75TN5F` | Apple iPad 11-inch: A16 chip, 11-inch Model, Liquid Retina Display, 128GB, Wi-Fi 6, 12MP Front/12MP Back Camera, Touch ID, All-Day Battery Life - Blue | IPad Pro M5 11 Inch in Space Black | by | — | Licence fields present but the file could not be downloaded and verified; no dHash or visual approval exists. |
@@ -218,14 +218,14 @@ None. No photo has a complete rights chain plus exact-model and visual match.
 ### `B0DZ75TN5F` — Apple iPad 11-inch: A16 chip, 11-inch Model, Liquid Retina Display, 128GB, Wi-Fi 6, 12MP Front/12MP Back Camera, Touch ID, All-Day Battery Life - Blue
 
 - **Verdict:** `REVIEW_REQUIRED`
-- **Decision reason:** Exact model or source terms could not be confirmed from accessible official sources; no acceptable candidate is approved.
+- **Decision reason:** Formal licence fields present; dHash 30 exceeds threshold 12; human visual approval required.
 - **Source report:** `data/deep_photo_research/group-c.json`
 - **Official sources checked:** <https://www.apple.com/newsroom/>, <https://www.apple.com/legal/intellectual-property/guidelinesfor3rdparties.html>, <https://www.apple.com/legal/internet-services/terms/site.html>, <https://www.apple.com/newsroom/terms/>
 - **Press/media terms:** `editorial_only` — https://www.apple.com/legal/intellectual-property/guidelinesfor3rdparties.html
 - **Term quote:** «Use of Apple trademarks may be prohibited, unless expressly authorized.» «Except for the limited right to use as expressly permitted under these Guidelines, no other rights of any kind are granted hereunder, by implication or otherwise.» «Web sites that serve only as noncommercial electronic informational forums concerning an Apple product or technology may use the appropriate Apple word mark...»
 - **Access failures:** 3 recorded in the gitignored source report.
 - **Candidates:**
-  - title=File:IPad 11 (A16).png; licence=cc0; author=Ernekst; licence_url=<https://creativecommons.org/publicdomain/zero/1.0/>; source=<https://commons.wikimedia.org/wiki/File:IPad_11_(A16).png>; decision=Licence fields present but the file could not be downloaded and verified; no dHash or visual approval exists.
+  - title=File:IPad 11 (A16).png; licence=cc0; author=Ernekst; licence_url=<https://creativecommons.org/publicdomain/zero/1.0/>; source=<https://commons.wikimedia.org/wiki/File:IPad_11_(A16).png>; dHash=30; decision=Formal licence fields present; dHash 30 exceeds threshold 12; human visual approval required.
   - title=Apple iPad 11-inch - 128GB - Blue; licence=cc0; author=Apple Inc.; licence_url=<https://creativecommons.org/publicdomain/zero/1.0/deed.en/>; source=<https://commons.wikimedia.org/w/index.php?curid=178988304>; decision=Licence fields present but the file could not be downloaded and verified; no dHash or visual approval exists.
   - title=A16 iPad with Magic Keyboard on display; licence=by; author=AzureSaturn; licence_url=<https://creativecommons.org/licenses/by/4.0/>; source=<https://commons.wikimedia.org/w/index.php?curid=202496435>; decision=Licence fields present but the file could not be downloaded and verified; no dHash or visual approval exists.
   - title=IPad Pro M5 11 Inch in Space Black; licence=by; author=Marcus Janus; licence_url=<https://creativecommons.org/licenses/by/4.0/>; source=<https://commons.wikimedia.org/w/index.php?curid=181179525>; decision=Licence fields present but the file could not be downloaded and verified; no dHash or visual approval exists.
