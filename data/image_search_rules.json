@@ -1,0 +1,127 @@
+{
+  "schema_version": "1.0",
+  "purpose": "Model-identity filters for licensed image discovery. These strings identify products only; they are not claim sources.",
+  "note": "Queries are deliberately broad; exact-model include/exclude regexes do the filtering. Both Openverse and Wikimedia Commons are queried.",
+  "items": {
+    "B015TKUPIC": {
+      "query": "NOCO jump starter",
+      "query_alt": ["NOCO GB40", "NOCO Genius Boost"],
+      "include": ["gb\\s*40"],
+      "exclude": []
+    },
+    "B0DWRYJWKG": {
+      "query": "WOLFBOX jump starter",
+      "query_alt": ["WOLFBOX", "MV24A"],
+      "include": ["mv\\s*24a", "wolfbox"],
+      "exclude": []
+    },
+    "B07H39S9JQ": {
+      "query": "DEWALT inflator",
+      "query_alt": ["DCC020IB", "DEWALT 20V inflator"],
+      "include": ["dcc020ib"],
+      "exclude": []
+    },
+    "B085DV34VC": {
+      "query": "Makita inflator",
+      "query_alt": ["DMP180ZX", "Makita cordless inflator"],
+      "include": ["dmp180zx"],
+      "exclude": []
+    },
+    "B0DCBB2YTR": {
+      "query": "Anker power bank",
+      "query_alt": ["Anker 25000mAh", "Anker 165W power bank"],
+      "include": ["25[,.]?000\\s*mah", "165w"],
+      "exclude": []
+    },
+    "B0C6RBS846": {
+      "query": "eero router",
+      "query_alt": ["eero Pro 7", "eero mesh router"],
+      "include": ["eero\\s+pro\\s*7"],
+      "exclude": []
+    },
+    "B0CTDJ45M4": {
+      "query": "JBL PartyBox microphone",
+      "query_alt": ["PartyBox Wireless Mic", "JBL wireless microphone"],
+      "include": ["partybox.*mic", "wireless\\s+mic"],
+      "exclude": []
+    },
+    "B08F6GPQQ7": {
+      "query": "Ring floodlight cam",
+      "query_alt": ["Ring Floodlight Cam", "Floodlight Cam Wired Plus"],
+      "include": ["floodlight.*cam"],
+      "exclude": []
+    },
+    "B07N528213": {
+      "query": "California Air Tools compressor",
+      "query_alt": ["California Air Tools 8010A", "8010A compressor"],
+      "include": ["8010a"],
+      "exclude": []
+    },
+    "B083ZCWWWK": {
+      "query": "RockJam keyboard",
+      "query_alt": ["RockJam 61 key", "RockJam keyboard bench"],
+      "include": ["rockjam.*61", "61\\s*key"],
+      "exclude": []
+    },
+    "B0DC8ZMR1P": {
+      "query": "Echo Show 8",
+      "query_alt": ["Amazon Echo Show", "Echo Show graphite"],
+      "include": ["echo\\s+show\\s*8"],
+      "exclude": []
+    },
+    "B0HJ9ZNRKT": {
+      "query": "Apple Watch SE",
+      "query_alt": ["Apple Watch SE 3", "Apple Watch 40mm"],
+      "include": ["se\\s*3", "40\\s*mm"],
+      "exclude": ["se\\s*2", "series\\s*\\d", "ultra"]
+    },
+    "B0HJB69GJL": {
+      "query": "AirPods",
+      "query_alt": ["AirPods 5", "AirPods ANC"],
+      "include": ["airpods.*5", "airpods\\s*5"],
+      "exclude": []
+    },
+    "B0DZ75TN5F": {
+      "query": "iPad",
+      "query_alt": ["iPad 11-inch", "iPad A16"],
+      "include": ["ipad.*11", "11-inch.*ipad"],
+      "exclude": ["ipad\\s+pro", "ipad\\s+air"]
+    },
+    "B0D14WP9TB": {
+      "query": "Govee",
+      "query_alt": ["Govee permanent lights", "Govee 100ft"],
+      "include": ["permanent\\s+outdoor\\s+lights.*2", "100ft"],
+      "exclude": []
+    },
+    "B0F29969G1": {
+      "query": "TOPDON thermal camera",
+      "query_alt": ["TOPDON TC004", "TOPDON thermal camera"],
+      "include": ["tc004"],
+      "exclude": []
+    },
+    "B0GHR5DXFC": {
+      "query": "OLIGHT flashlight",
+      "query_alt": ["ArkPro Ultra", "OLIGHT ArkPro"],
+      "include": ["arkpro\\s*ultra"],
+      "exclude": []
+    },
+    "B0FWFJ5Q2Z": {
+      "query": "Ring floodlight cam",
+      "query_alt": ["Ring Floodlight Cam 2K", "Ring floodlight wired"],
+      "include": ["floodlight.*cam"],
+      "exclude": []
+    },
+    "B0D95VWQB7": {
+      "query": "Klutch compressor",
+      "query_alt": ["Klutch 20 gallon", "Klutch air compressor"],
+      "include": ["klutch.*20", "20-gallon"],
+      "exclude": []
+    },
+    "B0DX1WPB9J": {
+      "query": "Govee",
+      "query_alt": ["Govee permanent lights pro", "Govee 200ft"],
+      "include": ["permanent\\s+outdoor\\s+lights\\s+pro", "200ft"],
+      "exclude": []
+    }
+  }
+}

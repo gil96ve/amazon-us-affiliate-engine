@@ -7,12 +7,17 @@
   "allowed_content_types": [
     "shoppable_photo",
     "video",
-    "list"
+    "list",
+    "collage",
+    "media_list"
   ],
   "notes": [
     "Preparation artifact only; nothing has been uploaded to Amazon.",
     "Concept media are drafts and must not be presented as final product photography.",
-    "Video upload requires an active US Amazon Influencer Store."
+    "Video upload requires an active US Amazon Influencer Store.",
+    "Store videos need at least 30 seconds, voice-over and no music; tag at most ten products that actually appear.",
+    "Creator Ads need vertical 1080x1920 video of 10-30 seconds with clear voice, or 9:16/1:1 photos at 1080 px.",
+    "No Amazon data may be sent to an AI model; AI assists with local pixels only."
   ],
   "entries": [
     {
@@ -63,6 +68,15 @@
         "B0DCBB2YTR"
       ],
       "path": "docs/media/anker-25000mah-power-bank/clip-1.mp4",
+      "duration_seconds": 6.0,
+      "width": 1280,
+      "height": 720,
+      "has_audio": false,
+      "voice_over": false,
+      "music": false,
+      "tagged_products": [
+        "B0DCBB2YTR"
+      ],
       "ai_generated": true,
       "rights_status": "unverified_concept",
       "disclosures": [
@@ -72,7 +86,8 @@
       "status": "blocked",
       "blockers": [
         "INFLUENCER_STORE_NOT_CONFIRMED",
-        "US_ONLY"
+        "US_ONLY",
+        "VIDEO_STANDARD_NOT_MET"
       ]
     },
     {
@@ -83,6 +98,15 @@
         "B0DCBB2YTR"
       ],
       "path": "docs/media/anker-25000mah-power-bank/clip-2.mp4",
+      "duration_seconds": 6.0,
+      "width": 1280,
+      "height": 720,
+      "has_audio": false,
+      "voice_over": false,
+      "music": false,
+      "tagged_products": [
+        "B0DCBB2YTR"
+      ],
       "ai_generated": true,
       "rights_status": "unverified_concept",
       "disclosures": [
@@ -92,7 +116,8 @@
       "status": "blocked",
       "blockers": [
         "INFLUENCER_STORE_NOT_CONFIRMED",
-        "US_ONLY"
+        "US_ONLY",
+        "VIDEO_STANDARD_NOT_MET"
       ]
     },
     {
@@ -143,6 +168,15 @@
         "B07N528213"
       ],
       "path": "docs/media/california-air-tools-8010a/clip-1.mp4",
+      "duration_seconds": 6.0,
+      "width": 1280,
+      "height": 720,
+      "has_audio": false,
+      "voice_over": false,
+      "music": false,
+      "tagged_products": [
+        "B07N528213"
+      ],
       "ai_generated": true,
       "rights_status": "unverified_concept",
       "disclosures": [
@@ -152,7 +186,8 @@
       "status": "blocked",
       "blockers": [
         "INFLUENCER_STORE_NOT_CONFIRMED",
-        "US_ONLY"
+        "US_ONLY",
+        "VIDEO_STANDARD_NOT_MET"
       ]
     },
     {
@@ -163,6 +198,15 @@
         "B07N528213"
       ],
       "path": "docs/media/california-air-tools-8010a/clip-2.mp4",
+      "duration_seconds": 6.0,
+      "width": 1280,
+      "height": 720,
+      "has_audio": false,
+      "voice_over": false,
+      "music": false,
+      "tagged_products": [
+        "B07N528213"
+      ],
       "ai_generated": true,
       "rights_status": "unverified_concept",
       "disclosures": [
@@ -172,7 +216,8 @@
       "status": "blocked",
       "blockers": [
         "INFLUENCER_STORE_NOT_CONFIRMED",
-        "US_ONLY"
+        "US_ONLY",
+        "VIDEO_STANDARD_NOT_MET"
       ]
     },
     {
@@ -223,6 +268,15 @@
         "B07H39S9JQ"
       ],
       "path": "docs/media/dewalt-20v-max-inflator/clip-1.mp4",
+      "duration_seconds": 6.0,
+      "width": 1280,
+      "height": 720,
+      "has_audio": false,
+      "voice_over": false,
+      "music": false,
+      "tagged_products": [
+        "B07H39S9JQ"
+      ],
       "ai_generated": true,
       "rights_status": "unverified_concept",
       "disclosures": [
@@ -232,7 +286,8 @@
       "status": "blocked",
       "blockers": [
         "INFLUENCER_STORE_NOT_CONFIRMED",
-        "US_ONLY"
+        "US_ONLY",
+        "VIDEO_STANDARD_NOT_MET"
       ]
     },
     {
@@ -243,6 +298,15 @@
         "B07H39S9JQ"
       ],
       "path": "docs/media/dewalt-20v-max-inflator/clip-2.mp4",
+      "duration_seconds": 6.0,
+      "width": 1280,
+      "height": 720,
+      "has_audio": false,
+      "voice_over": false,
+      "music": false,
+      "tagged_products": [
+        "B07H39S9JQ"
+      ],
       "ai_generated": true,
       "rights_status": "unverified_concept",
       "disclosures": [
@@ -252,7 +316,8 @@
       "status": "blocked",
       "blockers": [
         "INFLUENCER_STORE_NOT_CONFIRMED",
-        "US_ONLY"
+        "US_ONLY",
+        "VIDEO_STANDARD_NOT_MET"
       ]
     },
     {
@@ -303,6 +368,15 @@
         "B0C6RBS846"
       ],
       "path": "docs/media/eero-pro-7-mesh-router/clip-1.mp4",
+      "duration_seconds": 6.0,
+      "width": 1280,
+      "height": 720,
+      "has_audio": false,
+      "voice_over": false,
+      "music": false,
+      "tagged_products": [
+        "B0C6RBS846"
+      ],
       "ai_generated": true,
       "rights_status": "unverified_concept",
       "disclosures": [
@@ -312,7 +386,8 @@
       "status": "blocked",
       "blockers": [
         "INFLUENCER_STORE_NOT_CONFIRMED",
-        "US_ONLY"
+        "US_ONLY",
+        "VIDEO_STANDARD_NOT_MET"
       ]
     },
     {
@@ -323,6 +398,15 @@
         "B0C6RBS846"
       ],
       "path": "docs/media/eero-pro-7-mesh-router/clip-2.mp4",
+      "duration_seconds": 6.0,
+      "width": 1280,
+      "height": 720,
+      "has_audio": false,
+      "voice_over": false,
+      "music": false,
+      "tagged_products": [
+        "B0C6RBS846"
+      ],
       "ai_generated": true,
       "rights_status": "unverified_concept",
       "disclosures": [
@@ -332,7 +416,8 @@
       "status": "blocked",
       "blockers": [
         "INFLUENCER_STORE_NOT_CONFIRMED",
-        "US_ONLY"
+        "US_ONLY",
+        "VIDEO_STANDARD_NOT_MET"
       ]
     },
     {
@@ -383,6 +468,15 @@
         "B0CTDJ45M4"
       ],
       "path": "docs/media/jbl-partybox-wireless-mic/clip-1.mp4",
+      "duration_seconds": 6.0,
+      "width": 1280,
+      "height": 720,
+      "has_audio": false,
+      "voice_over": false,
+      "music": false,
+      "tagged_products": [
+        "B0CTDJ45M4"
+      ],
       "ai_generated": true,
       "rights_status": "unverified_concept",
       "disclosures": [
@@ -392,7 +486,8 @@
       "status": "blocked",
       "blockers": [
         "INFLUENCER_STORE_NOT_CONFIRMED",
-        "US_ONLY"
+        "US_ONLY",
+        "VIDEO_STANDARD_NOT_MET"
       ]
     },
     {
@@ -403,6 +498,15 @@
         "B0CTDJ45M4"
       ],
       "path": "docs/media/jbl-partybox-wireless-mic/clip-2.mp4",
+      "duration_seconds": 6.0,
+      "width": 1280,
+      "height": 720,
+      "has_audio": false,
+      "voice_over": false,
+      "music": false,
+      "tagged_products": [
+        "B0CTDJ45M4"
+      ],
       "ai_generated": true,
       "rights_status": "unverified_concept",
       "disclosures": [
@@ -412,7 +516,8 @@
       "status": "blocked",
       "blockers": [
         "INFLUENCER_STORE_NOT_CONFIRMED",
-        "US_ONLY"
+        "US_ONLY",
+        "VIDEO_STANDARD_NOT_MET"
       ]
     },
     {
@@ -463,6 +568,15 @@
         "B085DV34VC"
       ],
       "path": "docs/media/makita-dmp180zx-inflator/clip-1.mp4",
+      "duration_seconds": 6.0,
+      "width": 1280,
+      "height": 720,
+      "has_audio": false,
+      "voice_over": false,
+      "music": false,
+      "tagged_products": [
+        "B085DV34VC"
+      ],
       "ai_generated": true,
       "rights_status": "unverified_concept",
       "disclosures": [
@@ -472,7 +586,8 @@
       "status": "blocked",
       "blockers": [
         "INFLUENCER_STORE_NOT_CONFIRMED",
-        "US_ONLY"
+        "US_ONLY",
+        "VIDEO_STANDARD_NOT_MET"
       ]
     },
     {
@@ -483,6 +598,15 @@
         "B085DV34VC"
       ],
       "path": "docs/media/makita-dmp180zx-inflator/clip-2.mp4",
+      "duration_seconds": 6.0,
+      "width": 1280,
+      "height": 720,
+      "has_audio": false,
+      "voice_over": false,
+      "music": false,
+      "tagged_products": [
+        "B085DV34VC"
+      ],
       "ai_generated": true,
       "rights_status": "unverified_concept",
       "disclosures": [
@@ -492,7 +616,8 @@
       "status": "blocked",
       "blockers": [
         "INFLUENCER_STORE_NOT_CONFIRMED",
-        "US_ONLY"
+        "US_ONLY",
+        "VIDEO_STANDARD_NOT_MET"
       ]
     },
     {
@@ -543,6 +668,15 @@
         "B015TKUPIC"
       ],
       "path": "docs/media/noco-boost-gb40/clip-1.mp4",
+      "duration_seconds": 6.0,
+      "width": 1280,
+      "height": 720,
+      "has_audio": false,
+      "voice_over": false,
+      "music": false,
+      "tagged_products": [
+        "B015TKUPIC"
+      ],
       "ai_generated": false,
       "rights_status": "operator_owned",
       "disclosures": [
@@ -552,7 +686,8 @@
       "status": "blocked",
       "blockers": [
         "INFLUENCER_STORE_NOT_CONFIRMED",
-        "US_ONLY"
+        "US_ONLY",
+        "VIDEO_STANDARD_NOT_MET"
       ]
     },
     {
@@ -563,6 +698,15 @@
         "B015TKUPIC"
       ],
       "path": "docs/media/noco-boost-gb40/clip-2.mp4",
+      "duration_seconds": 6.0,
+      "width": 1280,
+      "height": 720,
+      "has_audio": false,
+      "voice_over": false,
+      "music": false,
+      "tagged_products": [
+        "B015TKUPIC"
+      ],
       "ai_generated": false,
       "rights_status": "operator_owned",
       "disclosures": [
@@ -572,7 +716,8 @@
       "status": "blocked",
       "blockers": [
         "INFLUENCER_STORE_NOT_CONFIRMED",
-        "US_ONLY"
+        "US_ONLY",
+        "VIDEO_STANDARD_NOT_MET"
       ]
     },
     {
@@ -583,6 +728,15 @@
         "B015TKUPIC"
       ],
       "path": "docs/media/noco-boost-gb40/clip-3.mp4",
+      "duration_seconds": 6.0,
+      "width": 1280,
+      "height": 720,
+      "has_audio": false,
+      "voice_over": false,
+      "music": false,
+      "tagged_products": [
+        "B015TKUPIC"
+      ],
       "ai_generated": false,
       "rights_status": "operator_owned",
       "disclosures": [
@@ -592,7 +746,8 @@
       "status": "blocked",
       "blockers": [
         "INFLUENCER_STORE_NOT_CONFIRMED",
-        "US_ONLY"
+        "US_ONLY",
+        "VIDEO_STANDARD_NOT_MET"
       ]
     },
     {
@@ -643,6 +798,15 @@
         "B08F6GPQQ7"
       ],
       "path": "docs/media/ring-floodlight-cam-wired-plus/clip-1.mp4",
+      "duration_seconds": 6.0,
+      "width": 1280,
+      "height": 720,
+      "has_audio": false,
+      "voice_over": false,
+      "music": false,
+      "tagged_products": [
+        "B08F6GPQQ7"
+      ],
       "ai_generated": true,
       "rights_status": "unverified_concept",
       "disclosures": [
@@ -652,7 +816,8 @@
       "status": "blocked",
       "blockers": [
         "INFLUENCER_STORE_NOT_CONFIRMED",
-        "US_ONLY"
+        "US_ONLY",
+        "VIDEO_STANDARD_NOT_MET"
       ]
     },
     {
@@ -663,6 +828,15 @@
         "B08F6GPQQ7"
       ],
       "path": "docs/media/ring-floodlight-cam-wired-plus/clip-2.mp4",
+      "duration_seconds": 6.0,
+      "width": 1280,
+      "height": 720,
+      "has_audio": false,
+      "voice_over": false,
+      "music": false,
+      "tagged_products": [
+        "B08F6GPQQ7"
+      ],
       "ai_generated": true,
       "rights_status": "unverified_concept",
       "disclosures": [
@@ -672,7 +846,8 @@
       "status": "blocked",
       "blockers": [
         "INFLUENCER_STORE_NOT_CONFIRMED",
-        "US_ONLY"
+        "US_ONLY",
+        "VIDEO_STANDARD_NOT_MET"
       ]
     },
     {
@@ -723,6 +898,15 @@
         "B083ZCWWWK"
       ],
       "path": "docs/media/rockjam-61-key-keyboard/clip-1.mp4",
+      "duration_seconds": 6.0,
+      "width": 1280,
+      "height": 720,
+      "has_audio": false,
+      "voice_over": false,
+      "music": false,
+      "tagged_products": [
+        "B083ZCWWWK"
+      ],
       "ai_generated": true,
       "rights_status": "unverified_concept",
       "disclosures": [
@@ -732,7 +916,8 @@
       "status": "blocked",
       "blockers": [
         "INFLUENCER_STORE_NOT_CONFIRMED",
-        "US_ONLY"
+        "US_ONLY",
+        "VIDEO_STANDARD_NOT_MET"
       ]
     },
     {
@@ -743,6 +928,15 @@
         "B083ZCWWWK"
       ],
       "path": "docs/media/rockjam-61-key-keyboard/clip-2.mp4",
+      "duration_seconds": 6.0,
+      "width": 1280,
+      "height": 720,
+      "has_audio": false,
+      "voice_over": false,
+      "music": false,
+      "tagged_products": [
+        "B083ZCWWWK"
+      ],
       "ai_generated": true,
       "rights_status": "unverified_concept",
       "disclosures": [
@@ -752,7 +946,8 @@
       "status": "blocked",
       "blockers": [
         "INFLUENCER_STORE_NOT_CONFIRMED",
-        "US_ONLY"
+        "US_ONLY",
+        "VIDEO_STANDARD_NOT_MET"
       ]
     },
     {
@@ -803,6 +998,15 @@
         "B0DWRYJWKG"
       ],
       "path": "docs/media/wolfbox-mv24a-jump-starter/clip-1.mp4",
+      "duration_seconds": 6.0,
+      "width": 1280,
+      "height": 720,
+      "has_audio": false,
+      "voice_over": false,
+      "music": false,
+      "tagged_products": [
+        "B0DWRYJWKG"
+      ],
       "ai_generated": true,
       "rights_status": "unverified_concept",
       "disclosures": [
@@ -812,7 +1016,8 @@
       "status": "blocked",
       "blockers": [
         "INFLUENCER_STORE_NOT_CONFIRMED",
-        "US_ONLY"
+        "US_ONLY",
+        "VIDEO_STANDARD_NOT_MET"
       ]
     },
     {
@@ -823,6 +1028,15 @@
         "B0DWRYJWKG"
       ],
       "path": "docs/media/wolfbox-mv24a-jump-starter/clip-2.mp4",
+      "duration_seconds": 6.0,
+      "width": 1280,
+      "height": 720,
+      "has_audio": false,
+      "voice_over": false,
+      "music": false,
+      "tagged_products": [
+        "B0DWRYJWKG"
+      ],
       "ai_generated": true,
       "rights_status": "unverified_concept",
       "disclosures": [
@@ -832,7 +1046,8 @@
       "status": "blocked",
       "blockers": [
         "INFLUENCER_STORE_NOT_CONFIRMED",
-        "US_ONLY"
+        "US_ONLY",
+        "VIDEO_STANDARD_NOT_MET"
       ]
     }
   ],

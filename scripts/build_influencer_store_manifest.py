@@ -9,6 +9,8 @@ from __future__ import annotations
 
 import json
 import re
+import shutil
+import subprocess
 from pathlib import Path
 
 from PIL import Image
@@ -41,6 +43,40 @@ def rights_for(slug: str, briefs: dict) -> str:
 
 def disclosures_for(ai_generated: bool) -> list[str]:
     return [DISCLOSURE, SPONSORED_AI if ai_generated else SPONSORED_REAL]
+
+
+def probe_video(clip: Path) -> dict:
+    """Read local video metadata without uploading or modifying the file."""
+    metadata: dict = {
+        "duration_seconds": None,
+        "width": None,
+        "height": None,
+        "has_audio": False,
+    }
+    ffprobe = shutil.which("ffprobe")
+    if not ffprobe:
+        return metadata
+    try:
+        result = subprocess.run(
+            [ffprobe, "-v", "error", "-show_streams", "-show_format", "-of", "json", str(clip)],
+            capture_output=True,
+            text=True,
+            timeout=30,
+            check=True,
+        )
+        payload = json.loads(result.stdout)
+        for stream in payload.get("streams", []):
+            if stream.get("codec_type") == "video":
+                metadata["width"] = stream.get("width")
+                metadata["height"] = stream.get("height")
+            elif stream.get("codec_type") == "audio":
+                metadata["has_audio"] = True
+        duration = payload.get("format", {}).get("duration")
+        if duration is not None:
+            metadata["duration_seconds"] = round(float(duration), 2)
+    except (OSError, ValueError, subprocess.SubprocessError):
+        return metadata
+    return metadata
 
 
 def main() -> int:
@@ -103,17 +139,32 @@ def main() -> int:
             })
 
         for clip in sorted(folder.glob("clip-*.mp4")):
+            probe = probe_video(clip)
+            blockers = ["INFLUENCER_STORE_NOT_CONFIRMED", "US_ONLY"]
+            if (
+                not probe["duration_seconds"]
+                or probe["duration_seconds"] < 30
+                or not probe["has_audio"]
+            ):
+                blockers.append("VIDEO_STANDARD_NOT_MET")
             entries.append({
                 "slug": slug,
                 "content_type": "video",
                 "asin": asin,
                 "product_asins": [asin],
                 "path": str(clip.relative_to(ROOT)).replace("\\", "/"),
+                "duration_seconds": probe["duration_seconds"],
+                "width": probe["width"],
+                "height": probe["height"],
+                "has_audio": probe["has_audio"],
+                "voice_over": False,
+                "music": False,
+                "tagged_products": [asin],
                 "ai_generated": ai_generated,
                 "rights_status": rights,
                 "disclosures": disclosures,
                 "status": "blocked",
-                "blockers": ["INFLUENCER_STORE_NOT_CONFIRMED", "US_ONLY"],
+                "blockers": blockers,
             })
 
     for page in sorted(PAGES.glob("*.html")):
@@ -149,11 +200,16 @@ def main() -> int:
         "policy_source": "https://www.amazon.com/-/es/b?node=53641474011",
         "marketplace": "US",
         "store_status": "not_confirmed",
-        "allowed_content_types": ["shoppable_photo", "video", "list"],
+        "allowed_content_types": [
+            "shoppable_photo", "video", "list", "collage", "media_list"
+        ],
         "notes": [
             "Preparation artifact only; nothing has been uploaded to Amazon.",
             "Concept media are drafts and must not be presented as final product photography.",
             "Video upload requires an active US Amazon Influencer Store.",
+            "Store videos need at least 30 seconds, voice-over and no music; tag at most ten products that actually appear.",
+            "Creator Ads need vertical 1080x1920 video of 10-30 seconds with clear voice, or 9:16/1:1 photos at 1080 px.",
+            "No Amazon data may be sent to an AI model; AI assists with local pixels only.",
         ],
         "entries": entries,
         "lists": [

@@ -1,0 +1,174 @@
+{
+  "schema_version": "1.0",
+  "asin": "B0HJ9ZNRKT",
+  "product_url": "https://www.amazon.com/dp/B0HJ9ZNRKT?tag=vettedgearlab-20",
+  "market": "US",
+  "retrieved_at": "2026-11-29T11:58:44Z",
+  "api_evidence": {
+    "source": "manufacturer_docs",
+    "source_url": "https://www.apple.com/apple-watch-se-3/specs/",
+    "retrieved_at": "2026-11-29T11:58:44Z",
+    "api_eligibility": "not_eligible",
+    "eligibility_reason": "Creators API requires an accepted Associates account with at least 10 qualifying sales in the last 30 days. Official sources: data/evidence_snapshots/creators-api-introduction.html and data/evidence_snapshots/creators-api-onboarding-register.html.",
+    "snapshot_path": "data/evidence_snapshots/apple-watch-se-3-specs.html",
+    "evidence_sha256": "fdeca9694aa644cbf374f9c1f11725dfb4d09674e54088c1d4fde7a8dd1e3662",
+    "ai_use": "human_reviewed_only",
+    "note": "Facts paraphrased by a human from official Apple technical specifications. No Amazon Program Content, price, rating, review or manufacturer text was sent to any model."
+  },
+  "asin_identity": {
+    "source_url": "https://camelcamelcamel.com/product/B0HJ9ZNRKT",
+    "retrieved_at": "2026-11-29T11:59:09Z",
+    "snapshot_path": "data/evidence_snapshots/asin-B0HJ9ZNRKT-identity.html",
+    "evidence_sha256": "9217fd76f7cd4270fdcb784f40d0ef3b2e98cee3158cdea960f591a9f0141b23",
+    "model": "MJKR4LW/A",
+    "upc": "195951258492",
+    "note": "Identity mapping only: ASIN to Apple Watch SE 3 GPS 40mm, model MJKR4LW/A. Never used as a claim source; no price is recorded."
+  },
+  "claims": [
+    {
+      "claim": "The 40mm GPS model measures 40mm high, 34mm wide and 10.7mm deep, weighs 26.3 grams and fits wrists from 130 to 200mm.",
+      "source_url": "https://www.apple.com/apple-watch-se-3/specs/",
+      "source_node": "Tech Specs - Size and Weight, 40mm",
+      "retrieved_at": "2026-11-29T11:58:44Z",
+      "snapshot_path": "data/evidence_snapshots/apple-watch-se-3-specs.html",
+      "snapshot_sha256": "fdeca9694aa644cbf374f9c1f11725dfb4d09674e54088c1d4fde7a8dd1e3662",
+      "approved_by": "operator",
+      "approved_at": "2026-11-29T12:06:00Z"
+    },
+    {
+      "claim": "Apple lists a 324 by 394 pixel display with 759 square millimeters of display area for the 40mm model.",
+      "source_url": "https://www.apple.com/apple-watch-se-3/specs/",
+      "source_node": "Tech Specs - Size and Weight, 40mm",
+      "retrieved_at": "2026-11-29T11:58:44Z",
+      "snapshot_path": "data/evidence_snapshots/apple-watch-se-3-specs.html",
+      "snapshot_sha256": "fdeca9694aa644cbf374f9c1f11725dfb4d09674e54088c1d4fde7a8dd1e3662",
+      "approved_by": "operator",
+      "approved_at": "2026-11-29T12:06:00Z"
+    },
+    {
+      "claim": "It uses the S10 chip with a 64-bit dual-core processor, a 4-core Neural Engine and 64GB capacity.",
+      "source_url": "https://www.apple.com/apple-watch-se-3/specs/",
+      "source_node": "Tech Specs - Chip",
+      "retrieved_at": "2026-11-29T11:58:44Z",
+      "snapshot_path": "data/evidence_snapshots/apple-watch-se-3-specs.html",
+      "snapshot_sha256": "fdeca9694aa644cbf374f9c1f11725dfb4d09674e54088c1d4fde7a8dd1e3662",
+      "approved_by": "operator",
+      "approved_at": "2026-11-29T12:06:00Z"
+    },
+    {
+      "claim": "The Always-On Retina display uses OLED with LTPO, peaks at 1000 nits and has a 2-nit minimum; Apple specifies Ion-X front glass with four times the crack resistance of Apple Watch SE 2.",
+      "source_url": "https://www.apple.com/apple-watch-se-3/specs/",
+      "source_node": "Tech Specs - Display; footnote 7",
+      "retrieved_at": "2026-11-29T11:58:44Z",
+      "snapshot_path": "data/evidence_snapshots/apple-watch-se-3-specs.html",
+      "snapshot_sha256": "fdeca9694aa644cbf374f9c1f11725dfb4d09674e54088c1d4fde7a8dd1e3662",
+      "approved_by": "operator",
+      "approved_at": "2026-11-29T12:06:00Z"
+    },
+    {
+      "claim": "Apple rates battery life at up to 18 hours of normal use and up to 32 hours in Low Power Mode, with up to 7 hours of workout tracking.",
+      "source_url": "https://www.apple.com/apple-watch-se-3/specs/",
+      "source_node": "Tech Specs - Power and Battery Life; footnotes 8 and 9",
+      "retrieved_at": "2026-11-29T11:58:44Z",
+      "snapshot_path": "data/evidence_snapshots/apple-watch-se-3-specs.html",
+      "snapshot_sha256": "fdeca9694aa644cbf374f9c1f11725dfb4d09674e54088c1d4fde7a8dd1e3662",
+      "approved_by": "operator",
+      "approved_at": "2026-11-29T12:06:00Z"
+    },
+    {
+      "claim": "Fast charging reaches up to 80 percent in about 45 minutes, and a 15-minute charge provides up to 8 hours of normal use.",
+      "source_url": "https://www.apple.com/apple-watch-se-3/specs/",
+      "source_node": "Tech Specs - Power and Battery Life; footnotes 10 and 11",
+      "retrieved_at": "2026-11-29T11:58:44Z",
+      "snapshot_path": "data/evidence_snapshots/apple-watch-se-3-specs.html",
+      "snapshot_sha256": "fdeca9694aa644cbf374f9c1f11725dfb4d09674e54088c1d4fde7a8dd1e3662",
+      "approved_by": "operator",
+      "approved_at": "2026-11-29T12:06:00Z"
+    },
+    {
+      "claim": "It includes a second-generation optical heart sensor, a temperature sensor, an always-on altimeter and a high-g accelerometer; Apple states that temperature sensing is not intended for medical use.",
+      "source_url": "https://www.apple.com/apple-watch-se-3/specs/",
+      "source_node": "Tech Specs - Sensors; footnote 2",
+      "retrieved_at": "2026-11-29T11:58:44Z",
+      "snapshot_path": "data/evidence_snapshots/apple-watch-se-3-specs.html",
+      "snapshot_sha256": "fdeca9694aa644cbf374f9c1f11725dfb4d09674e54088c1d4fde7a8dd1e3662",
+      "approved_by": "operator",
+      "approved_at": "2026-11-29T12:06:00Z"
+    },
+    {
+      "claim": "Water resistance is rated at 50 meters under ISO 22810:2010 for shallow-water activities; Apple says it should not be used for scuba diving or high-velocity water sports.",
+      "source_url": "https://www.apple.com/apple-watch-se-3/specs/",
+      "source_node": "Tech Specs - Durability; footnote 15",
+      "retrieved_at": "2026-11-29T11:58:44Z",
+      "snapshot_path": "data/evidence_snapshots/apple-watch-se-3-specs.html",
+      "snapshot_sha256": "fdeca9694aa644cbf374f9c1f11725dfb4d09674e54088c1d4fde7a8dd1e3662",
+      "approved_by": "operator",
+      "approved_at": "2026-11-29T12:06:00Z"
+    },
+    {
+      "claim": "All models support 2.4GHz Wi-Fi (Wi-Fi 4 / 802.11n), Bluetooth 5.3 and L1 GPS with GLONASS, Galileo, QZSS and BeiDou.",
+      "source_url": "https://www.apple.com/apple-watch-se-3/specs/",
+      "source_node": "Tech Specs - Connectivity, All models",
+      "retrieved_at": "2026-11-29T11:58:44Z",
+      "snapshot_path": "data/evidence_snapshots/apple-watch-se-3-specs.html",
+      "snapshot_sha256": "fdeca9694aa644cbf374f9c1f11725dfb4d09674e54088c1d4fde7a8dd1e3662",
+      "approved_by": "operator",
+      "approved_at": "2026-11-29T12:06:00Z"
+    },
+    {
+      "claim": "It requires an iPhone 11 or later with iOS 27 or later, and the box includes the watch, a band and a magnetic fast charger to USB-C cable measuring 1 meter.",
+      "source_url": "https://www.apple.com/apple-watch-se-3/specs/",
+      "source_node": "Tech Specs - Compatibility / In the Box",
+      "retrieved_at": "2026-11-29T11:58:44Z",
+      "snapshot_path": "data/evidence_snapshots/apple-watch-se-3-specs.html",
+      "snapshot_sha256": "fdeca9694aa644cbf374f9c1f11725dfb4d09674e54088c1d4fde7a8dd1e3662",
+      "approved_by": "operator",
+      "approved_at": "2026-11-29T12:06:00Z"
+    }
+  ],
+  "policy_snapshot": [
+    {
+      "url": "https://affiliate-program.amazon.com/help/operating/policies",
+      "node": "Associates Program Policies, updated 2026-04-14",
+      "retrieved_at": "2026-11-29T11:47:05Z",
+      "snapshot_path": "data/evidence_snapshots/amazon-associates-policies.html",
+      "content_sha256": "4bf9782bf5c7cb04923db02ffa3edb4bd957ca7814b4badefee181253844c32f"
+    },
+    {
+      "url": "https://www.ftc.gov/business-guidance/resources/ftcs-endorsement-guides-what-people-are-asking",
+      "node": "FTC Endorsement Guides Q&A - disclosures in video",
+      "retrieved_at": "2026-11-29T11:26:42Z",
+      "snapshot_path": "data/evidence_snapshots/ftc-endorsement-guides-qa.md",
+      "content_sha256": "5592fcf9364931517ce1bcc365c6e6433083275512fd7bba170fd60835ba290c"
+    },
+    {
+      "url": "https://affiliate-program.amazon.com/creatorsapi/docs/en-us/introduction",
+      "node": "Creators API Introduction - Prerequisites",
+      "retrieved_at": "2026-11-29T11:47:49Z",
+      "snapshot_path": "data/evidence_snapshots/creators-api-introduction.html",
+      "content_sha256": "57d81ea7d7d7640006c8114aafd6f982a352b8f98718dbccdcd28a03a57699ed"
+    }
+  ],
+  "media_rights": [
+    {
+      "path": null,
+      "rights": "operator_owned",
+      "permission_path": null,
+      "metadata_stripped": false,
+      "role": "no_media_created_yet"
+    }
+  ],
+  "disclosure_plan": {
+    "exact_string": "As an Amazon Associate I earn from qualifying purchases.",
+    "placement": "inside CTA section before affiliate link",
+    "ai_label": "none",
+    "note": "No media has been created for this ASIN. Any future image must use operator-owned or written-permission sources and be approved before generation."
+  },
+  "account_status": {
+    "influencer_store_us": "not_confirmed",
+    "creators_api_credentials": "missing",
+    "associates_account": "present",
+    "qualifying_sales_last_30d": 0,
+    "operator_approval": "approved"
+  }
+}

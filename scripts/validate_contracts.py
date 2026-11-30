@@ -22,8 +22,17 @@ CTA = "Check Latest Price on Amazon"
 TAG = "vettedgearlab-20"
 
 CLICHES = ("game changer", "buy now", "must-have", "life-changing", "best seller")
+CREATOR_AD_BANNED_RE = re.compile(
+    r"\b(?:dupe|lookalike|link in bio)\b|\b(?:inspired by|look for less|better than)\b",
+    re.IGNORECASE,
+)
 ALLOWED_IMAGE_EXTS = (".jpg", ".jpeg", ".png", ".bmp")
 MIN_IMAGE_WIDTH = 105
+MIN_STORE_VIDEO_SECONDS = 30
+MAX_TAGGED_STORE_PRODUCTS = 10
+ALLOWED_STORE_CONTENT_TYPES = (
+    "shoppable_photo", "video", "list", "collage", "media_list"
+)
 REAL_MEDIA_SLUGS = ("noco-boost-gb40",)
 PRICE_RE = re.compile(r"(?:\$\s*\d|\bUSD\s*\d|\bonly\s+\d)", re.IGNORECASE)
 ASIN_RE = re.compile(r"[A-Z0-9]{10}\Z")
@@ -69,6 +78,8 @@ def _check_text(field: str, value: Any, errors: list[str]) -> None:
     lowered = value.lower()
     if any(cliche in lowered for cliche in CLICHES):
         errors.append(f"{field}: CLICHE")
+    if CREATOR_AD_BANNED_RE.search(value):
+        errors.append(f"{field}: CREATOR_AD_BANNED_TERM")
     if PRICE_RE.search(value):
         errors.append(f"{field}: STATIC_PRICE")
 
@@ -188,7 +199,9 @@ def validate_products(records: list[Any], errors: list[str]) -> None:
                 if not isinstance(benefit, dict):
                     errors.append(f"{bfield}: INVALID_RECORD")
                     continue
-                if benefit.get("source") not in ("user", "amazon_page"):
+                if benefit.get("source") not in (
+                    "user", "amazon_page", "manufacturer_docs"
+                ):
                     errors.append(f"{bfield}: SOURCE_NOT_VERIFIABLE")
                 if benefit.get("verified") is not True:
                     errors.append(f"{bfield}: NOT_VERIFIED")
@@ -398,6 +411,8 @@ def validate_html(path: Path, errors: list[str], field: str | None = None) -> No
         errors.append(f"{field}: STATIC_PRICE")
     if any(cliche in lowered for cliche in CLICHES):
         errors.append(f"{field}: CLICHE")
+    if CREATOR_AD_BANNED_RE.search(text):
+        errors.append(f"{field}: CREATOR_AD_BANNED_TERM")
     for pattern in SECRET_PATTERNS:
         if pattern.search(text):
             errors.append(f"{field}: SECRET_EXPOSED")
@@ -405,7 +420,7 @@ def validate_html(path: Path, errors: list[str], field: str | None = None) -> No
 
 
 def validate_store_page(path: Path, errors: list[str]) -> None:
-    """Require Amazon Store disclosures on product pages."""
+    """Require Amazon Store and FTC disclosures on product pages."""
     field = _field_for(path)
     text = path.read_text(encoding="utf-8-sig", errors="replace")
     lowered = text.lower()
@@ -416,6 +431,25 @@ def validate_store_page(path: Path, errors: list[str]) -> None:
     if media_dir.is_dir() and slug not in REAL_MEDIA_SLUGS:
         if "ai-generated" not in lowered and "ai generated" not in lowered:
             errors.append(f"{field}: AI_DISCLOSURE_MISSING")
+    cta_section = re.search(
+        r'<section\b[^>]*\bid=["\']cta["\'][^>]*>(.*?)</section>',
+        text,
+        re.IGNORECASE | re.DOTALL,
+    )
+    if not cta_section:
+        errors.append(f"{field}: CTA_SECTION_MISSING")
+        return
+    section = cta_section.group(1)
+    if DISCLOSURE not in section:
+        errors.append(f"{field}: DISCLOSURE_NOT_NEAR_CTA")
+        return
+    anchor = re.search(
+        r'<a\b[^>]*\bid=["\']affiliate-cta["\'][^>]*>',
+        section,
+        re.IGNORECASE,
+    )
+    if anchor and section.find(DISCLOSURE) > anchor.start():
+        errors.append(f"{field}: DISCLOSURE_AFTER_CTA")
 
 
 def validate_influencer_store_manifest(root: Path, errors: list[str],
@@ -432,6 +466,15 @@ def validate_influencer_store_manifest(root: Path, errors: list[str],
     if document is None:
         return
 
+    allowed = document.get("allowed_content_types")
+    if not isinstance(allowed, list) or not set(ALLOWED_STORE_CONTENT_TYPES).issubset(
+        set(item for item in allowed if isinstance(item, str))
+    ):
+        errors.append(f"{field}.allowed_content_types: INCOMPLETE")
+    store_status = document.get("store_status")
+    if store_status not in ("not_confirmed", "active_us"):
+        errors.append(f"{field}.store_status: INVALID_STATUS")
+
     groups = (
         ("entries", document.get("entries")),
         ("lists", document.get("lists")),
@@ -445,7 +488,7 @@ def validate_influencer_store_manifest(root: Path, errors: list[str],
             if not isinstance(entry, dict):
                 errors.append(f"{efield}: INVALID_RECORD")
                 continue
-            if entry.get("content_type") not in ("shoppable_photo", "video", "list"):
+            if entry.get("content_type") not in ALLOWED_STORE_CONTENT_TYPES:
                 errors.append(f"{efield}: INVALID_CONTENT_TYPE")
             products = entry.get("product_asins")
             if not isinstance(products, list) or not products:
@@ -472,6 +515,30 @@ def validate_influencer_store_manifest(root: Path, errors: list[str],
                 asset = entry.get("path")
                 if not isinstance(asset, str) or not (root / asset).is_file():
                     errors.append(f"{efield}: MISSING_PHOTO_ASSET")
+            if entry.get("content_type") == "video":
+                duration = entry.get("duration_seconds")
+                tagged = entry.get("tagged_products")
+                blockers = entry.get("blockers")
+                blockers = blockers if isinstance(blockers, list) else []
+                standard_met = (
+                    isinstance(duration, (int, float))
+                    and duration >= MIN_STORE_VIDEO_SECONDS
+                    and entry.get("voice_over") is True
+                    and entry.get("music") is False
+                    and isinstance(tagged, list)
+                    and 1 <= len(tagged) <= MAX_TAGGED_STORE_PRODUCTS
+                    and all(isinstance(t, str) and ASIN_RE.fullmatch(t) for t in tagged)
+                    and set(tagged).issubset(
+                        set(p for p in products if isinstance(p, str))
+                    )
+                )
+                if not standard_met and "VIDEO_STANDARD_NOT_MET" not in blockers:
+                    errors.append(f"{efield}: VIDEO_STANDARD_NOT_MET")
+                status_value = entry.get("status")
+                if status_value != "blocked" and not standard_met:
+                    errors.append(f"{efield}: VIDEO_NOT_READY")
+                if status_value == "ready" and store_status != "active_us":
+                    errors.append(f"{efield}: STORE_NOT_ACTIVE_US")
             status = entry.get("status")
             if status not in ("draft", "blocked", "planned", "ready"):
                 errors.append(f"{efield}: INVALID_STATUS")

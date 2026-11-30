@@ -1,8 +1,17 @@
 #!/usr/bin/env python3
-"""Fetch rights-cleared product images via Amazon Creators API.
+"""Verify product data through Amazon Creators API. DATA ONLY — no image downloads.
 
-PA-API 5.0 is deprecated; its successor is the Amazon Creators API. The legacy
-filename is kept so existing references keep working.
+The legacy filename is kept so existing references keep working, but the
+behavior changed after the 2026-04-14 Associates Program Policies review:
+
+- Product Advertising Content images must not be stored or cached locally.
+  Only a link to such an image may be stored, and only for up to 24 hours.
+- This connector therefore requests ``itemInfo.title`` only and never fetches,
+  writes or rehosts an Amazon image.
+- The data is evidence for a human reviewer. It must never be passed to an LLM
+  or used to train or improve a model.
+- As an autonomous Agent, every request identifies itself with
+  ``User-Agent: Agent/vettedgearlab-affiliate-engine``.
 
 Secrets are read only from local environment variables or a user-profile JSON
 file. No key is printed, logged or written into the repository.
@@ -26,32 +35,36 @@ from __future__ import annotations
 
 import argparse
 import hashlib
-import io
 import json
 import os
 import sys
 import time
 import urllib.error
-import urllib.parse
 import urllib.request
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
-
-from PIL import Image
 
 MARKETPLACE = "www.amazon.com"
 API_URL = "https://creatorsapi.amazon/catalog/v1/getItems"
 EXPECTED_TAG = "vettedgearlab-20"
+AGENT_NAME = "vettedgearlab-affiliate-engine"
 TOKEN_ENDPOINTS = {
     "3.1": "https://api.amazon.com/auth/o2/token",
     "3.2": "https://api.amazon.co.uk/auth/o2/token",
     "3.3": "https://api.amazon.co.jp/auth/o2/token",
 }
-RESOURCES = [
-    "itemInfo.title",
-    "images.primary.small",
-    "images.primary.large",
-    "images.variants.large",
-]
+RESOURCES = ["itemInfo.title"]
+
+
+def utc_now() -> str:
+    return datetime.now(timezone.utc).replace(microsecond=0).isoformat().replace("+00:00", "Z")
+
+
+def agent_headers(extra: dict | None = None) -> dict:
+    headers = {"User-Agent": f"Agent/{AGENT_NAME}"}
+    if extra:
+        headers.update(extra)
+    return headers
 
 
 def sha256_hex(value: bytes) -> str:
@@ -80,7 +93,7 @@ def load_credentials() -> dict:
     file_path = Path.home() / ".amazon_creators_api_credentials.json"
     if file_path.exists():
         try:
-            data = json.loads(file_path.read_text(encoding="utf-8"))
+            data = json.loads(file_path.read_text(encoding="utf-8-sig"))
             client_id = str(data.get("client_id", "")).strip()
             client_secret = str(data.get("client_secret", "")).strip()
             version = str(data.get("version", "")).strip()
@@ -133,7 +146,7 @@ def fetch_access_token(creds: dict) -> str:
     request = urllib.request.Request(
         endpoint,
         data=body,
-        headers={"Content-Type": "application/json"},
+        headers=agent_headers({"Content-Type": "application/json"}),
         method="POST",
     )
     try:
@@ -161,11 +174,11 @@ def get_items(asins: list[str], creds: dict, token: str) -> dict:
     request = urllib.request.Request(
         API_URL,
         data=body,
-        headers={
+        headers=agent_headers({
             "Authorization": f"Bearer {token}",
             "Content-Type": "application/json",
             "x-marketplace": MARKETPLACE,
-        },
+        }),
         method="POST",
     )
     try:
@@ -177,57 +190,22 @@ def get_items(asins: list[str], creds: dict, token: str) -> dict:
         raise RuntimeError(f"BLOCKED: CREATORS_API_NETWORK_ERROR {type(exc.reason).__name__}") from exc
 
 
-def image_urls(item: dict) -> list[str]:
-    urls: list[str] = []
-    images = ci_get(item, "Images", {}) or {}
-
-    def add_from(container: object) -> None:
-        for size in ("Large", "Medium", "Small"):
-            candidate = ci_get(container, size, {}) or {}
-            url = ci_get(candidate, "URL")
-            if url and str(url) not in urls:
-                urls.append(str(url))
-
-    add_from(ci_get(images, "Primary", {}) or {})
-    for variant in ci_get(images, "Variants", []) or []:
-        if isinstance(variant, dict):
-            add_from(variant)
-        if len(urls) >= 3:
-            break
-    return urls[:3]
-
-
 def title_from(item: dict) -> str:
     info = ci_get(item, "ItemInfo", {}) or {}
     title = ci_get(info, "Title", {}) or {}
     return str(ci_get(title, "DisplayValue", "") or "")
 
 
-def clean_image(data: bytes, out_path: Path) -> tuple[int, int]:
-    with Image.open(io.BytesIO(data)) as raw:
-        image = raw.convert("RGB")
-    out_path.parent.mkdir(parents=True, exist_ok=True)
-    image.save(out_path, format="JPEG", quality=92, optimize=True, progressive=True)
-    return image.size
-
-
-def load_state() -> tuple[list[str], dict]:
+def load_catalog_asins() -> list[str]:
     catalog = json.loads(Path("data/catalog.json").read_text(encoding="utf-8"))
-    asins = [str(item["asin"]) for item in catalog.get("items", []) if item.get("asin")]
-    briefs_path = Path("data/media_briefs.json")
-    briefs = json.loads(briefs_path.read_text(encoding="utf-8")) if briefs_path.exists() else {
-        "schema_version": "1.0", "records": []
-    }
-    return asins, briefs
+    return [str(item["asin"]) for item in catalog.get("items", []) if item.get("asin")]
 
 
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__)
-    ap.add_argument("--limit", type=int, default=0, help="Max ASINs to process; 0 = all missing")
+    ap.add_argument("--limit", type=int, default=0, help="Max ASINs to verify; 0 = all")
     ap.add_argument("--dry-run", action="store_true", help="Validate credentials and list ASINs only")
-    ap.add_argument("--assets-dir", default="assets/products")
-    ap.add_argument("--briefs", default="data/media_briefs.json")
-    ap.add_argument("--output-manifest", default="data/creators_api_image_manifest.json")
+    ap.add_argument("--output", default="data/creators_api_product_data.json")
     args = ap.parse_args()
 
     try:
@@ -236,41 +214,36 @@ def main() -> int:
         print(json.dumps({"status": "BLOCKED", "warnings": [str(exc)]}, ensure_ascii=False))
         return 2
 
-    asins, briefs = load_state()
-    missing = [a for a in asins if not (Path(args.assets_dir) / f"{a}.jpg").exists()]
-    if args.limit:
-        missing = missing[:args.limit]
+    asins = load_catalog_asins()
+    target = asins[:args.limit] if args.limit else asins
 
     if args.dry_run:
         print(json.dumps({
             "status": "OK",
-            "mode": "dry_run",
+            "mode": "dry_run_data_only",
             "api": "creators_api",
             "credential_source": "local_only",
             "credential_version": creds["version"],
-            "to_fetch": missing,
+            "user_agent": f"Agent/{AGENT_NAME}",
+            "image_downloads": 0,
+            "to_verify": target,
         }, ensure_ascii=False, indent=2))
         return 0
 
-    if not missing:
-        print(json.dumps({"status": "OK", "mode": "no_op", "to_fetch": []}, ensure_ascii=False))
+    if not target:
+        print(json.dumps({"status": "OK", "mode": "no_op", "to_verify": []}, ensure_ascii=False))
         return 0
 
     token = fetch_access_token(creds)
-    manifest = {
-        "schema_version": "1.0",
-        "api": "Amazon Creators API (successor to PA-API 5)",
-        "source_rights": "creators_api",
-        "marketplace": MARKETPLACE,
-        "partner_tag": EXPECTED_TAG,
-        "credential_version": creds["version"],
-        "images": [],
-        "warnings": [],
-    }
-    briefs_changed = False
+    retrieved_at = utc_now()
+    expires_at = (datetime.now(timezone.utc) + timedelta(hours=24)).replace(
+        microsecond=0
+    ).isoformat().replace("+00:00", "Z")
+    records: list[dict] = []
+    warnings: list[str] = []
 
-    for start in range(0, len(missing), 10):
-        chunk = missing[start:start + 10]
+    for start in range(0, len(target), 10):
+        chunk = target[start:start + 10]
         response = get_items(chunk, creds, token)
         items = ci_get(ci_get(response, "ItemsResult", {}), "Items", []) or []
         by_asin = {
@@ -280,65 +253,54 @@ def main() -> int:
         for asin in chunk:
             item = by_asin.get(asin)
             if not item:
-                manifest["warnings"].append(f"BLOCKED: MISSING_FIELD {asin}")
+                warnings.append(f"BLOCKED: MISSING_FIELD {asin}")
                 continue
-            urls = image_urls(item)
-            if not urls:
-                manifest["warnings"].append(f"BLOCKED: MISSING_PHOTO_ASSET {asin}")
+            title = title_from(item)
+            if not title:
+                warnings.append(f"BLOCKED: MISSING_TITLE {asin}")
                 continue
-            url = urls[0]
-            try:
-                with urllib.request.urlopen(url, timeout=60) as image_response:
-                    raw = image_response.read()
-            except urllib.error.URLError as exc:
-                manifest["warnings"].append(
-                    f"BLOCKED: IMAGE_DOWNLOAD_FAILED {asin} {type(exc.reason).__name__}"
-                )
-                continue
-            out = Path(args.assets_dir) / f"{asin}.jpg"
-            size = clean_image(raw, out)
-            manifest["images"].append({
+            payload = json.dumps({"asin": asin, "title": title}, ensure_ascii=False, sort_keys=True)
+            records.append({
                 "asin": asin,
-                "title_from_api": title_from(item),
+                "title_from_api": title,
                 "source": "creators_api",
-                "source_url_host": urllib.parse.urlparse(url).netloc,
-                "path": str(out),
-                "size": list(size),
-                "sha256": sha256_hex(out.read_bytes()),
-                "metadata_stripped": True,
+                "source_rights": "creators_api_text_evidence",
+                "retrieved_at": retrieved_at,
+                "expires_at": expires_at,
+                "evidence_sha256": sha256_hex(payload.encode("utf-8")),
+                "ai_use": "PROHIBITED",
+                "image_stored": False,
             })
-            record = next((r for r in briefs.get("records", []) if r.get("asin") == asin), None)
-            if record is not None:
-                record["source_rights"] = "creators_api"
-                record["source_photo"] = str(out)
-                record["source_rights_note"] = (
-                    "Downloaded via Amazon Creators API; metadata stripped locally."
-                )
-                briefs_changed = True
         time.sleep(1)
 
-    if briefs_changed:
-        Path(args.briefs).write_text(
-            json.dumps(briefs, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
-        )
-    out_manifest = Path(args.output_manifest)
-    out_manifest.parent.mkdir(parents=True, exist_ok=True)
-    out_manifest.write_text(
-        json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
-    )
+    document = {
+        "schema_version": "1.0",
+        "api": "Amazon Creators API",
+        "purpose": "human-reviewed product evidence only",
+        "marketplace": MARKETPLACE,
+        "partner_tag": EXPECTED_TAG,
+        "credential_version": creds["version"],
+        "user_agent": f"Agent/{AGENT_NAME}",
+        "retrieved_at": retrieved_at,
+        "expires_at": expires_at,
+        "cache_rule": "Non-image Product Advertising Content is evidence for at most 24 hours.",
+        "items": records,
+        "warnings": warnings,
+    }
+    output = Path(args.output)
+    output.parent.mkdir(parents=True, exist_ok=True)
+    output.write_text(json.dumps(document, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(json.dumps({
         "status": "OK",
+        "mode": "data_only",
         "api": "creators_api",
-        "fetched": len(manifest["images"]),
-        "warnings": manifest["warnings"],
-        "manifest": str(out_manifest),
+        "verified": len(records),
+        "image_downloads": 0,
+        "warnings": warnings,
+        "output": str(output),
     }, ensure_ascii=False, indent=2))
-    return 0 if not manifest["warnings"] else 1
+    return 0 if not warnings else 1
 
 
 if __name__ == "__main__":
-    try:
-        raise SystemExit(main())
-    except RuntimeError as exc:
-        print(json.dumps({"status": "BLOCKED", "warnings": [str(exc)]}, ensure_ascii=False))
-        sys.exit(2)
+    raise SystemExit(main())
